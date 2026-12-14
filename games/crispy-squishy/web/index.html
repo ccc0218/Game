@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>數位脆皮捏捏工坊 — 6 款 ASMR 脆皮捏捏</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Minimal Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-berry" id="loading-icon">🍓</div>
+      <h2 id="loading-title">數位脆皮捏捏工坊</h2>
+      <p id="loading-status">載入 6 款精修 3D 捏捏與 217 組隨機 ASMR 音效</p>
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Back to Game Hub Pill (hidden automatically in standalone friend-share HTML) -->
+  <a class="circle-icon back-hub-btn" id="btn-back-hub" href="../../../index.html" title="返回 Game 遊戲總覽">←</a>
+
+  <!-- Ultra-Minimal Top Center: Click-to-Select Work Picker Button + Hairline Integrity -->
+  <header class="hud-top-center">
+    <button class="work-picker-trigger" id="btn-work-picker" aria-haspopup="true" aria-expanded="false" title="點選切換其他脆皮捏捏作品">
+      <span class="wp-icon" id="active-work-icon">🍰</span>
+      <span class="wp-name" id="active-work-name">草莓千層蛋糕</span>
+      <span class="wp-chevron">▾</span>
+    </button>
+    <div class="mini-integrity" title="脆皮完整度">
+      <div class="mini-bar-track"><div class="mini-bar-fill" id="integrity-bar" style="width: 100%"></div></div>
+      <span id="integrity-text">100%</span>
+    </div>
+  </header>
+
+  <!-- Click-to-Open Visual Work Picker Popover (All 5 Squishies with Thumbnails!) -->
+  <section class="glass-card work-picker-popover hidden" id="work-picker-popover" role="menu">
+    <div class="style-menu-header">
+      <span>選擇想玩的脆皮捏捏（6 款）</span>
+      <button class="close-btn small" id="close-work-picker">✕</button>
+    </div>
+    <div class="work-picker-grid" id="work-picker-grid">
+      <button class="work-card-btn active" data-work="strawberry_cake">
+        <img src="../assets/concepts/01_intact_glaze.jpg" alt="草莓千層蛋糕" />
+        <div class="wc-info">
+          <span class="wc-title">🍰 #01 草莓千層蛋糕</span>
+          <span class="wc-sub">糖霜脆皮・QQ海綿</span>
+        </div>
+      </button>
+      <button class="work-card-btn" data-work="cream_macaron">
+        <img src="../assets/concepts/05_macaron_intact.jpg" alt="奶油馬卡龍" />
+        <div class="wc-info">
+          <span class="wc-title">🩷 #02 奶油馬卡龍</span>
+          <span class="wc-sub">空心蛋白酥・厚奶油</span>
+        </div>
+      </button>
+      <button class="work-card-btn" data-work="tanghulu">
+        <img src="../assets/concepts/07_tanghulu_intact.jpg" alt="冰糖葫蘆" />
+        <div class="wc-info">
+          <span class="wc-title">🍡 #03 冰糖葫蘆</span>
+          <span class="wc-sub">晶透玻璃糖・爆汁果肉</span>
+        </div>
+      </button>
+      <button class="work-card-btn" data-work="crispy_donut">
+        <img src="../assets/concepts/09_donut_intact.jpg" alt="脆皮甜甜圈" />
+        <div class="wc-info">
+          <span class="wc-title">🍩 #04 淋面甜甜圈</span>
+          <span class="wc-sub">厚巧脆衣・蓬鬆麵包</span>
+        </div>
+      </button>
+      <button class="work-card-btn" data-work="honeycomb">
+        <img src="../assets/concepts/11_honeycomb_intact.jpg" alt="蜂蜜蜂巢" />
+        <div class="wc-info">
+          <span class="wc-title">🍯 #05 蜂蜜蜂巢</span>
+          <span class="wc-sub">結晶蜂蠟・爆漿流蜜</span>
+        </div>
+      </button>
+      <button class="work-card-btn" data-work="popsicle">
+        <img src="../assets/concepts/13_popsicle_intact.jpg" alt="脆皮雪糕冰棒" />
+        <div class="wc-info">
+          <span class="wc-title">🍦 #06 脆皮雪糕冰棒</span>
+          <span class="wc-sub">冷凍冰脆殼・綿密雪酪</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Minimal Top Right: 3 Clean Circular Icon Buttons -->
+  <aside class="hud-top-right">
+    <button class="circle-icon" id="btn-mixer" title="ASMR 音效調音與試聽">🔊</button>
+    <button class="circle-icon" id="btn-gallery" title="Nano Banana 概念設計圖集">🎨</button>
+    <a class="circle-icon" id="btn-download-glb" href="../assets/models/strawberry_crispy_cake.glb" download="strawberry_crispy_cake.glb" title="下載目前作品 3D 模型 (.glb)">⬇</a>
+  </aside>
+
+  <!-- Subtle Floating Sound Feedback Toast -->
+  <div class="sound-toast" id="sound-toast" aria-live="polite"></div>
+
+  <!-- Compact ASMR Mixer Popover -->
+  <section class="glass-card mixer-panel hidden" id="mixer-panel">
+    <div class="panel-header">
+      <h3 id="mixer-title">🎧 草莓蛋糕 ASMR</h3>
+      <button class="close-btn small" id="close-mixer">✕</button>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span id="lbl-crispy-vol">脆皮破裂</span>
+        <span id="val-crispy">100%</span>
+      </div>
+      <input type="range" id="vol-crispy" min="0" max="100" value="100" />
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span id="lbl-squish-vol">內層揉捏</span>
+        <span id="val-squish">95%</span>
+      </div>
+      <input type="range" id="vol-squish" min="0" max="100" value="95" />
+    </div>
+
+    <div class="mixer-actions">
+      <button class="mini-btn" id="test-crispy">▶ 脆皮</button>
+      <button class="mini-btn" id="test-qq">▶ 內層</button>
+      <button class="mini-btn" id="btn-mute">🔇</button>
+    </div>
+  </section>
+
+  <!-- Dynamic Style / Flavor Selector Popover -->
+  <div class="glass-card style-menu-popover hidden" id="style-menu-popover" role="menu">
+    <div class="style-menu-header">
+      <span id="style-menu-heading">選擇樣式與口味</span>
+      <button class="close-btn small" id="close-style-menu">✕</button>
+    </div>
+    <div class="style-options-grid" id="style-options-grid"></div>
+  </div>
+
+  <!-- Ultra-Minimal Bottom Capsule Dock -->
+  <footer class="hud-bottom">
+    <div class="minimal-dock">
+      <button class="dock-btn active" id="btn-mode-toggle" title="切換捏捏 / 旋轉視角（右鍵隨時可旋轉）">
+        <span id="mode-icon">🖐</span>
+        <span id="mode-label">捏捏</span>
+      </button>
+
+      <div class="dock-sep"></div>
+
+      <button class="dock-btn style-trigger" id="btn-style-menu" aria-haspopup="true" aria-expanded="false">
+        <span class="swatch-dot" id="active-style-dot"></span>
+        <span id="active-style-label">經典白巧脆皮</span>
+        <span class="chevron">▾</span>
+      </button>
+
+      <div class="dock-sep"></div>
+
+      <button class="dock-btn" id="btn-force-toggle" title="切換捏壓力道（大力捏碎 / 輕捏細裂）">
+        <span id="force-label">大力</span>
+      </button>
+
+      <button class="dock-btn primary-reset" id="btn-reset" title="重新裹上全新脆皮">↺ 重裹</button>
+    </div>
+  </footer>
+
+  <!-- Concept Art Gallery Modal -->
+  <div class="modal-backdrop hidden" id="gallery-modal">
+    <div class="glass-card modal-card">
+      <div class="panel-header">
+        <h3>🎨 Nano Banana 概念圖集（#01 ～ #06）</h3>
+        <button class="close-btn" id="close-gallery">✕</button>
+      </div>
+      <h4 class="gallery-section-title">🍰 #01 草莓千層奶油蛋糕</h4>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../assets/concepts/01_intact_glaze.jpg" alt="完整未捏草莓蛋糕" />
+          <figcaption><strong>01. 完整未捏</strong> — 亮澤糖霜包覆三層蛋糕與草莓</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/02_edge_crack.jpg" alt="邊緣捏裂草莓蛋糕" />
+          <figcaption><strong>02. 局部捏裂</strong> — 手指按壓產生蜘蛛網脆裂</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/03_deep_squeeze.jpg" alt="深度捏碎草莓蛋糕" />
+          <figcaption><strong>03. 深度捏碎</strong> — 脆殼崩落露出多層黃蛋糕與奶油</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/04_3d_turnaround.jpg" alt="3D 建模剖面參考" />
+          <figcaption><strong>04. 剖面參考</strong> — 正視、剖面千層結構與俯視基準</figcaption>
+        </figure>
+      </div>
+
+      <h4 class="gallery-section-title" style="margin-top: 18px;">🩷 #02 脆皮奶油馬卡龍</h4>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../assets/concepts/05_macaron_intact.jpg" alt="完整奶油馬卡龍" />
+          <figcaption><strong>05. 完整狀態</strong> — 蛋白酥圓頂、蕾絲裙邊與厚實奶油餡</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/06_macaron_cracked.jpg" alt="捏碎奶油馬卡龍" />
+          <figcaption><strong>06. 放射脆裂</strong> — 蛋白酥破開露出多孔餅體與奶油</figcaption>
+        </figure>
+      </div>
+
+      <h4 class="gallery-section-title" style="margin-top: 18px;">🍡 #03 冰糖脆皮糖葫蘆</h4>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../assets/concepts/07_tanghulu_intact.jpg" alt="完整冰糖葫蘆" />
+          <figcaption><strong>07. 晶透完整</strong> — 4 顆鮮果串於竹籤裹覆晶透玻璃糖衣</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/08_tanghulu_cracked.jpg" alt="捏碎冰糖葫蘆" />
+          <figcaption><strong>08. 玻璃爆裂</strong> — 硬脆糖衣炸裂露出水潤 Q 彈果肉</figcaption>
+        </figure>
+      </div>
+
+      <h4 class="gallery-section-title" style="margin-top: 18px;">🍩 #04 脆皮淋面甜甜圈</h4>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../assets/concepts/09_donut_intact.jpg" alt="完整脆皮甜甜圈" />
+          <figcaption><strong>09. 完整淋面</strong> — 蓬鬆金黃布里歐麵包裹覆厚實粉巧脆衣與彩色糖針</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/10_donut_cracked.jpg" alt="捏碎脆皮甜甜圈" />
+          <figcaption><strong>10. 巧殼斷裂</strong> — 厚實巧克力脆衣咔扣碎開，露出鬆軟空氣感麵包體</figcaption>
+        </figure>
+      </div>
+
+      <h4 class="gallery-section-title" style="margin-top: 18px;">🍯 #05 脆皮流心蜂蜜蜂巢</h4>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../assets/concepts/11_honeycomb_intact.jpg" alt="完整蜂蜜蜂巢" />
+          <figcaption><strong>11. 封蓋完整</strong> — 六角結晶蜂蠟封蓋包覆天然蜂巢與晶亮蜜滴</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/12_honeycomb_cracked.jpg" alt="捏碎蜂蜜蜂巢" />
+          <figcaption><strong>12. 蜂蠟崩碎爆蜜</strong> — 六角氣室壓破露出濃稠流心金蜜與散落蜂蠟脆片</figcaption>
+        </figure>
+      </div>
+
+      <h4 class="gallery-section-title" style="margin-top: 18px;">🍦 #06 脆皮雪糕冰棒</h4>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../assets/concepts/13_popsicle_intact.jpg" alt="完整脆皮雪糕冰棒" />
+          <figcaption><strong>13. 冷凍脆皮完整</strong> — 飽滿杏仁牛奶巧克力冷凍脆殼與白樺木棒</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/concepts/14_popsicle_cracked.jpg" alt="捏碎脆皮雪糕冰棒" />
+          <figcaption><strong>14. 冰殼裂開露雪糕</strong> — 冷凍脆皮碎裂散落，露出綿密香草冰淇淋內芯</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

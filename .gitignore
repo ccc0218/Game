@@ -1,0 +1,17 @@
+# Python & Node environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Build & deploy temporary archives (keep standalone HTML synced for easy sharing!)
+**/share/web-deploy/
+**/share/*.zip
+**/share/_*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Studio — 個人遊戲專案管理總覽</title>
+  <link rel="stylesheet" href="./hub/hub.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🎮</div>
+        <div>
+          <div class="brand-row">
+            <h1>Game Studio</h1>
+            <span class="repo-badge">GitHub / Game</span>
+            <span class="mode-badge" id="env-badge">載入中</span>
+          </div>
+          <p class="brand-sub">統一管理所有遊戲專案・支援 Git 跨裝置與 Antigravity (AGY) 協作修改</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="search-input" placeholder="搜尋遊戲或標籤…" autocomplete="off" />
+        </div>
+        <button class="ghost-btn" id="btn-workflow">⚡ 跨裝置開發指南</button>
+      </div>
+    </header>
+
+    <nav class="filter-bar" id="filter-bar" aria-label="遊戲分類篩選">
+      <button class="chip active" data-cat="all">全部專案</button>
+    </nav>
+
+    <main class="games-grid" id="games-grid">
+      <!-- Dynamically rendered from hub/games.json -->
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="hub-toast"></div>
+
+  <!-- Multi-device Git + AGY Workflow Guide Modal -->
+  <div class="modal-backdrop hidden" id="workflow-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚡ 跨裝置 Git + Antigravity (AGY) 開發工作流</h3>
+        <button class="icon-close" id="close-workflow">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-box">
+          <h4>1. 在另一台電腦同步所有遊戲</h4>
+          <pre><code>git clone https://github.com/&lt;你的帳號&gt;/Game.git
+cd Game
+# 每次開始修改前先拉取最新版本：
+git pull</code></pre>
+        </div>
+        <div class="step-box">
+          <h4>2. 新增或修改遊戲專案</h4>
+          <p>用 Antigravity 開啟 <code>Game</code> 資料夾，直接說：<strong>「在 <code>games/</code> 新增一款遊戲並註冊到 <code>hub/games.json</code>」</strong>。只要在 <code>hub/games.json</code> 加入一筆設定，這個管理 UI 就會自動出現新遊戲卡片。</p>
+        </div>
+        <div class="step-box">
+          <h4>3. 更新單檔分享版並推送回 GitHub</h4>
+          <pre><code># 若修改了脆皮捏捏，先重新同步傳給朋友的單檔 HTML：
+python games/crispy-squishy/scripts/build_portable.py
+
+# 推送所有變更到 GitHub：
+git add .
+git commit -m "update game project"
+git push</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./hub/hub.js"></script>
+</body>
+</html>

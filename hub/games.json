@@ -1,0 +1,25 @@
+{
+  "studio": {
+    "name": "Jim's Game Studio",
+    "repoName": "Game",
+    "subtitle": "個人遊戲專案總覽・透過 Git 與 Antigravity 跨裝置同步開發"
+  },
+  "games": [
+    {
+      "id": "crispy-squishy",
+      "title": "數位脆皮捏捏工坊",
+      "subtitle": "3D 物理形變 × 6 大質地 217 組雙耳隨機 ASMR",
+      "description": "收錄草莓千層蛋糕、奶油馬卡龍、冰糖葫蘆、淋面甜甜圈、流心蜂蜜蜂巢與冷凍杏仁雪糕 6 款作品，每款具備獨立 Voronoi 脆皮碎裂、慢回彈柔體與專屬雙耳 ASMR 音效。",
+      "version": "v1.6",
+      "status": "playable",
+      "category": "3D ASMR",
+      "tags": ["Three.js", "3D 建模", "ASMR", "6 款作品"],
+      "thumbnail": "./hub/thumbs/crispy-squishy.jpg",
+      "devUrl": "./games/crispy-squishy/web/index.html",
+      "standaloneUrl": "./games/crispy-squishy/share/數位脆皮捏捏工坊.html",
+      "shareDownloadName": "數位脆皮捏捏工坊.html",
+      "repoPath": "games/crispy-squishy",
+      "updatedAt": "2026-12-14"
+    }
+  ]
+}

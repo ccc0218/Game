@@ -1,0 +1,3062 @@
+{
+  "work_id": "tanghulu",
+  "model": "tanghulu.glb",
+  "shard_count": 128,
+  "shards": [
+    {
+      "id": 0,
+      "name": "shell_shard_000",
+      "wall_name": "shell_wall_000",
+      "zone": "fruit_0",
+      "centroid": [
+        0.07536,
+        0.61767,
+        -0.00593
+      ],
+      "normal": [
+        0.25306,
+        0.96725,
+        -0.01991
+      ],
+      "neighbors": [
+        2,
+        61,
+        63,
+        58,
+        1,
+        5
+      ]
+    },
+    {
+      "id": 1,
+      "name": "shell_shard_001",
+      "wall_name": "shell_wall_001",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.06283,
+        0.61689,
+        0.05151
+      ],
+      "normal": [
+        -0.20326,
+        0.96484,
+        0.16664
+      ],
+      "neighbors": [
+        62,
+        0,
+        59,
+        4,
+        9,
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "name": "shell_shard_002",
+      "wall_name": "shell_wall_002",
+      "zone": "fruit_0",
+      "centroid": [
+        0.04029,
+        0.60215,
+        -0.11687
+      ],
+      "normal": [
+        0.12912,
+        0.91818,
+        -0.37452
+      ],
+      "neighbors": [
+        63,
+        60,
+        0,
+        58,
+        5,
+        55
+      ]
+    },
+    {
+      "id": 3,
+      "name": "shell_shard_003",
+      "wall_name": "shell_wall_003",
+      "zone": "fruit_0",
+      "centroid": [
+        0.08384,
+        0.54316,
+        0.18867
+      ],
+      "normal": [
+        0.28555,
+        0.71104,
+        0.64255
+      ],
+      "neighbors": [
+        11,
+        56,
+        61,
+        6,
+        8,
+        59
+      ]
+    },
+    {
+      "id": 4,
+      "name": "shell_shard_004",
+      "wall_name": "shell_wall_004",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.16911,
+        0.56272,
+        -0.05414
+      ],
+      "normal": [
+        -0.592,
+        0.78334,
+        -0.18951
+      ],
+      "neighbors": [
+        9,
+        62,
+        1,
+        57,
+        60,
+        12
+      ]
+    },
+    {
+      "id": 5,
+      "name": "shell_shard_005",
+      "wall_name": "shell_wall_005",
+      "zone": "fruit_0",
+      "centroid": [
+        0.18033,
+        0.53172,
+        -0.12368
+      ],
+      "normal": [
+        0.61431,
+        0.66715,
+        -0.42134
+      ],
+      "neighbors": [
+        58,
+        10,
+        63,
+        2,
+        13,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "name": "shell_shard_006",
+      "wall_name": "shell_wall_006",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.04527,
+        0.50947,
+        0.23868
+      ],
+      "normal": [
+        -0.15201,
+        0.57845,
+        0.80143
+      ],
+      "neighbors": [
+        14,
+        59,
+        3,
+        11,
+        56,
+        62
+      ]
+    },
+    {
+      "id": 7,
+      "name": "shell_shard_007",
+      "wall_name": "shell_wall_007",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.05608,
+        0.52094,
+        -0.22265
+      ],
+      "normal": [
+        -0.19071,
+        0.62471,
+        -0.75721
+      ],
+      "neighbors": [
+        60,
+        15,
+        63,
+        2,
+        55,
+        4
+      ]
+    },
+    {
+      "id": 8,
+      "name": "shell_shard_008",
+      "wall_name": "shell_wall_008",
+      "zone": "fruit_0",
+      "centroid": [
+        0.2153,
+        0.49285,
+        0.10538
+      ],
+      "normal": [
+        0.77282,
+        0.50956,
+        0.37828
+      ],
+      "neighbors": [
+        61,
+        16,
+        11,
+        3,
+        13,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "name": "shell_shard_009",
+      "wall_name": "shell_wall_009",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.22155,
+        0.51627,
+        0.04713
+      ],
+      "normal": [
+        -0.77806,
+        0.60599,
+        0.16551
+      ],
+      "neighbors": [
+        62,
+        4,
+        1,
+        14,
+        17,
+        12
+      ]
+    },
+    {
+      "id": 10,
+      "name": "shell_shard_010",
+      "wall_name": "shell_wall_010",
+      "zone": "fruit_0",
+      "centroid": [
+        0.17589,
+        0.44238,
+        -0.2176
+      ],
+      "normal": [
+        0.6019,
+        0.28852,
+        -0.74463
+      ],
+      "neighbors": [
+        18,
+        5,
+        58,
+        13,
+        63,
+        23
+      ]
+    },
+    {
+      "id": 11,
+      "name": "shell_shard_011",
+      "wall_name": "shell_wall_011",
+      "zone": "fruit_0",
+      "centroid": [
+        0.12297,
+        0.47135,
+        0.22879
+      ],
+      "normal": [
+        0.43021,
+        0.41737,
+        0.80045
+      ],
+      "neighbors": [
+        3,
+        16,
+        8,
+        6,
+        61,
+        56
+      ]
+    },
+    {
+      "id": 12,
+      "name": "shell_shard_012",
+      "wall_name": "shell_wall_012",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.23537,
+        0.42107,
+        -0.13754
+      ],
+      "normal": [
+        -0.84747,
+        0.19115,
+        -0.49523
+      ],
+      "neighbors": [
+        20,
+        25,
+        4,
+        17,
+        9,
+        7
+      ]
+    },
+    {
+      "id": 13,
+      "name": "shell_shard_013",
+      "wall_name": "shell_wall_013",
+      "zone": "fruit_0",
+      "centroid": [
+        0.2754,
+        0.40851,
+        -0.04126
+      ],
+      "normal": [
+        0.98017,
+        0.13301,
+        -0.14686
+      ],
+      "neighbors": [
+        21,
+        26,
+        5,
+        8,
+        18,
+        10
+      ]
+    },
+    {
+      "id": 14,
+      "name": "shell_shard_014",
+      "wall_name": "shell_wall_014",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.15443,
+        0.46906,
+        0.2192
+      ],
+      "normal": [
+        -0.52598,
+        0.40735,
+        0.7466
+      ],
+      "neighbors": [
+        6,
+        59,
+        62,
+        9,
+        19,
+        22
+      ]
+    },
+    {
+      "id": 15,
+      "name": "shell_shard_015",
+      "wall_name": "shell_wall_015",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.05497,
+        0.3941,
+        -0.28617
+      ],
+      "normal": [
+        -0.18822,
+        0.0659,
+        -0.97991
+      ],
+      "neighbors": [
+        7,
+        23,
+        20,
+        28,
+        60,
+        12
+      ]
+    },
+    {
+      "id": 16,
+      "name": "shell_shard_016",
+      "wall_name": "shell_wall_016",
+      "zone": "fruit_0",
+      "centroid": [
+        0.21962,
+        0.38411,
+        0.17585
+      ],
+      "normal": [
+        0.78046,
+        0.01923,
+        0.62492
+      ],
+      "neighbors": [
+        8,
+        11,
+        24,
+        21,
+        3,
+        26
+      ]
+    },
+    {
+      "id": 17,
+      "name": "shell_shard_017",
+      "wall_name": "shell_wall_017",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.28034,
+        0.33446,
+        0.04087
+      ],
+      "normal": [
+        -0.96719,
+        -0.21132,
+        0.14102
+      ],
+      "neighbors": [
+        22,
+        9,
+        25,
+        30,
+        12,
+        20
+      ]
+    },
+    {
+      "id": 18,
+      "name": "shell_shard_018",
+      "wall_name": "shell_wall_018",
+      "zone": "fruit_0",
+      "centroid": [
+        0.21035,
+        0.34172,
+        -0.20576
+      ],
+      "normal": [
+        0.70344,
+        -0.17801,
+        -0.6881
+      ],
+      "neighbors": [
+        10,
+        23,
+        13,
+        5,
+        26,
+        21
+      ]
+    },
+    {
+      "id": 19,
+      "name": "shell_shard_019",
+      "wall_name": "shell_wall_019",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.08091,
+        0.28229,
+        0.27291
+      ],
+      "normal": [
+        -0.25491,
+        -0.44245,
+        0.8598
+      ],
+      "neighbors": [
+        27,
+        22,
+        14,
+        24,
+        6
+      ]
+    },
+    {
+      "id": 20,
+      "name": "shell_shard_020",
+      "wall_name": "shell_wall_020",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.20908,
+        0.33931,
+        -0.19119
+      ],
+      "normal": [
+        -0.72466,
+        -0.1891,
+        -0.66266
+      ],
+      "neighbors": [
+        12,
+        25,
+        15,
+        28,
+        7,
+        17
+      ]
+    },
+    {
+      "id": 21,
+      "name": "shell_shard_021",
+      "wall_name": "shell_wall_021",
+      "zone": "fruit_0",
+      "centroid": [
+        0.27223,
+        0.29151,
+        0.01159
+      ],
+      "normal": [
+        0.91441,
+        -0.40291,
+        0.03892
+      ],
+      "neighbors": [
+        26,
+        13,
+        16,
+        8,
+        29,
+        18
+      ]
+    },
+    {
+      "id": 22,
+      "name": "shell_shard_022",
+      "wall_name": "shell_wall_022",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.22718,
+        0.26746,
+        0.14906
+      ],
+      "normal": [
+        -0.72176,
+        -0.50479,
+        0.47355
+      ],
+      "neighbors": [
+        27,
+        17,
+        30,
+        19,
+        14
+      ]
+    },
+    {
+      "id": 23,
+      "name": "shell_shard_023",
+      "wall_name": "shell_wall_023",
+      "zone": "fruit_0",
+      "centroid": [
+        0.05542,
+        0.26015,
+        -0.26836
+      ],
+      "normal": [
+        0.17088,
+        -0.53484,
+        -0.8275
+      ],
+      "neighbors": [
+        28,
+        15,
+        18,
+        10,
+        31
+      ]
+    },
+    {
+      "id": 24,
+      "name": "shell_shard_024",
+      "wall_name": "shell_wall_024",
+      "zone": "fruit_0",
+      "centroid": [
+        0.14008,
+        0.26264,
+        0.22651
+      ],
+      "normal": [
+        0.44778,
+        -0.52465,
+        0.72404
+      ],
+      "neighbors": [
+        16,
+        29,
+        11,
+        19,
+        26,
+        21
+      ]
+    },
+    {
+      "id": 25,
+      "name": "shell_shard_025",
+      "wall_name": "shell_wall_025",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.22037,
+        0.25193,
+        -0.12755
+      ],
+      "normal": [
+        -0.71225,
+        -0.56811,
+        -0.41224
+      ],
+      "neighbors": [
+        20,
+        12,
+        28,
+        17,
+        30
+      ]
+    },
+    {
+      "id": 26,
+      "name": "shell_shard_026",
+      "wall_name": "shell_wall_026",
+      "zone": "fruit_0",
+      "centroid": [
+        0.25844,
+        0.25754,
+        0.00203
+      ],
+      "normal": [
+        0.83809,
+        -0.54549,
+        0.00659
+      ],
+      "neighbors": [
+        21,
+        13,
+        29,
+        16,
+        18,
+        31
+      ]
+    },
+    {
+      "id": 27,
+      "name": "shell_shard_027",
+      "wall_name": "shell_wall_027",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.12358,
+        0.22857,
+        0.21981
+      ],
+      "normal": [
+        -0.36846,
+        -0.65936,
+        0.65535
+      ],
+      "neighbors": [
+        19,
+        22,
+        30,
+        14
+      ]
+    },
+    {
+      "id": 28,
+      "name": "shell_shard_028",
+      "wall_name": "shell_wall_028",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.07151,
+        0.18868,
+        -0.19301
+      ],
+      "normal": [
+        -0.20689,
+        -0.80334,
+        -0.55843
+      ],
+      "neighbors": [
+        23,
+        25,
+        31,
+        20,
+        15,
+        30
+      ]
+    },
+    {
+      "id": 29,
+      "name": "shell_shard_029",
+      "wall_name": "shell_wall_029",
+      "zone": "fruit_0",
+      "centroid": [
+        0.10328,
+        0.14927,
+        0.07842
+      ],
+      "normal": [
+        0.29168,
+        -0.93052,
+        0.22147
+      ],
+      "neighbors": [
+        31,
+        24,
+        26,
+        21
+      ]
+    },
+    {
+      "id": 30,
+      "name": "shell_shard_030",
+      "wall_name": "shell_wall_030",
+      "zone": "fruit_0",
+      "centroid": [
+        -0.16469,
+        0.16774,
+        0.04317
+      ],
+      "normal": [
+        -0.47217,
+        -0.87278,
+        0.12376
+      ],
+      "neighbors": [
+        22,
+        27,
+        25,
+        17,
+        28
+      ]
+    },
+    {
+      "id": 31,
+      "name": "shell_shard_031",
+      "wall_name": "shell_wall_031",
+      "zone": "fruit_0",
+      "centroid": [
+        0.06702,
+        0.13842,
+        -0.0757
+      ],
+      "normal": [
+        0.17876,
+        -0.96295,
+        -0.20193
+      ],
+      "neighbors": [
+        29,
+        28,
+        23,
+        26
+      ]
+    },
+    {
+      "id": 32,
+      "name": "shell_shard_032",
+      "wall_name": "shell_wall_032",
+      "zone": "fruit_1",
+      "centroid": [
+        0.12018,
+        1.02601,
+        0.08946
+      ],
+      "normal": [
+        0.37078,
+        0.88676,
+        0.27601
+      ],
+      "neighbors": [
+        93,
+        35,
+        95,
+        90,
+        37,
+        40
+      ]
+    },
+    {
+      "id": 33,
+      "name": "shell_shard_033",
+      "wall_name": "shell_wall_033",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.08441,
+        1.04372,
+        0.05972
+      ],
+      "normal": [
+        -0.27398,
+        0.942,
+        0.19386
+      ],
+      "neighbors": [
+        94,
+        38,
+        91,
+        95,
+        36,
+        93
+      ]
+    },
+    {
+      "id": 34,
+      "name": "shell_shard_034",
+      "wall_name": "shell_wall_034",
+      "zone": "fruit_1",
+      "centroid": [
+        0.00734,
+        1.00417,
+        -0.17872
+      ],
+      "normal": [
+        0.0238,
+        0.81445,
+        -0.57974
+      ],
+      "neighbors": [
+        92,
+        95,
+        39,
+        42,
+        87,
+        47
+      ]
+    },
+    {
+      "id": 35,
+      "name": "shell_shard_035",
+      "wall_name": "shell_wall_035",
+      "zone": "fruit_1",
+      "centroid": [
+        0.09406,
+        0.99529,
+        0.17241
+      ],
+      "normal": [
+        0.29744,
+        0.78375,
+        0.54523
+      ],
+      "neighbors": [
+        93,
+        32,
+        88,
+        43,
+        91,
+        38
+      ]
+    },
+    {
+      "id": 36,
+      "name": "shell_shard_036",
+      "wall_name": "shell_wall_036",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.20361,
+        0.97521,
+        -0.08127
+      ],
+      "normal": [
+        -0.65266,
+        0.71146,
+        -0.2605
+      ],
+      "neighbors": [
+        89,
+        39,
+        44,
+        94,
+        41,
+        92
+      ]
+    },
+    {
+      "id": 37,
+      "name": "shell_shard_037",
+      "wall_name": "shell_wall_037",
+      "zone": "fruit_1",
+      "centroid": [
+        0.2112,
+        0.96725,
+        -0.05716
+      ],
+      "normal": [
+        0.70618,
+        0.68174,
+        -0.19114
+      ],
+      "neighbors": [
+        90,
+        40,
+        45,
+        95,
+        32,
+        42
+      ]
+    },
+    {
+      "id": 38,
+      "name": "shell_shard_038",
+      "wall_name": "shell_wall_038",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.10139,
+        0.96809,
+        0.18965
+      ],
+      "normal": [
+        -0.34352,
+        0.68492,
+        0.64256
+      ],
+      "neighbors": [
+        46,
+        91,
+        33,
+        94,
+        43,
+        35
+      ]
+    },
+    {
+      "id": 39,
+      "name": "shell_shard_039",
+      "wall_name": "shell_wall_039",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.12571,
+        0.97771,
+        -0.17796
+      ],
+      "normal": [
+        -0.4,
+        0.72067,
+        -0.56625
+      ],
+      "neighbors": [
+        92,
+        36,
+        34,
+        44,
+        84,
+        89
+      ]
+    },
+    {
+      "id": 40,
+      "name": "shell_shard_040",
+      "wall_name": "shell_wall_040",
+      "zone": "fruit_1",
+      "centroid": [
+        0.26171,
+        0.91024,
+        0.06428
+      ],
+      "normal": [
+        0.86603,
+        0.45248,
+        0.21272
+      ],
+      "neighbors": [
+        37,
+        45,
+        53,
+        32,
+        90,
+        48
+      ]
+    },
+    {
+      "id": 41,
+      "name": "shell_shard_041",
+      "wall_name": "shell_wall_041",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.25754,
+        0.90604,
+        0.05924
+      ],
+      "normal": [
+        -0.87773,
+        0.43453,
+        0.20191
+      ],
+      "neighbors": [
+        49,
+        94,
+        36,
+        46,
+        54,
+        38
+      ]
+    },
+    {
+      "id": 42,
+      "name": "shell_shard_042",
+      "wall_name": "shell_wall_042",
+      "zone": "fruit_1",
+      "centroid": [
+        0.11254,
+        0.88861,
+        -0.24486
+      ],
+      "normal": [
+        0.38979,
+        0.35885,
+        -0.84811
+      ],
+      "neighbors": [
+        47,
+        34,
+        50,
+        95,
+        55,
+        37
+      ]
+    },
+    {
+      "id": 43,
+      "name": "shell_shard_043",
+      "wall_name": "shell_wall_043",
+      "zone": "fruit_1",
+      "centroid": [
+        0.01558,
+        0.87286,
+        0.28321
+      ],
+      "normal": [
+        0.05257,
+        0.28884,
+        0.95593
+      ],
+      "neighbors": [
+        51,
+        38,
+        35,
+        48,
+        46,
+        93
+      ]
+    },
+    {
+      "id": 44,
+      "name": "shell_shard_044",
+      "wall_name": "shell_wall_044",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.22978,
+        0.88384,
+        -0.17229
+      ],
+      "normal": [
+        -0.75305,
+        0.33778,
+        -0.56464
+      ],
+      "neighbors": [
+        36,
+        39,
+        52,
+        49,
+        89,
+        57
+      ]
+    },
+    {
+      "id": 45,
+      "name": "shell_shard_045",
+      "wall_name": "shell_wall_045",
+      "zone": "fruit_1",
+      "centroid": [
+        0.28867,
+        0.82205,
+        -0.0558
+      ],
+      "normal": [
+        0.98028,
+        0.05603,
+        -0.1895
+      ],
+      "neighbors": [
+        40,
+        53,
+        37,
+        50,
+        58,
+        90
+      ]
+    },
+    {
+      "id": 46,
+      "name": "shell_shard_046",
+      "wall_name": "shell_wall_046",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.16675,
+        0.90477,
+        0.19917
+      ],
+      "normal": [
+        -0.57984,
+        0.42909,
+        0.69258
+      ],
+      "neighbors": [
+        38,
+        41,
+        94,
+        91,
+        51,
+        54
+      ]
+    },
+    {
+      "id": 47,
+      "name": "shell_shard_047",
+      "wall_name": "shell_wall_047",
+      "zone": "fruit_1",
+      "centroid": [
+        0.01646,
+        0.85117,
+        -0.28849
+      ],
+      "normal": [
+        0.05591,
+        0.19046,
+        -0.9801
+      ],
+      "neighbors": [
+        42,
+        55,
+        34,
+        39,
+        50,
+        92
+      ]
+    },
+    {
+      "id": 48,
+      "name": "shell_shard_048",
+      "wall_name": "shell_wall_048",
+      "zone": "fruit_1",
+      "centroid": [
+        0.19772,
+        0.81282,
+        0.23501
+      ],
+      "normal": [
+        0.64373,
+        0.01311,
+        0.76514
+      ],
+      "neighbors": [
+        56,
+        53,
+        43,
+        40,
+        35,
+        51
+      ]
+    },
+    {
+      "id": 49,
+      "name": "shell_shard_049",
+      "wall_name": "shell_wall_049",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.30012,
+        0.79143,
+        0.00119
+      ],
+      "normal": [
+        -0.99627,
+        -0.08621,
+        0.00396
+      ],
+      "neighbors": [
+        41,
+        57,
+        54,
+        44,
+        36,
+        52
+      ]
+    },
+    {
+      "id": 50,
+      "name": "shell_shard_050",
+      "wall_name": "shell_wall_050",
+      "zone": "fruit_1",
+      "centroid": [
+        0.19796,
+        0.7296,
+        -0.20295
+      ],
+      "normal": [
+        0.65001,
+        -0.36523,
+        -0.6664
+      ],
+      "neighbors": [
+        58,
+        55,
+        42,
+        45,
+        5,
+        2
+      ]
+    },
+    {
+      "id": 51,
+      "name": "shell_shard_051",
+      "wall_name": "shell_wall_051",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.03469,
+        0.80344,
+        0.29433
+      ],
+      "normal": [
+        -0.117,
+        -0.03051,
+        0.99266
+      ],
+      "neighbors": [
+        43,
+        46,
+        56,
+        38,
+        59,
+        48
+      ]
+    },
+    {
+      "id": 52,
+      "name": "shell_shard_052",
+      "wall_name": "shell_wall_052",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.21016,
+        0.73383,
+        -0.21716
+      ],
+      "normal": [
+        -0.65228,
+        -0.34677,
+        -0.674
+      ],
+      "neighbors": [
+        57,
+        44,
+        60,
+        4,
+        49
+      ]
+    },
+    {
+      "id": 53,
+      "name": "shell_shard_053",
+      "wall_name": "shell_wall_053",
+      "zone": "fruit_1",
+      "centroid": [
+        0.29089,
+        0.74356,
+        0.07496
+      ],
+      "normal": [
+        0.92257,
+        -0.30391,
+        0.23773
+      ],
+      "neighbors": [
+        45,
+        40,
+        48,
+        61,
+        58
+      ]
+    },
+    {
+      "id": 54,
+      "name": "shell_shard_054",
+      "wall_name": "shell_wall_054",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.24803,
+        0.73427,
+        0.14272
+      ],
+      "normal": [
+        -0.81358,
+        -0.34486,
+        0.46815
+      ],
+      "neighbors": [
+        49,
+        62,
+        59,
+        41,
+        46,
+        1
+      ]
+    },
+    {
+      "id": 55,
+      "name": "shell_shard_055",
+      "wall_name": "shell_wall_055",
+      "zone": "fruit_1",
+      "centroid": [
+        0.05122,
+        0.67538,
+        -0.25971
+      ],
+      "normal": [
+        0.15633,
+        -0.58924,
+        -0.79269
+      ],
+      "neighbors": [
+        60,
+        2,
+        50,
+        63,
+        47,
+        7
+      ]
+    },
+    {
+      "id": 56,
+      "name": "shell_shard_056",
+      "wall_name": "shell_wall_056",
+      "zone": "fruit_1",
+      "centroid": [
+        0.08659,
+        0.66039,
+        0.24734
+      ],
+      "normal": [
+        0.25206,
+        -0.64658,
+        0.72
+      ],
+      "neighbors": [
+        3,
+        48,
+        61,
+        51,
+        11,
+        59
+      ]
+    },
+    {
+      "id": 57,
+      "name": "shell_shard_057",
+      "wall_name": "shell_wall_057",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.26369,
+        0.68784,
+        -0.09749
+      ],
+      "normal": [
+        -0.78947,
+        -0.53995,
+        -0.29188
+      ],
+      "neighbors": [
+        52,
+        49,
+        4,
+        44,
+        9,
+        62
+      ]
+    },
+    {
+      "id": 58,
+      "name": "shell_shard_058",
+      "wall_name": "shell_wall_058",
+      "zone": "fruit_1",
+      "centroid": [
+        0.17143,
+        0.60904,
+        -0.09969
+      ],
+      "normal": [
+        0.4866,
+        -0.82653,
+        -0.28296
+      ],
+      "neighbors": [
+        5,
+        2,
+        0,
+        63,
+        50,
+        61
+      ]
+    },
+    {
+      "id": 59,
+      "name": "shell_shard_059",
+      "wall_name": "shell_wall_059",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.10264,
+        0.62944,
+        0.19843
+      ],
+      "normal": [
+        -0.29959,
+        -0.75817,
+        0.57916
+      ],
+      "neighbors": [
+        62,
+        6,
+        1,
+        14,
+        54,
+        56
+      ]
+    },
+    {
+      "id": 60,
+      "name": "shell_shard_060",
+      "wall_name": "shell_wall_060",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.04869,
+        0.5948,
+        -0.17618
+      ],
+      "normal": [
+        -0.13047,
+        -0.87182,
+        -0.47214
+      ],
+      "neighbors": [
+        7,
+        63,
+        2,
+        55,
+        4,
+        0
+      ]
+    },
+    {
+      "id": 61,
+      "name": "shell_shard_061",
+      "wall_name": "shell_wall_061",
+      "zone": "fruit_1",
+      "centroid": [
+        0.15975,
+        0.59306,
+        0.0865
+      ],
+      "normal": [
+        0.42219,
+        -0.87721,
+        0.22861
+      ],
+      "neighbors": [
+        8,
+        0,
+        3,
+        58,
+        56,
+        11
+      ]
+    },
+    {
+      "id": 62,
+      "name": "shell_shard_062",
+      "wall_name": "shell_wall_062",
+      "zone": "fruit_1",
+      "centroid": [
+        -0.1539,
+        0.59394,
+        0.08275
+      ],
+      "normal": [
+        -0.42725,
+        -0.87446,
+        0.22972
+      ],
+      "neighbors": [
+        1,
+        9,
+        59,
+        4,
+        54,
+        14
+      ]
+    },
+    {
+      "id": 63,
+      "name": "shell_shard_063",
+      "wall_name": "shell_wall_063",
+      "zone": "fruit_1",
+      "centroid": [
+        0.03113,
+        0.57148,
+        -0.1223
+      ],
+      "normal": [
+        0.08301,
+        -0.94167,
+        -0.32615
+      ],
+      "neighbors": [
+        2,
+        60,
+        0,
+        7,
+        58,
+        5
+      ]
+    },
+    {
+      "id": 64,
+      "name": "shell_shard_064",
+      "wall_name": "shell_wall_064",
+      "zone": "fruit_2",
+      "centroid": [
+        0.03187,
+        1.48804,
+        -0.03278
+      ],
+      "normal": [
+        0.09848,
+        0.98997,
+        -0.10129
+      ],
+      "neighbors": [
+        127,
+        67,
+        65,
+        66,
+        125,
+        126
+      ]
+    },
+    {
+      "id": 65,
+      "name": "shell_shard_065",
+      "wall_name": "shell_wall_065",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.08499,
+        1.47793,
+        0.02893
+      ],
+      "normal": [
+        -0.26619,
+        0.95965,
+        0.0906
+      ],
+      "neighbors": [
+        126,
+        64,
+        121,
+        127,
+        67,
+        68
+      ]
+    },
+    {
+      "id": 66,
+      "name": "shell_shard_066",
+      "wall_name": "shell_wall_066",
+      "zone": "fruit_2",
+      "centroid": [
+        0.02132,
+        1.44424,
+        -0.1585
+      ],
+      "normal": [
+        0.06986,
+        0.85166,
+        -0.51941
+      ],
+      "neighbors": [
+        124,
+        71,
+        119,
+        64,
+        127,
+        74
+      ]
+    },
+    {
+      "id": 67,
+      "name": "shell_shard_067",
+      "wall_name": "shell_wall_067",
+      "zone": "fruit_2",
+      "centroid": [
+        0.07356,
+        1.46808,
+        0.08249
+      ],
+      "normal": [
+        0.24597,
+        0.9292,
+        0.27585
+      ],
+      "neighbors": [
+        125,
+        127,
+        64,
+        120,
+        126,
+        65
+      ]
+    },
+    {
+      "id": 68,
+      "name": "shell_shard_068",
+      "wall_name": "shell_wall_068",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.21748,
+        1.39212,
+        -0.03934
+      ],
+      "normal": [
+        -0.73617,
+        0.66357,
+        -0.13317
+      ],
+      "neighbors": [
+        121,
+        126,
+        81,
+        65,
+        76,
+        73
+      ]
+    },
+    {
+      "id": 69,
+      "name": "shell_shard_069",
+      "wall_name": "shell_wall_069",
+      "zone": "fruit_2",
+      "centroid": [
+        0.20314,
+        1.39849,
+        -0.08969
+      ],
+      "normal": [
+        0.66396,
+        0.68791,
+        -0.29316
+      ],
+      "neighbors": [
+        122,
+        77,
+        74,
+        127,
+        72,
+        125
+      ]
+    },
+    {
+      "id": 70,
+      "name": "shell_shard_070",
+      "wall_name": "shell_wall_070",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.00785,
+        1.39731,
+        0.21589
+      ],
+      "normal": [
+        -0.02653,
+        0.6834,
+        0.72957
+      ],
+      "neighbors": [
+        123,
+        83,
+        75,
+        67,
+        126,
+        125
+      ]
+    },
+    {
+      "id": 71,
+      "name": "shell_shard_071",
+      "wall_name": "shell_wall_071",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.03039,
+        1.36826,
+        -0.23621
+      ],
+      "normal": [
+        -0.1049,
+        0.56926,
+        -0.81544
+      ],
+      "neighbors": [
+        124,
+        66,
+        79,
+        74,
+        119,
+        127
+      ]
+    },
+    {
+      "id": 72,
+      "name": "shell_shard_072",
+      "wall_name": "shell_wall_072",
+      "zone": "fruit_2",
+      "centroid": [
+        0.26012,
+        1.31751,
+        0.0703
+      ],
+      "normal": [
+        0.90288,
+        0.35393,
+        0.24402
+      ],
+      "neighbors": [
+        80,
+        77,
+        85,
+        125,
+        69,
+        67
+      ]
+    },
+    {
+      "id": 73,
+      "name": "shell_shard_073",
+      "wall_name": "shell_wall_073",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.21801,
+        1.35058,
+        0.14525
+      ],
+      "normal": [
+        -0.72245,
+        0.49635,
+        0.48135
+      ],
+      "neighbors": [
+        81,
+        78,
+        86,
+        126,
+        68,
+        65
+      ]
+    },
+    {
+      "id": 74,
+      "name": "shell_shard_074",
+      "wall_name": "shell_wall_074",
+      "zone": "fruit_2",
+      "centroid": [
+        0.13049,
+        1.34066,
+        -0.23175
+      ],
+      "normal": [
+        0.43705,
+        0.45438,
+        -0.77623
+      ],
+      "neighbors": [
+        71,
+        66,
+        69,
+        82,
+        79,
+        119
+      ]
+    },
+    {
+      "id": 75,
+      "name": "shell_shard_075",
+      "wall_name": "shell_wall_075",
+      "zone": "fruit_2",
+      "centroid": [
+        0.0883,
+        1.28256,
+        0.26396
+      ],
+      "normal": [
+        0.31103,
+        0.19667,
+        0.92983
+      ],
+      "neighbors": [
+        83,
+        88,
+        70,
+        80,
+        85,
+        125
+      ]
+    },
+    {
+      "id": 76,
+      "name": "shell_shard_076",
+      "wall_name": "shell_wall_076",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.25076,
+        1.25156,
+        -0.13689
+      ],
+      "normal": [
+        -0.87646,
+        0.05369,
+        -0.47847
+      ],
+      "neighbors": [
+        84,
+        68,
+        89,
+        81
+      ]
+    },
+    {
+      "id": 77,
+      "name": "shell_shard_077",
+      "wall_name": "shell_wall_077",
+      "zone": "fruit_2",
+      "centroid": [
+        0.28876,
+        1.27865,
+        -0.01916
+      ],
+      "normal": [
+        0.98173,
+        0.17877,
+        -0.06514
+      ],
+      "neighbors": [
+        72,
+        69,
+        80,
+        82,
+        85,
+        90
+      ]
+    },
+    {
+      "id": 78,
+      "name": "shell_shard_078",
+      "wall_name": "shell_wall_078",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.16879,
+        1.26105,
+        0.24546
+      ],
+      "normal": [
+        -0.56391,
+        0.09765,
+        0.82004
+      ],
+      "neighbors": [
+        86,
+        73,
+        83,
+        91,
+        70,
+        81
+      ]
+    },
+    {
+      "id": 79,
+      "name": "shell_shard_079",
+      "wall_name": "shell_wall_079",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.03204,
+        1.25603,
+        -0.2856
+      ],
+      "normal": [
+        -0.11116,
+        0.07439,
+        -0.99101
+      ],
+      "neighbors": [
+        71,
+        87,
+        74,
+        84,
+        124,
+        66
+      ]
+    },
+    {
+      "id": 80,
+      "name": "shell_shard_080",
+      "wall_name": "shell_wall_080",
+      "zone": "fruit_2",
+      "centroid": [
+        0.23391,
+        1.29328,
+        0.14445
+      ],
+      "normal": [
+        0.82481,
+        0.24545,
+        0.50935
+      ],
+      "neighbors": [
+        72,
+        85,
+        77,
+        75,
+        125,
+        88
+      ]
+    },
+    {
+      "id": 81,
+      "name": "shell_shard_081",
+      "wall_name": "shell_wall_081",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.28859,
+        1.27252,
+        0.04831
+      ],
+      "normal": [
+        -0.97503,
+        0.1506,
+        0.16322
+      ],
+      "neighbors": [
+        73,
+        68,
+        86,
+        76,
+        78,
+        89
+      ]
+    },
+    {
+      "id": 82,
+      "name": "shell_shard_082",
+      "wall_name": "shell_wall_082",
+      "zone": "fruit_2",
+      "centroid": [
+        0.24301,
+        1.21347,
+        -0.18216
+      ],
+      "normal": [
+        0.79409,
+        -0.12286,
+        -0.59525
+      ],
+      "neighbors": [
+        74,
+        77,
+        87,
+        90,
+        69
+      ]
+    },
+    {
+      "id": 83,
+      "name": "shell_shard_083",
+      "wall_name": "shell_wall_083",
+      "zone": "fruit_2",
+      "centroid": [
+        0.00958,
+        1.25886,
+        0.28806
+      ],
+      "normal": [
+        0.03312,
+        0.08753,
+        0.99561
+      ],
+      "neighbors": [
+        75,
+        88,
+        70,
+        78,
+        91,
+        123
+      ]
+    },
+    {
+      "id": 84,
+      "name": "shell_shard_084",
+      "wall_name": "shell_wall_084",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.17118,
+        1.1241,
+        -0.20298
+      ],
+      "normal": [
+        -0.55264,
+        -0.51499,
+        -0.65527
+      ],
+      "neighbors": [
+        92,
+        89,
+        39,
+        76,
+        36,
+        79
+      ]
+    },
+    {
+      "id": 85,
+      "name": "shell_shard_085",
+      "wall_name": "shell_wall_085",
+      "zone": "fruit_2",
+      "centroid": [
+        0.24797,
+        1.1566,
+        0.13119
+      ],
+      "normal": [
+        0.8183,
+        -0.37814,
+        0.4329
+      ],
+      "neighbors": [
+        80,
+        72,
+        88,
+        32,
+        77,
+        93
+      ]
+    },
+    {
+      "id": 86,
+      "name": "shell_shard_086",
+      "wall_name": "shell_wall_086",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.23762,
+        1.1792,
+        0.18389
+      ],
+      "normal": [
+        -0.75952,
+        -0.27864,
+        0.58778
+      ],
+      "neighbors": [
+        78,
+        81,
+        73,
+        91,
+        94,
+        33
+      ]
+    },
+    {
+      "id": 87,
+      "name": "shell_shard_087",
+      "wall_name": "shell_wall_087",
+      "zone": "fruit_2",
+      "centroid": [
+        0.09526,
+        1.13533,
+        -0.26598
+      ],
+      "normal": [
+        0.29786,
+        -0.46862,
+        -0.83167
+      ],
+      "neighbors": [
+        79,
+        34,
+        82,
+        74,
+        92,
+        42
+      ]
+    },
+    {
+      "id": 88,
+      "name": "shell_shard_088",
+      "wall_name": "shell_wall_088",
+      "zone": "fruit_2",
+      "centroid": [
+        0.12093,
+        1.15473,
+        0.25043
+      ],
+      "normal": [
+        0.40109,
+        -0.38624,
+        0.83063
+      ],
+      "neighbors": [
+        75,
+        83,
+        93,
+        85,
+        35,
+        32
+      ]
+    },
+    {
+      "id": 89,
+      "name": "shell_shard_089",
+      "wall_name": "shell_wall_089",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.22182,
+        1.07965,
+        -0.09154
+      ],
+      "normal": [
+        -0.67106,
+        -0.68774,
+        -0.27693
+      ],
+      "neighbors": [
+        36,
+        84,
+        94,
+        39,
+        92,
+        76
+      ]
+    },
+    {
+      "id": 90,
+      "name": "shell_shard_090",
+      "wall_name": "shell_wall_090",
+      "zone": "fruit_2",
+      "centroid": [
+        0.23098,
+        1.06703,
+        -0.04759
+      ],
+      "normal": [
+        0.66578,
+        -0.73343,
+        -0.13718
+      ],
+      "neighbors": [
+        37,
+        32,
+        40,
+        82,
+        85,
+        95
+      ]
+    },
+    {
+      "id": 91,
+      "name": "shell_shard_091",
+      "wall_name": "shell_wall_091",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.07807,
+        1.07233,
+        0.22695
+      ],
+      "normal": [
+        -0.22762,
+        -0.71442,
+        0.66166
+      ],
+      "neighbors": [
+        38,
+        33,
+        46,
+        35,
+        86,
+        93
+      ]
+    },
+    {
+      "id": 92,
+      "name": "shell_shard_092",
+      "wall_name": "shell_wall_092",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.08286,
+        1.04879,
+        -0.18826
+      ],
+      "normal": [
+        -0.24343,
+        -0.79676,
+        -0.5531
+      ],
+      "neighbors": [
+        39,
+        34,
+        84,
+        89,
+        36,
+        95
+      ]
+    },
+    {
+      "id": 93,
+      "name": "shell_shard_093",
+      "wall_name": "shell_wall_093",
+      "zone": "fruit_2",
+      "centroid": [
+        0.09563,
+        1.02713,
+        0.14483
+      ],
+      "normal": [
+        0.27377,
+        -0.86783,
+        0.41464
+      ],
+      "neighbors": [
+        35,
+        32,
+        88,
+        91,
+        33,
+        85
+      ]
+    },
+    {
+      "id": 94,
+      "name": "shell_shard_094",
+      "wall_name": "shell_wall_094",
+      "zone": "fruit_2",
+      "centroid": [
+        -0.16819,
+        1.02385,
+        0.05322
+      ],
+      "normal": [
+        -0.45602,
+        -0.8782,
+        0.14429
+      ],
+      "neighbors": [
+        33,
+        36,
+        41,
+        38,
+        89,
+        46
+      ]
+    },
+    {
+      "id": 95,
+      "name": "shell_shard_095",
+      "wall_name": "shell_wall_095",
+      "zone": "fruit_2",
+      "centroid": [
+        0.03496,
+        0.98894,
+        -0.06375
+      ],
+      "normal": [
+        0.09035,
+        -0.98218,
+        -0.16478
+      ],
+      "neighbors": [
+        34,
+        37,
+        32,
+        33,
+        92,
+        39
+      ]
+    },
+    {
+      "id": 96,
+      "name": "shell_shard_096",
+      "wall_name": "shell_wall_096",
+      "zone": "fruit_3",
+      "centroid": [
+        0.06475,
+        1.89452,
+        -0.01517
+      ],
+      "normal": [
+        0.23048,
+        0.97158,
+        -0.05402
+      ],
+      "neighbors": [
+        99,
+        98,
+        101,
+        97,
+        102,
+        104
+      ]
+    },
+    {
+      "id": 97,
+      "name": "shell_shard_097",
+      "wall_name": "shell_wall_097",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.1304,
+        1.8578,
+        0.0684
+      ],
+      "normal": [
+        -0.47063,
+        0.84709,
+        0.24687
+      ],
+      "neighbors": [
+        102,
+        105,
+        100,
+        96,
+        99,
+        103
+      ]
+    },
+    {
+      "id": 98,
+      "name": "shell_shard_098",
+      "wall_name": "shell_wall_098",
+      "zone": "fruit_3",
+      "centroid": [
+        0.04752,
+        1.86201,
+        -0.13928
+      ],
+      "normal": [
+        0.16367,
+        0.862,
+        -0.47975
+      ],
+      "neighbors": [
+        96,
+        106,
+        101,
+        103,
+        99
+      ]
+    },
+    {
+      "id": 99,
+      "name": "shell_shard_099",
+      "wall_name": "shell_wall_099",
+      "zone": "fruit_3",
+      "centroid": [
+        0.0882,
+        1.87398,
+        0.08818
+      ],
+      "normal": [
+        0.30313,
+        0.90347,
+        0.30308
+      ],
+      "neighbors": [
+        96,
+        102,
+        104,
+        97,
+        101,
+        98
+      ]
+    },
+    {
+      "id": 100,
+      "name": "shell_shard_100",
+      "wall_name": "shell_wall_100",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.22777,
+        1.7726,
+        -0.04372
+      ],
+      "normal": [
+        -0.84327,
+        0.51253,
+        -0.16187
+      ],
+      "neighbors": [
+        108,
+        105,
+        103,
+        97,
+        113,
+        116
+      ]
+    },
+    {
+      "id": 101,
+      "name": "shell_shard_101",
+      "wall_name": "shell_wall_101",
+      "zone": "fruit_3",
+      "centroid": [
+        0.19521,
+        1.79554,
+        -0.0883
+      ],
+      "normal": [
+        0.72303,
+        0.60849,
+        -0.32704
+      ],
+      "neighbors": [
+        109,
+        98,
+        104,
+        96,
+        106,
+        114
+      ]
+    },
+    {
+      "id": 102,
+      "name": "shell_shard_102",
+      "wall_name": "shell_wall_102",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.06957,
+        1.83895,
+        0.16549
+      ],
+      "normal": [
+        -0.24325,
+        0.77845,
+        0.57865
+      ],
+      "neighbors": [
+        97,
+        110,
+        99,
+        105,
+        115,
+        107
+      ]
+    },
+    {
+      "id": 103,
+      "name": "shell_shard_103",
+      "wall_name": "shell_wall_103",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.14406,
+        1.80278,
+        -0.16364
+      ],
+      "normal": [
+        -0.50884,
+        0.63796,
+        -0.578
+      ],
+      "neighbors": [
+        108,
+        100,
+        98,
+        116,
+        106,
+        97
+      ]
+    },
+    {
+      "id": 104,
+      "name": "shell_shard_104",
+      "wall_name": "shell_wall_104",
+      "zone": "fruit_3",
+      "centroid": [
+        0.2363,
+        1.74794,
+        0.07356
+      ],
+      "normal": [
+        0.87289,
+        0.40525,
+        0.27172
+      ],
+      "neighbors": [
+        109,
+        101,
+        112,
+        99,
+        117,
+        96
+      ]
+    },
+    {
+      "id": 105,
+      "name": "shell_shard_105",
+      "wall_name": "shell_wall_105",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.23539,
+        1.72699,
+        0.0952
+      ],
+      "normal": [
+        -0.881,
+        0.31127,
+        0.3563
+      ],
+      "neighbors": [
+        100,
+        113,
+        97,
+        110,
+        118,
+        108
+      ]
+    },
+    {
+      "id": 106,
+      "name": "shell_shard_106",
+      "wall_name": "shell_wall_106",
+      "zone": "fruit_3",
+      "centroid": [
+        0.06368,
+        1.76218,
+        -0.24048
+      ],
+      "normal": [
+        0.22626,
+        0.46769,
+        -0.85444
+      ],
+      "neighbors": [
+        111,
+        98,
+        114,
+        101,
+        103,
+        119
+      ]
+    },
+    {
+      "id": 107,
+      "name": "shell_shard_107",
+      "wall_name": "shell_wall_107",
+      "zone": "fruit_3",
+      "centroid": [
+        0.07941,
+        1.71815,
+        0.26143
+      ],
+      "normal": [
+        0.27978,
+        0.27099,
+        0.92103
+      ],
+      "neighbors": [
+        115,
+        112,
+        120,
+        110,
+        102,
+        99
+      ]
+    },
+    {
+      "id": 108,
+      "name": "shell_shard_108",
+      "wall_name": "shell_wall_108",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.23963,
+        1.71007,
+        -0.11411
+      ],
+      "normal": [
+        -0.87783,
+        0.23386,
+        -0.418
+      ],
+      "neighbors": [
+        100,
+        103,
+        116,
+        113,
+        105,
+        121
+      ]
+    },
+    {
+      "id": 109,
+      "name": "shell_shard_109",
+      "wall_name": "shell_wall_109",
+      "zone": "fruit_3",
+      "centroid": [
+        0.25145,
+        1.71872,
+        -0.05052
+      ],
+      "normal": [
+        0.94301,
+        0.27357,
+        -0.18946
+      ],
+      "neighbors": [
+        101,
+        104,
+        117,
+        122,
+        114,
+        96
+      ]
+    },
+    {
+      "id": 110,
+      "name": "shell_shard_110",
+      "wall_name": "shell_wall_110",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.12526,
+        1.69008,
+        0.24539
+      ],
+      "normal": [
+        -0.45012,
+        0.14106,
+        0.88176
+      ],
+      "neighbors": [
+        115,
+        118,
+        102,
+        105,
+        107,
+        123
+      ]
+    },
+    {
+      "id": 111,
+      "name": "shell_shard_111",
+      "wall_name": "shell_wall_111",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.00819,
+        1.64849,
+        -0.28735
+      ],
+      "normal": [
+        -0.02846,
+        -0.05406,
+        -0.99813
+      ],
+      "neighbors": [
+        106,
+        119,
+        116,
+        114,
+        124,
+        103
+      ]
+    },
+    {
+      "id": 112,
+      "name": "shell_shard_112",
+      "wall_name": "shell_wall_112",
+      "zone": "fruit_3",
+      "centroid": [
+        0.18808,
+        1.63812,
+        0.21259
+      ],
+      "normal": [
+        0.65911,
+        -0.10268,
+        0.745
+      ],
+      "neighbors": [
+        120,
+        107,
+        104,
+        117,
+        115,
+        125
+      ]
+    },
+    {
+      "id": 113,
+      "name": "shell_shard_113",
+      "wall_name": "shell_wall_113",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.26809,
+        1.5988,
+        0.01262
+      ],
+      "normal": [
+        -0.95775,
+        -0.28405,
+        0.04508
+      ],
+      "neighbors": [
+        121,
+        105,
+        108,
+        100,
+        118,
+        68
+      ]
+    },
+    {
+      "id": 114,
+      "name": "shell_shard_114",
+      "wall_name": "shell_wall_114",
+      "zone": "fruit_3",
+      "centroid": [
+        0.17355,
+        1.62383,
+        -0.21707
+      ],
+      "normal": [
+        0.61546,
+        -0.16922,
+        -0.76979
+      ],
+      "neighbors": [
+        119,
+        122,
+        106,
+        111,
+        109,
+        101
+      ]
+    },
+    {
+      "id": 115,
+      "name": "shell_shard_115",
+      "wall_name": "shell_wall_115",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.01637,
+        1.67125,
+        0.28415
+      ],
+      "normal": [
+        -0.05743,
+        0.05286,
+        0.99695
+      ],
+      "neighbors": [
+        107,
+        110,
+        123,
+        102,
+        120,
+        112
+      ]
+    },
+    {
+      "id": 116,
+      "name": "shell_shard_116",
+      "wall_name": "shell_wall_116",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.18025,
+        1.60311,
+        -0.21643
+      ],
+      "normal": [
+        -0.61718,
+        -0.26446,
+        -0.74105
+      ],
+      "neighbors": [
+        108,
+        111,
+        124,
+        121,
+        103,
+        113
+      ]
+    },
+    {
+      "id": 117,
+      "name": "shell_shard_117",
+      "wall_name": "shell_wall_117",
+      "zone": "fruit_3",
+      "centroid": [
+        0.2564,
+        1.55828,
+        0.02958
+      ],
+      "normal": [
+        0.88063,
+        -0.46278,
+        0.10159
+      ],
+      "neighbors": [
+        122,
+        125,
+        109,
+        104,
+        69,
+        67
+      ]
+    },
+    {
+      "id": 118,
+      "name": "shell_shard_118",
+      "wall_name": "shell_wall_118",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.18325,
+        1.56388,
+        0.19006
+      ],
+      "normal": [
+        -0.62374,
+        -0.4387,
+        0.64691
+      ],
+      "neighbors": [
+        110,
+        123,
+        105,
+        113,
+        65,
+        126
+      ]
+    },
+    {
+      "id": 119,
+      "name": "shell_shard_119",
+      "wall_name": "shell_wall_119",
+      "zone": "fruit_3",
+      "centroid": [
+        0.06861,
+        1.52334,
+        -0.24038
+      ],
+      "normal": [
+        0.21804,
+        -0.60739,
+        -0.7639
+      ],
+      "neighbors": [
+        66,
+        124,
+        114,
+        111,
+        71,
+        74
+      ]
+    },
+    {
+      "id": 120,
+      "name": "shell_shard_120",
+      "wall_name": "shell_wall_120",
+      "zone": "fruit_3",
+      "centroid": [
+        0.14073,
+        1.53544,
+        0.21708
+      ],
+      "normal": [
+        0.45125,
+        -0.55844,
+        0.69607
+      ],
+      "neighbors": [
+        112,
+        125,
+        67,
+        123,
+        107,
+        70
+      ]
+    },
+    {
+      "id": 121,
+      "name": "shell_shard_121",
+      "wall_name": "shell_wall_121",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.21812,
+        1.49921,
+        -0.04053
+      ],
+      "normal": [
+        -0.70094,
+        -0.70122,
+        -0.13026
+      ],
+      "neighbors": [
+        68,
+        113,
+        65,
+        126,
+        116,
+        108
+      ]
+    },
+    {
+      "id": 122,
+      "name": "shell_shard_122",
+      "wall_name": "shell_wall_122",
+      "zone": "fruit_3",
+      "centroid": [
+        0.2245,
+        1.52455,
+        -0.08383
+      ],
+      "normal": [
+        0.74767,
+        -0.60255,
+        -0.27917
+      ],
+      "neighbors": [
+        117,
+        69,
+        114,
+        109,
+        64,
+        125
+      ]
+    },
+    {
+      "id": 123,
+      "name": "shell_shard_123",
+      "wall_name": "shell_wall_123",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.05124,
+        1.48991,
+        0.21583
+      ],
+      "normal": [
+        -0.15638,
+        -0.73599,
+        0.65868
+      ],
+      "neighbors": [
+        70,
+        118,
+        126,
+        67,
+        65,
+        115
+      ]
+    },
+    {
+      "id": 124,
+      "name": "shell_shard_124",
+      "wall_name": "shell_wall_124",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.03788,
+        1.46454,
+        -0.1883
+      ],
+      "normal": [
+        -0.11095,
+        -0.82679,
+        -0.55145
+      ],
+      "neighbors": [
+        66,
+        71,
+        119,
+        64,
+        127,
+        116
+      ]
+    },
+    {
+      "id": 125,
+      "name": "shell_shard_125",
+      "wall_name": "shell_wall_125",
+      "zone": "fruit_3",
+      "centroid": [
+        0.1328,
+        1.44579,
+        0.07909
+      ],
+      "normal": [
+        0.39173,
+        -0.89001,
+        0.2333
+      ],
+      "neighbors": [
+        67,
+        127,
+        64,
+        120,
+        117,
+        72
+      ]
+    },
+    {
+      "id": 126,
+      "name": "shell_shard_126",
+      "wall_name": "shell_wall_126",
+      "zone": "fruit_3",
+      "centroid": [
+        -0.08543,
+        1.42491,
+        0.05149
+      ],
+      "normal": [
+        -0.24973,
+        -0.95655,
+        0.15051
+      ],
+      "neighbors": [
+        65,
+        127,
+        64,
+        68,
+        67,
+        121
+      ]
+    },
+    {
+      "id": 127,
+      "name": "shell_shard_127",
+      "wall_name": "shell_wall_127",
+      "zone": "fruit_3",
+      "centroid": [
+        0.04581,
+        1.41385,
+        -0.0153
+      ],
+      "normal": [
+        0.13264,
+        -0.99017,
+        -0.0443
+      ],
+      "neighbors": [
+        64,
+        67,
+        125,
+        126,
+        66,
+        65
+      ]
+    }
+  ]
+}

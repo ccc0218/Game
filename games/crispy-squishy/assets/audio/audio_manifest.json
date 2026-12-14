@@ -1,0 +1,335 @@
+{
+  "sample_rate": 44100,
+  "works": {
+    "strawberry_cake": {
+      "crispy_snap": [
+        "cake_crispy_snap_01.wav",
+        "cake_crispy_snap_02.wav",
+        "cake_crispy_snap_03.wav",
+        "cake_crispy_snap_04.wav",
+        "cake_crispy_snap_05.wav"
+      ],
+      "crispy_shatter": [
+        "cake_crispy_shatter_01.wav",
+        "cake_crispy_shatter_02.wav",
+        "cake_crispy_shatter_03.wav",
+        "cake_crispy_shatter_04.wav",
+        "cake_crispy_shatter_05.wav"
+      ],
+      "crispy_hairline": [
+        "cake_crispy_hairline_01.wav",
+        "cake_crispy_hairline_02.wav",
+        "cake_crispy_hairline_03.wav"
+      ],
+      "squish_crunch": [
+        "cake_squish_qq_crunch_01.wav",
+        "cake_squish_qq_crunch_02.wav",
+        "cake_squish_qq_crunch_03.wav",
+        "cake_squish_qq_crunch_04.wav",
+        "cake_squish_qq_crunch_05.wav",
+        "cake_squish_qq_crunch_06.wav",
+        "cake_squish_qq_crunch_07.wav",
+        "cake_squish_qq_crunch_08.wav"
+      ],
+      "squish_soft": [
+        "cake_squish_qq_soft_01.wav",
+        "cake_squish_qq_soft_02.wav",
+        "cake_squish_qq_soft_03.wav",
+        "cake_squish_qq_soft_04.wav"
+      ],
+      "rebound": [
+        "cake_rebound_01.wav",
+        "cake_rebound_02.wav",
+        "cake_rebound_03.wav",
+        "cake_rebound_04.wav"
+      ],
+      "shard_drop": [
+        "cake_shard_drop_01.wav",
+        "cake_shard_drop_02.wav",
+        "cake_shard_drop_03.wav"
+      ],
+      "recoat": [
+        "recoat_glaze.wav"
+      ]
+    },
+    "cream_macaron": {
+      "crispy_snap": [
+        "macaron_meringue_snap_01.wav",
+        "macaron_meringue_snap_02.wav",
+        "macaron_meringue_snap_03.wav",
+        "macaron_meringue_snap_04.wav",
+        "macaron_meringue_snap_05.wav"
+      ],
+      "crispy_shatter": [
+        "macaron_meringue_shatter_01.wav",
+        "macaron_meringue_shatter_02.wav",
+        "macaron_meringue_shatter_03.wav",
+        "macaron_meringue_shatter_04.wav",
+        "macaron_meringue_shatter_05.wav"
+      ],
+      "crispy_hairline": [
+        "macaron_meringue_hairline_01.wav",
+        "macaron_meringue_hairline_02.wav",
+        "macaron_meringue_hairline_03.wav"
+      ],
+      "squish_crunch": [
+        "macaron_cream_crunch_01.wav",
+        "macaron_cream_crunch_02.wav",
+        "macaron_cream_crunch_03.wav",
+        "macaron_cream_crunch_04.wav",
+        "macaron_cream_crunch_05.wav",
+        "macaron_cream_crunch_06.wav",
+        "macaron_cream_crunch_07.wav",
+        "macaron_cream_crunch_08.wav"
+      ],
+      "squish_soft": [
+        "macaron_cream_soft_01.wav",
+        "macaron_cream_soft_02.wav",
+        "macaron_cream_soft_03.wav",
+        "macaron_cream_soft_04.wav"
+      ],
+      "rebound": [
+        "macaron_rebound_01.wav",
+        "macaron_rebound_02.wav",
+        "macaron_rebound_03.wav",
+        "macaron_rebound_04.wav"
+      ],
+      "shard_drop": [
+        "macaron_shard_drop_01.wav",
+        "macaron_shard_drop_02.wav",
+        "macaron_shard_drop_03.wav"
+      ],
+      "recoat": [
+        "recoat_glaze.wav"
+      ]
+    },
+    "tanghulu": {
+      "crispy_snap": [
+        "tanghulu_glass_snap_01.wav",
+        "tanghulu_glass_snap_02.wav",
+        "tanghulu_glass_snap_03.wav",
+        "tanghulu_glass_snap_04.wav",
+        "tanghulu_glass_snap_05.wav"
+      ],
+      "crispy_shatter": [
+        "tanghulu_glass_shatter_01.wav",
+        "tanghulu_glass_shatter_02.wav",
+        "tanghulu_glass_shatter_03.wav",
+        "tanghulu_glass_shatter_04.wav",
+        "tanghulu_glass_shatter_05.wav"
+      ],
+      "crispy_hairline": [
+        "tanghulu_glass_hairline_01.wav",
+        "tanghulu_glass_hairline_02.wav",
+        "tanghulu_glass_hairline_03.wav"
+      ],
+      "squish_crunch": [
+        "tanghulu_juicy_crunch_01.wav",
+        "tanghulu_juicy_crunch_02.wav",
+        "tanghulu_juicy_crunch_03.wav",
+        "tanghulu_juicy_crunch_04.wav",
+        "tanghulu_juicy_crunch_05.wav",
+        "tanghulu_juicy_crunch_06.wav",
+        "tanghulu_juicy_crunch_07.wav",
+        "tanghulu_juicy_crunch_08.wav"
+      ],
+      "squish_soft": [
+        "tanghulu_juicy_soft_01.wav",
+        "tanghulu_juicy_soft_02.wav",
+        "tanghulu_juicy_soft_03.wav",
+        "tanghulu_juicy_soft_04.wav"
+      ],
+      "rebound": [
+        "tanghulu_rebound_01.wav",
+        "tanghulu_rebound_02.wav",
+        "tanghulu_rebound_03.wav",
+        "tanghulu_rebound_04.wav"
+      ],
+      "shard_drop": [
+        "tanghulu_shard_drop_01.wav",
+        "tanghulu_shard_drop_02.wav",
+        "tanghulu_shard_drop_03.wav"
+      ],
+      "recoat": [
+        "recoat_glaze.wav"
+      ]
+    },
+    "crispy_donut": {
+      "crispy_snap": [
+        "donut_choco_snap_01.wav",
+        "donut_choco_snap_02.wav",
+        "donut_choco_snap_03.wav",
+        "donut_choco_snap_04.wav",
+        "donut_choco_snap_05.wav",
+        "donut_choco_snap_06.wav",
+        "donut_choco_snap_07.wav"
+      ],
+      "crispy_shatter": [
+        "donut_choco_shatter_01.wav",
+        "donut_choco_shatter_02.wav",
+        "donut_choco_shatter_03.wav",
+        "donut_choco_shatter_04.wav",
+        "donut_choco_shatter_05.wav",
+        "donut_choco_shatter_06.wav",
+        "donut_choco_shatter_07.wav"
+      ],
+      "crispy_hairline": [
+        "donut_choco_hairline_01.wav",
+        "donut_choco_hairline_02.wav",
+        "donut_choco_hairline_03.wav",
+        "donut_choco_hairline_04.wav",
+        "donut_choco_hairline_05.wav"
+      ],
+      "squish_crunch": [
+        "donut_bread_crunch_01.wav",
+        "donut_bread_crunch_02.wav",
+        "donut_bread_crunch_03.wav",
+        "donut_bread_crunch_04.wav",
+        "donut_bread_crunch_05.wav",
+        "donut_bread_crunch_06.wav",
+        "donut_bread_crunch_07.wav",
+        "donut_bread_crunch_08.wav",
+        "donut_bread_crunch_09.wav"
+      ],
+      "squish_soft": [
+        "donut_bread_soft_01.wav",
+        "donut_bread_soft_02.wav",
+        "donut_bread_soft_03.wav",
+        "donut_bread_soft_04.wav",
+        "donut_bread_soft_05.wav"
+      ],
+      "rebound": [
+        "donut_rebound_01.wav",
+        "donut_rebound_02.wav",
+        "donut_rebound_03.wav",
+        "donut_rebound_04.wav"
+      ],
+      "shard_drop": [
+        "donut_shard_drop_01.wav",
+        "donut_shard_drop_02.wav",
+        "donut_shard_drop_03.wav"
+      ],
+      "recoat": [
+        "recoat_glaze.wav"
+      ]
+    },
+    "honeycomb": {
+      "crispy_snap": [
+        "honeycomb_wax_snap_01.wav",
+        "honeycomb_wax_snap_02.wav",
+        "honeycomb_wax_snap_03.wav",
+        "honeycomb_wax_snap_04.wav",
+        "honeycomb_wax_snap_05.wav",
+        "honeycomb_wax_snap_06.wav",
+        "honeycomb_wax_snap_07.wav"
+      ],
+      "crispy_shatter": [
+        "honeycomb_wax_shatter_01.wav",
+        "honeycomb_wax_shatter_02.wav",
+        "honeycomb_wax_shatter_03.wav",
+        "honeycomb_wax_shatter_04.wav",
+        "honeycomb_wax_shatter_05.wav",
+        "honeycomb_wax_shatter_06.wav",
+        "honeycomb_wax_shatter_07.wav"
+      ],
+      "crispy_hairline": [
+        "honeycomb_wax_hairline_01.wav",
+        "honeycomb_wax_hairline_02.wav",
+        "honeycomb_wax_hairline_03.wav",
+        "honeycomb_wax_hairline_04.wav",
+        "honeycomb_wax_hairline_05.wav"
+      ],
+      "squish_crunch": [
+        "honeycomb_ooze_crunch_01.wav",
+        "honeycomb_ooze_crunch_02.wav",
+        "honeycomb_ooze_crunch_03.wav",
+        "honeycomb_ooze_crunch_04.wav",
+        "honeycomb_ooze_crunch_05.wav",
+        "honeycomb_ooze_crunch_06.wav",
+        "honeycomb_ooze_crunch_07.wav",
+        "honeycomb_ooze_crunch_08.wav",
+        "honeycomb_ooze_crunch_09.wav"
+      ],
+      "squish_soft": [
+        "honeycomb_ooze_soft_01.wav",
+        "honeycomb_ooze_soft_02.wav",
+        "honeycomb_ooze_soft_03.wav",
+        "honeycomb_ooze_soft_04.wav",
+        "honeycomb_ooze_soft_05.wav"
+      ],
+      "rebound": [
+        "honeycomb_rebound_01.wav",
+        "honeycomb_rebound_02.wav",
+        "honeycomb_rebound_03.wav",
+        "honeycomb_rebound_04.wav"
+      ],
+      "shard_drop": [
+        "honeycomb_shard_drop_01.wav",
+        "honeycomb_shard_drop_02.wav",
+        "honeycomb_shard_drop_03.wav"
+      ],
+      "recoat": [
+        "recoat_glaze.wav"
+      ]
+    },
+    "popsicle": {
+      "crispy_snap": [
+        "popsicle_frost_snap_01.wav",
+        "popsicle_frost_snap_02.wav",
+        "popsicle_frost_snap_03.wav",
+        "popsicle_frost_snap_04.wav",
+        "popsicle_frost_snap_05.wav",
+        "popsicle_frost_snap_06.wav",
+        "popsicle_frost_snap_07.wav"
+      ],
+      "crispy_shatter": [
+        "popsicle_frost_shatter_01.wav",
+        "popsicle_frost_shatter_02.wav",
+        "popsicle_frost_shatter_03.wav",
+        "popsicle_frost_shatter_04.wav",
+        "popsicle_frost_shatter_05.wav",
+        "popsicle_frost_shatter_06.wav",
+        "popsicle_frost_shatter_07.wav"
+      ],
+      "crispy_hairline": [
+        "popsicle_frost_hairline_01.wav",
+        "popsicle_frost_hairline_02.wav",
+        "popsicle_frost_hairline_03.wav",
+        "popsicle_frost_hairline_04.wav",
+        "popsicle_frost_hairline_05.wav"
+      ],
+      "squish_crunch": [
+        "popsicle_gelato_crunch_01.wav",
+        "popsicle_gelato_crunch_02.wav",
+        "popsicle_gelato_crunch_03.wav",
+        "popsicle_gelato_crunch_04.wav",
+        "popsicle_gelato_crunch_05.wav",
+        "popsicle_gelato_crunch_06.wav",
+        "popsicle_gelato_crunch_07.wav",
+        "popsicle_gelato_crunch_08.wav",
+        "popsicle_gelato_crunch_09.wav"
+      ],
+      "squish_soft": [
+        "popsicle_gelato_soft_01.wav",
+        "popsicle_gelato_soft_02.wav",
+        "popsicle_gelato_soft_03.wav",
+        "popsicle_gelato_soft_04.wav",
+        "popsicle_gelato_soft_05.wav"
+      ],
+      "rebound": [
+        "popsicle_rebound_01.wav",
+        "popsicle_rebound_02.wav",
+        "popsicle_rebound_03.wav",
+        "popsicle_rebound_04.wav"
+      ],
+      "shard_drop": [
+        "popsicle_shard_drop_01.wav",
+        "popsicle_shard_drop_02.wav",
+        "popsicle_shard_drop_03.wav"
+      ],
+      "recoat": [
+        "recoat_glaze.wav"
+      ]
+    }
+  }
+}
