@@ -154,8 +154,8 @@ def optimize_glb_bytes(glb_path: Path, max_tex_dim=512) -> bytes:
     return data
 
 
-def optimize_wav_bytes(wav_path: Path, target_sr=28000) -> bytes:
-    """Resample 44.1kHz stereo WAV cleanly to 28kHz stereo (keeps crisp ASMR highs up to 14kHz, saves ~36%)."""
+def optimize_wav_bytes(wav_path: Path, target_sr=22050) -> bytes:
+    """Resample 44.1kHz stereo WAV cleanly to 22.05kHz stereo (exact 2:1, super crisp & lightweight!)."""
     with wave.open(str(wav_path), "rb") as wf:
         nch = wf.getnchannels()
         sr = wf.getframerate()
@@ -164,12 +164,11 @@ def optimize_wav_bytes(wav_path: Path, target_sr=28000) -> bytes:
     arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32767.0
     if nch == 2:
         arr = arr.reshape(-1, 2)
-        # 44100 -> 28000 ratio = 280 / 441 = 40 / 63
-        res_l = resample_poly(arr[:, 0], 40, 63)
-        res_r = resample_poly(arr[:, 1], 40, 63)
+        res_l = resample_poly(arr[:, 0], 1, 2)
+        res_r = resample_poly(arr[:, 1], 1, 2)
         out = np.stack([res_l, res_r], axis=1)
     else:
-        out = resample_poly(arr, 40, 63)
+        out = resample_poly(arr, 1, 2)
 
     pcm = np.clip(out * 32767.0, -32768, 32767).astype(np.int16)
     buf = io.BytesIO()

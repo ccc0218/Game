@@ -25,27 +25,27 @@ import { AsmrAudioEngine } from "./audio-engine.js";
 const WORKS_CONFIG = {
   strawberry_cake: {
     id: "strawberry_cake",
-    edition: "作品 #01",
+    edition: "#01",
     icon: "🍓",
-    title: "草莓千層脆皮捏捏",
-    subtitle: "捏碎外層亮澤脆皮，露出多層海綿蛋糕與奶油餡，體驗清脆＋QQ 雙重 ASMR",
+    title: "草莓千層蛋糕",
+    subtitle: "糖霜脆皮・海綿蛋糕",
     glbUrl: "../assets/models/strawberry_crispy_cake.glb",
     metaUrl: "../assets/models/cake_metadata.json",
-    integrityLabel: "脆皮完整度",
-    styleMenuHeading: "🍰 選擇蛋糕脆皮樣式與口味",
-    mixerTitle: "🎧 草莓蛋糕 ASMR 調音台",
-    crispyVolLabel: "✨ 糖衣脆皮破裂聲 (Wax/Glaze)",
-    squishVolLabel: "🍮 QQ 海綿蛋糕 + 碎皮揉捏聲",
-    testCrispyLabel: "▶ 試聽糖霜咔嚓",
-    testSquishLabel: "▶ 試聽 QQ + 碎皮",
+    integrityLabel: "完整度",
+    styleMenuHeading: "🍰 選擇口味",
+    mixerTitle: "🎧 草莓蛋糕",
+    crispyVolLabel: "脆皮",
+    squishVolLabel: "內層",
+    testCrispyLabel: "▶ 脆皮",
+    testSquishLabel: "▶ 內層",
     cameraPos: [2.78, 2.38, 3.22],
     cameraTarget: [0, 0.56, 0],
     defaultStyle: "creamy_white",
     styles: [
       {
         id: "creamy_white",
-        name: "經典白巧脆皮",
-        desc: "香濃牛奶白巧外殼・金黃海綿",
+        name: "白巧脆皮",
+        desc: "牛奶白巧・金黃海綿",
         swatch: "linear-gradient(135deg, #fffdf7 0%, #f3e4c8 100%)",
         shell: { color: 0xfdf5e6, opacity: 0.96, roughness: 0.13, clearcoat: 1.0, sheenColor: 0xfff6e5 },
         spongeTint: 0xffffff,
@@ -55,7 +55,7 @@ const WORKS_CONFIG = {
       {
         id: "crystal_sugar",
         name: "透明冰糖霜",
-        desc: "微透琉璃脆皮・隱約透出千層",
+        desc: "微透糖霜・透見千層",
         swatch: "linear-gradient(135deg, #ffffff 0%, #f8e5b5 55%, #f5c9cf 100%)",
         shell: { color: 0xfffcf6, opacity: 0.44, roughness: 0.06, clearcoat: 1.0, sheenColor: 0xffffff },
         spongeTint: 0xffffff,
@@ -64,8 +64,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "strawberry_choc",
-        name: "草莓粉巧脆皮",
-        desc: "粉嫩草莓白巧・甜美莓果奶油",
+        name: "草莓粉巧",
+        desc: "草莓白巧・莓果奶油",
         swatch: "linear-gradient(135deg, #ffd4df 0%, #f69cb2 100%)",
         shell: { color: 0xffd2de, opacity: 0.96, roughness: 0.14, clearcoat: 1.0, sheenColor: 0xffeef2 },
         spongeTint: 0xfff8f0,
@@ -74,8 +74,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "uji_matcha",
-        name: "宇治抹茶脆皮",
-        desc: "清新抹茶脆殼・抹茶生乳夾心",
+        name: "宇治抹茶",
+        desc: "抹茶脆殼・生乳夾心",
         swatch: "linear-gradient(135deg, #d7e8b6 0%, #98be72 100%)",
         shell: { color: 0xc8dfa3, opacity: 0.96, roughness: 0.16, clearcoat: 0.95, sheenColor: 0xeaf5d8 },
         spongeTint: 0xfaf7df,
@@ -87,27 +87,27 @@ const WORKS_CONFIG = {
 
   cream_macaron: {
     id: "cream_macaron",
-    edition: "作品 #02",
+    edition: "#02",
     icon: "🩷",
-    title: "脆皮奶油馬卡龍",
-    subtitle: "壓碎空心蛋白酥圓頂與蕾絲裙邊，感受濃郁奶油夾心與酥碎沙沙 ASMR",
+    title: "奶油馬卡龍",
+    subtitle: "蛋白酥殼・厚奶油",
     glbUrl: "../assets/models/cream_macaron.glb",
     metaUrl: "../assets/models/macaron_metadata.json",
-    integrityLabel: "蛋白酥脆殼完整度",
-    styleMenuHeading: "🩷 選擇馬卡龍顏色與口味",
-    mixerTitle: "🎧 奶油馬卡龍 ASMR 調音台",
-    crispyVolLabel: "🫧 空心蛋白酥脆裂聲 (Meringue)",
-    squishVolLabel: "🧈 濃郁奶油擠壓 + 酥碎沙沙聲",
-    testCrispyLabel: "▶ 試聽空心酥脆",
-    testSquishLabel: "▶ 試聽奶油擠壓",
+    integrityLabel: "完整度",
+    styleMenuHeading: "🩷 選擇口味",
+    mixerTitle: "🎧 馬卡龍",
+    crispyVolLabel: "脆皮",
+    squishVolLabel: "內層",
+    testCrispyLabel: "▶ 脆皮",
+    testSquishLabel: "▶ 內層",
     cameraPos: [2.72, 1.98, 3.12],
     cameraTarget: [0, 0.58, 0],
     defaultStyle: "rose_raspberry",
     styles: [
       {
         id: "rose_raspberry",
-        name: "法式玫瑰覆盆莓",
-        desc: "粉嫩玫瑰蛋白酥・香草鮮奶油",
+        name: "玫瑰覆盆莓",
+        desc: "粉紅酥殼・香草奶油",
         swatch: "linear-gradient(135deg, #fbc8d4 0%, #f19ab0 100%)",
         shellColor: 0xf7b9c8,
         footColor: 0xf1a1b5,
@@ -116,8 +116,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "matcha_milk",
-        name: "宇治抹茶生乳",
-        desc: "溫潤抹茶餅殼・北海道生乳霜",
+        name: "宇治抹茶",
+        desc: "抹茶餅殼・生乳霜",
         swatch: "linear-gradient(135deg, #cfe3ad 0%, #95bc72 100%)",
         shellColor: 0xb8d493,
         footColor: 0xa2c179,
@@ -126,8 +126,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "seasalt_blueberry",
-        name: "海鹽香草藍莓",
-        desc: "粉藍雲朵外殼・藍莓奶霜夾心",
+        name: "海鹽藍莓",
+        desc: "粉藍外殼・藍莓奶霜",
         swatch: "linear-gradient(135deg, #c6e4fa 0%, #8bc2ed 100%)",
         shellColor: 0xaad4f5,
         footColor: 0x8ec0e8,
@@ -136,8 +136,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "lemon_passion",
-        name: "檸檬百香奶油",
-        desc: "鵝黃檸檬酥殼・酸甜檸檬凝乳",
+        name: "檸檬百香",
+        desc: "鵝黃酥殼・檸檬凝乳",
         swatch: "linear-gradient(135deg, #fff0a8 0%, #f7d463 100%)",
         shellColor: 0xfce186,
         footColor: 0xf2cd5c,
@@ -146,8 +146,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "lavender_taro",
-        name: "薰衣草芋泥奶霜",
-        desc: "夢幻紫丁香殼・綿密芋泥生乳",
+        name: "薰衣草芋泥",
+        desc: "紫丁香殼・芋泥生乳",
         swatch: "linear-gradient(135deg, #e2d0f7 0%, #bfa0e6 100%)",
         shellColor: 0xd3b9f0,
         footColor: 0xbd9ce3,
@@ -156,8 +156,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "caramel_cocoa",
-        name: "焦糖生巧海鹽",
-        desc: "烘焙可可餅殼・絲滑生巧甘納許",
+        name: "焦糖生巧",
+        desc: "可可餅殼・生巧內餡",
         swatch: "linear-gradient(135deg, #c79a79 0%, #8c5c3e 100%)",
         shellColor: 0xb88664,
         footColor: 0x9e6d4d,
@@ -169,43 +169,43 @@ const WORKS_CONFIG = {
 
   tanghulu: {
     id: "tanghulu",
-    edition: "作品 #03",
+    edition: "#03",
     icon: "🍡",
-    title: "冰糖脆皮糖葫蘆",
-    subtitle: "捏碎晶透硬脆玻璃糖衣，露出水潤爆汁 Q 彈鮮果，享受極致咔嘣＋噗滋 ASMR",
+    title: "冰糖葫蘆",
+    subtitle: "玻璃糖衣・多汁鮮果",
     glbUrl: "../assets/models/tanghulu.glb",
     metaUrl: "../assets/models/tanghulu_metadata.json",
-    integrityLabel: "冰糖玻璃殼完整度",
-    styleMenuHeading: "🍡 選擇糖葫蘆水果與糖衣口味",
-    mixerTitle: "🎧 冰糖葫蘆 ASMR 調音台",
-    crispyVolLabel: "💎 結晶冰糖玻璃爆裂聲 (Glass Candy)",
-    squishVolLabel: "🍓 爆汁鮮果 + 硬糖碴嚼脆聲",
-    testCrispyLabel: "▶ 試聽玻璃冰糖脆裂",
-    testSquishLabel: "▶ 試聽爆汁果肉＋糖碴",
+    integrityLabel: "完整度",
+    styleMenuHeading: "🍡 選擇口味",
+    mixerTitle: "🎧 冰糖葫蘆",
+    crispyVolLabel: "脆皮",
+    squishVolLabel: "內層",
+    testCrispyLabel: "▶ 脆皮",
+    testSquishLabel: "▶ 內層",
     cameraPos: [2.65, 1.55, 3.35],
     cameraTarget: [0, 0.96, 0],
     defaultStyle: "classic_strawberry",
     styles: [
       {
         id: "classic_strawberry",
-        name: "經典草莓冰糖",
-        desc: "4 顆紅寶石草莓・剔透光滑糖衣",
+        name: "經典草莓",
+        desc: "紅寶石草莓・剔透糖衣",
         swatch: "linear-gradient(135deg, #ff5e6c 0%, #c71f37 65%, #fff5dc 100%)",
-        fruitColors: [0xd92638, 0xe02c3d, 0xd82536, 0xe33040],
-        showSeeds: true,
+        fruitColors: [0xc41224, 0xcc1628, 0xbf1022, 0xd1182b],
+        berryMask: [true, true, true, true],
         showCalyx: true,
         shellColor: 0xfffaf0,
-        shellOpacity: 0.28,
+        shellOpacity: 0.16,
         initialCrackRatio: 0.0,
         crumbColor: 0xfff8ea,
       },
       {
         id: "shine_muscat",
-        name: "晴王麝香葡萄",
-        desc: "翡翠綠麝香葡萄・無瑕水晶糖衣",
+        name: "麝香葡萄",
+        desc: "翡翠葡萄・水晶糖衣",
         swatch: "linear-gradient(135deg, #c7f07b 0%, #6eb83b 100%)",
         fruitColors: [0x82c946, 0x8cd14f, 0x7ec443, 0x91d656],
-        showSeeds: false,
+        berryMask: [false, false, false, false],
         showCalyx: false,
         shellColor: 0xf8fff0,
         shellOpacity: 0.26,
@@ -214,11 +214,11 @@ const WORKS_CONFIG = {
       },
       {
         id: "mixed_fruit",
-        name: "綜合水果派對",
-        desc: "草莓・蜜柑・晴王葡萄・藍莓",
+        name: "綜合水果",
+        desc: "草莓・橘・葡萄・藍莓",
         swatch: "linear-gradient(135deg, #e83b4a 0%, #ff9b26 36%, #83cc49 70%, #5852b5 100%)",
         fruitColors: [0x524fb0, 0x82ca47, 0xff9224, 0xe02b3c],
-        showSeeds: false,
+        berryMask: [false, false, false, true],
         showCalyx: true,
         shellColor: 0xfffcf5,
         shellOpacity: 0.27,
@@ -227,11 +227,11 @@ const WORKS_CONFIG = {
       },
       {
         id: "classic_hawthorn",
-        name: "古早味紅山楂",
-        desc: "經典深紅山楂・少許手作冷卻細紋",
+        name: "古早紅山楂",
+        desc: "深紅山楂・微冰裂紋",
         swatch: "linear-gradient(135deg, #c92a2a 0%, #8a1616 70%, #ffd88a 100%)",
         fruitColors: [0xb32024, 0xbd2428, 0xb01e22, 0xc2272c],
-        showSeeds: false,
+        berryMask: [false, false, false, false],
         showCalyx: false,
         shellColor: 0xffeec8,
         shellOpacity: 0.34,
@@ -240,14 +240,14 @@ const WORKS_CONFIG = {
       },
       {
         id: "amber_caramel",
-        name: "焦糖琥珀草莓",
-        desc: "琥珀焦糖脆殼・帶自然冰裂紋理",
+        name: "琥珀焦糖",
+        desc: "焦糖草莓・自然裂紋",
         swatch: "linear-gradient(135deg, #f5b95b 0%, #c96f1a 100%)",
-        fruitColors: [0xcf2434, 0xd62839, 0xc92030, 0xdb2c3d],
-        showSeeds: true,
+        fruitColors: [0xb81020, 0xc21426, 0xb50e1e, 0xc71628],
+        berryMask: [true, true, true, true],
         showCalyx: true,
         shellColor: 0xf7b955,
-        shellOpacity: 0.42,
+        shellOpacity: 0.28,
         initialCrackRatio: 0.14,
         crumbColor: 0xf5c069,
       },
@@ -256,27 +256,27 @@ const WORKS_CONFIG = {
 
   crispy_donut: {
     id: "crispy_donut",
-    edition: "作品 #04",
+    edition: "#04",
     icon: "🍩",
-    title: "脆皮淋面甜甜圈",
-    subtitle: "壓碎厚實調溫巧克力脆衣，享受蓬鬆空氣感布里歐麵包與咔扣碎塊 ASMR",
+    title: "淋面甜甜圈",
+    subtitle: "厚巧脆衣・蓬鬆麵包",
     glbUrl: "../assets/models/crispy_donut.glb",
     metaUrl: "../assets/models/donut_metadata.json",
-    integrityLabel: "淋面脆衣完整度",
-    styleMenuHeading: "🍩 選擇甜甜圈淋面與彩糖口味",
-    mixerTitle: "🎧 甜甜圈 ASMR",
-    crispyVolLabel: "🍫 厚巧脆衣斷裂 (Chocolate Snap)",
-    squishVolLabel: "🥐 蓬鬆麵包氣孔 + 碎塊聲",
-    testCrispyLabel: "▶ 厚巧咔扣",
-    testSquishLabel: "▶ 麵包呼嘶",
+    integrityLabel: "完整度",
+    styleMenuHeading: "🍩 選擇口味",
+    mixerTitle: "🎧 甜甜圈",
+    crispyVolLabel: "脆皮",
+    squishVolLabel: "內層",
+    testCrispyLabel: "▶ 脆皮",
+    testSquishLabel: "▶ 內層",
     cameraPos: [2.25, 2.22, 2.58],
     cameraTarget: [0, 0.30, 0],
     defaultStyle: "strawberry_sprinkle",
     styles: [
       {
         id: "strawberry_sprinkle",
-        name: "草莓粉巧彩糖",
-        desc: "粉嫩草莓白巧・夢幻彩虹糖針",
+        name: "草莓彩糖",
+        desc: "草莓粉巧・彩虹糖針",
         swatch: "linear-gradient(135deg, #ffc4d6 0%, #f58cab 100%)",
         shellColor: 0xf7adc2,
         sprinklePalette: [0xfffef8, 0xffe478, 0x9be2ff, 0xb8f0b8, 0xdab8ff, 0xff85a1],
@@ -284,8 +284,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "dark_choco_crunch",
-        name: "濃醇黑巧脆皮",
-        desc: "70% 苦甜調溫黑巧・金白脆糖",
+        name: "濃醇黑巧",
+        desc: "70% 黑巧・金白脆糖",
         swatch: "linear-gradient(135deg, #5c3726 0%, #2f180e 100%)",
         shellColor: 0x45261a,
         sprinklePalette: [0xfff6e0, 0xf5cf72, 0xe8b058, 0xffffff, 0xd89f5c, 0xfff0cc],
@@ -293,8 +293,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "vanilla_sugar_glaze",
-        name: "經典香草糖霜",
-        desc: "純白香草牛奶脆衣・繽紛彩糖",
+        name: "香草糖霜",
+        desc: "純白糖霜・繽紛彩糖",
         swatch: "linear-gradient(135deg, #ffffff 0%, #f3e8d6 100%)",
         shellColor: 0xfbf5ea,
         sprinklePalette: [0xff7b9c, 0xffd166, 0x70d6ff, 0x8be28b, 0xc99eff, 0xff9f68],
@@ -302,8 +302,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "matcha_white_choc",
-        name: "宇治抹茶脆巧",
-        desc: "靜岡濃抹脆皮・櫻花奶油糖針",
+        name: "宇治抹茶",
+        desc: "濃抹脆巧・櫻花糖針",
         swatch: "linear-gradient(135deg, #bad88d 0%, #6f9e49 100%)",
         shellColor: 0x8fb862,
         sprinklePalette: [0xfffdf5, 0xffcad8, 0xe8f5cf, 0xf7e19c, 0xffffff, 0xffb3c6],
@@ -311,8 +311,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "caramel_maple",
-        name: "焦糖楓糖脆衣",
-        desc: "烘焙焦糖楓糖脆殼・金棕糖粒",
+        name: "焦糖楓糖",
+        desc: "楓糖脆殼・金棕糖粒",
         swatch: "linear-gradient(135deg, #ebb068 0%, #b86c25 100%)",
         shellColor: 0xd9934c,
         sprinklePalette: [0xfff4d6, 0x7a4424, 0xf7cb72, 0xffffff, 0xc97b38, 0xffe9b5],
@@ -323,27 +323,27 @@ const WORKS_CONFIG = {
 
   honeycomb: {
     id: "honeycomb",
-    edition: "作品 #05",
+    edition: "#05",
     icon: "🍯",
-    title: "脆皮蜂蜜蜂巢",
-    subtitle: "壓破六角結晶蜂蠟封蓋，露出濃稠流心蜂蜜與嚼脆蜂蠟 ASMR",
+    title: "蜂蜜蜂巢",
+    subtitle: "結晶蜂蠟・流心金蜜",
     glbUrl: "../assets/models/crispy_honeycomb.glb",
     metaUrl: "../assets/models/honeycomb_metadata.json",
-    integrityLabel: "蜂蠟封蓋完整度",
-    styleMenuHeading: "🍯 選擇蜂蜜蜂巢風味與色澤",
-    mixerTitle: "🎧 蜂蜜蜂巢 ASMR",
-    crispyVolLabel: "🐝 六角蜂蠟壓破 (Beeswax Crunch)",
-    squishVolLabel: "🍯 濃稠流蜜爆漿 + 蜂蠟嚼脆",
-    testCrispyLabel: "▶ 蜂蠟啵咔",
-    testSquishLabel: "▶ 流蜜咕嚕",
+    integrityLabel: "完整度",
+    styleMenuHeading: "🍯 選擇風味",
+    mixerTitle: "🎧 蜂蜜蜂巢",
+    crispyVolLabel: "脆皮",
+    squishVolLabel: "內層",
+    testCrispyLabel: "▶ 脆皮",
+    testSquishLabel: "▶ 內層",
     cameraPos: [2.25, 2.15, 2.52],
     cameraTarget: [0, 0.42, 0],
     defaultStyle: "wildflower_gold",
     styles: [
       {
         id: "wildflower_gold",
-        name: "野生百花金蜜",
-        desc: "天然琥珀金蜜・霜金結晶蜂蠟",
+        name: "百花金蜜",
+        desc: "琥珀金蜜・霜金蜂蠟",
         swatch: "linear-gradient(135deg, #ffd56b 0%, #d97e08 100%)",
         capColor: 0xf2c155,
         waxColor: 0xd48415,
@@ -352,8 +352,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "acacia_crystal",
-        name: "晶透洋槐冰蜜",
-        desc: "香檳金洋槐蜜・半透薄蠟蓋",
+        name: "洋槐冰蜜",
+        desc: "香檳金蜜・薄蠟封蓋",
         swatch: "linear-gradient(135deg, #ffe994 0%, #e5a928 100%)",
         capColor: 0xf8db7a,
         waxColor: 0xe0a22e,
@@ -362,8 +362,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "manuka_amber",
-        name: "麥蘆卡濃琥珀",
-        desc: "深琥珀麥蘆卡蜜・焦金厚蠟殼",
+        name: "麥蘆卡琥珀",
+        desc: "深琥珀蜜・焦金厚蠟",
         swatch: "linear-gradient(135deg, #d98a2b 0%, #873a04 100%)",
         capColor: 0xd4923b,
         waxColor: 0xa65810,
@@ -372,8 +372,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "sakura_rose_honey",
-        name: "櫻花玫瑰花蜜",
-        desc: "粉嫩玫瑰花蜜・柔粉晶糖蜂蠟",
+        name: "櫻花玫瑰蜜",
+        desc: "玫瑰花蜜・柔粉蜂蠟",
         swatch: "linear-gradient(135deg, #ffc2d4 0%, #e35d82 100%)",
         capColor: 0xf7b2c7,
         waxColor: 0xe07798,
@@ -382,8 +382,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "matcha_yuzu_honey",
-        name: "柚香青檸花蜜",
-        desc: "清新青柚蜂蜜・嫩綠植萃蜂蠟",
+        name: "柚香青檸蜜",
+        desc: "青柚花蜜・嫩綠蜂蠟",
         swatch: "linear-gradient(135deg, #d8ec84 0%, #7fb025 100%)",
         capColor: 0xd1e57e,
         waxColor: 0x99bd38,
@@ -395,27 +395,27 @@ const WORKS_CONFIG = {
 
   popsicle: {
     id: "popsicle",
-    edition: "作品 #06",
+    edition: "#06",
     icon: "🍦",
-    title: "脆皮雪糕冰棒",
-    subtitle: "壓碎極冷冷凍脆皮外殼，感受綿密雪酪微冰沙與杏仁脆片 ASMR",
+    title: "脆皮雪糕",
+    subtitle: "冷凍冰殼・綿密雪酪",
     glbUrl: "../assets/models/crispy_popsicle.glb",
     metaUrl: "../assets/models/popsicle_metadata.json",
-    integrityLabel: "冷凍脆皮完整度",
-    styleMenuHeading: "🍦 選擇雪糕冰棒口味與脆皮",
-    mixerTitle: "🎧 脆皮雪糕 ASMR",
-    crispyVolLabel: "❄️ 冷凍冰殼脆裂 (Frozen Shell)",
-    squishVolLabel: "🍦 綿密雪酪沙沙 + 碎脆皮聲",
-    testCrispyLabel: "▶ 冰殼咔嚓",
-    testSquishLabel: "▶ 雪酪沙沙",
+    integrityLabel: "完整度",
+    styleMenuHeading: "🍦 選擇口味",
+    mixerTitle: "🎧 脆皮雪糕",
+    crispyVolLabel: "脆皮",
+    squishVolLabel: "內層",
+    testCrispyLabel: "▶ 脆皮",
+    testSquishLabel: "▶ 內層",
     cameraPos: [1.85, 1.48, 3.08],
     cameraTarget: [0, 0.92, 0],
     defaultStyle: "magnum_almond",
     styles: [
       {
         id: "magnum_almond",
-        name: "經典杏仁脆巧",
-        desc: "牛奶巧克力脆殼・烘烤杏仁碎・香草雪糕",
+        name: "杏仁脆巧",
+        desc: "牛奶巧殼・烘烤杏仁",
         swatch: "linear-gradient(135deg, #875234 0%, #4d2915 70%, #f0c98d 100%)",
         shellColor: 0x6b3e24,
         shellOpacity: 1.0,
@@ -426,8 +426,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "strawberry_milk",
-        name: "草莓牛奶雪糕",
-        desc: "粉嫩草莓白巧脆殼・白巧脆粒・草莓雪糕",
+        name: "草莓牛奶",
+        desc: "草莓白巧・莓果雪糕",
         swatch: "linear-gradient(135deg, #ffbed1 0%, #eb7597 100%)",
         shellColor: 0xf49bb6,
         shellOpacity: 1.0,
@@ -438,8 +438,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "matcha_milk",
-        name: "宇治抹茶雪糕",
-        desc: "濃郁靜岡抹茶脆衣・北海道生乳雪糕",
+        name: "宇治抹茶",
+        desc: "濃抹脆衣・生乳雪糕",
         swatch: "linear-gradient(135deg, #a8cf7a 0%, #567d34 100%)",
         shellColor: 0x6d9444,
         shellOpacity: 1.0,
@@ -450,8 +450,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "soda_ice_bar",
-        name: "蘇打海鹽冰棒",
-        desc: "微透沁涼藍蘇打冰殼・純白牛奶雪糕",
+        name: "蘇打海鹽",
+        desc: "半透蘇打・牛奶內芯",
         swatch: "linear-gradient(135deg, #b8eaff 0%, #4eb6eb 100%)",
         shellColor: 0x7ed4fa,
         shellOpacity: 0.62,
@@ -462,8 +462,8 @@ const WORKS_CONFIG = {
       },
       {
         id: "mango_passion",
-        name: "芒果百香雪酪",
-        desc: "亮黃芒果脆皮外殼・熱帶芒果香草芯",
+        name: "芒果百香",
+        desc: "芒果脆殼・熱帶雪酪",
         swatch: "linear-gradient(135deg, #ffe066 0%, #f2991d 100%)",
         shellColor: 0xfab938,
         shellOpacity: 1.0,
@@ -501,13 +501,17 @@ camera.position.set(2.78, 2.38, 3.22);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.04;
+renderer.toneMappingExposure = 1.07;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 container.appendChild(renderer.domElement);
+
+let shadowDirty = true;
+let frameCounter = 0;
 
 /**
  * Build a true Photo-Studio Light-Tent Environment for PMREM reflections!
@@ -574,10 +578,10 @@ scene.environmentIntensity = 0.92;
 const hemiLight = new THREE.HemisphereLight(0xfffaf3, 0xead7c3, 0.92);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.65);
+const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.68);
 keyLight.position.set(3.4, 5.8, 3.6);
 keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.mapSize.set(1024, 1024);
 keyLight.shadow.camera.near = 1.0;
 keyLight.shadow.camera.far = 14.0;
 const sBound = 2.6;
@@ -586,17 +590,22 @@ keyLight.shadow.camera.right = sBound;
 keyLight.shadow.camera.top = sBound;
 keyLight.shadow.camera.bottom = -sBound;
 keyLight.shadow.bias = -0.0005;
-keyLight.shadow.normalBias = 0.012;
-keyLight.shadow.radius = 5;
+keyLight.shadow.normalBias = 0.014;
+keyLight.shadow.radius = 3;
 scene.add(keyLight);
 
-const fillLight = new THREE.DirectionalLight(0xffefe2, 0.68);
+const fillLight = new THREE.DirectionalLight(0xffefe2, 0.72);
 fillLight.position.set(-4.0, 3.2, 2.8);
 scene.add(fillLight);
 
-const rimLight = new THREE.DirectionalLight(0xffe9ef, 0.72);
+const rimLight = new THREE.DirectionalLight(0xffe9ef, 0.75);
 rimLight.position.set(-1.5, 3.5, -4.2);
 scene.add(rimLight);
+
+// Warm backlit subsurface-style rim glow (makes strawberries, honey & glaze look appetizingly translucent!)
+const sssBackLight = new THREE.DirectionalLight(0xff8468, 0.62);
+sssBackLight.position.set(0.4, 2.2, -3.8);
+scene.add(sssBackLight);
 
 // Soft warm beige silicone/leather studio desk mat (exact match to Nano Banana concept renders!)
 function buildStudioDeskMat() {
@@ -721,7 +730,7 @@ function spawnCrispyCrumbs(origin, normal, count = 7) {
     const scale = 0.52 + Math.random() * 1.12;
     mesh.scale.set(scale * 1.35, scale * 0.42, scale);
     mesh.position.copy(origin).addScaledVector(normal, 0.02);
-    mesh.castShadow = true;
+    mesh.castShadow = false;
 
     const vel = normal.clone().multiplyScalar(0.70 + Math.random() * 1.10);
     vel.x += (Math.random() - 0.5) * 1.25;
@@ -831,14 +840,21 @@ function applyStylePreset(styleId) {
       activeMaterials.shellWall.needsUpdate = true;
     }
     if (activeMaterials.fruits) {
+      const mask = preset.berryMask || [false, false, false, false];
       preset.fruitColors.forEach((hex, idx) => {
-        if (activeMaterials.fruits[idx]) {
-          activeMaterials.fruits[idx].color.setHex(hex);
-          activeMaterials.fruits[idx].sheenColor.setHex(hex).lerp(new THREE.Color(0xffffff), 0.45);
+        const fMat = activeMaterials.fruits[idx];
+        if (fMat) {
+          const isBerry = !!mask[idx];
+          fMat.color.setHex(hex);
+          fMat.map = isBerry ? (fMat.userData.origMap || null) : null;
+          fMat.normalScale.set(isBerry ? 1.25 : 0.06, isBerry ? 1.25 : 0.06);
+          fMat.emissive.setHex(isBerry ? 0x260407 : 0x000000);
+          fMat.emissiveIntensity = isBerry ? 0.16 : 0.0;
+          fMat.sheenColor.setHex(isBerry ? 0xff6b72 : hex).lerp(new THREE.Color(0xffffff), 0.35);
+          fMat.needsUpdate = true;
         }
       });
     }
-    if (activeMaterials.seedsMesh) activeMaterials.seedsMesh.visible = !!preset.showSeeds;
     if (activeMaterials.calyxMesh) activeMaterials.calyxMesh.visible = !!preset.showCalyx;
     crumbMat.color.setHex(preset.crumbColor);
 
@@ -869,6 +885,10 @@ function applyStylePreset(styleId) {
       activeMaterials.shell.sheenColor.setHex(preset.capColor).lerp(new THREE.Color(0xffffff), 0.5);
       activeMaterials.shell.needsUpdate = true;
     }
+    if (activeMaterials.shellWall) {
+      activeMaterials.shellWall.color.setHex(preset.capColor);
+      activeMaterials.shellWall.needsUpdate = true;
+    }
     if (activeMaterials.waxCore) {
       activeMaterials.waxCore.color.setHex(preset.waxColor);
     }
@@ -876,6 +896,10 @@ function applyStylePreset(styleId) {
       activeMaterials.liquidHoney.color.setHex(preset.honeyColor);
       activeMaterials.liquidHoney.emissive.setHex(preset.honeyColor);
       activeMaterials.liquidHoney.emissiveIntensity = 0.14;
+    }
+    // Intact Honeycomb must NEVER show cracks or inner fracture walls!
+    for (const s of shards) {
+      if (s.wallMesh && s.state === 0) s.wallMesh.visible = false;
     }
     crumbMat.color.setHex(preset.crumbColor);
   } else if (state.workId === "popsicle") {
@@ -989,11 +1013,13 @@ async function fetchWorkAssets(workId) {
 async function loadWork(workId, showLoader = false) {
   const cfg = WORKS_CONFIG[workId];
   state.workId = workId;
+  state.isPressing = false;
   audio.setActiveWork(workId);
 
   if (showLoader) {
     loadingIcon.textContent = cfg.icon;
-    loadingTitle.textContent = `正在準備「${cfg.title}」…`;
+    loadingTitle.textContent = cfg.title;
+    loadingStatus.textContent = "載入中…";
     loadingOverlay.classList.remove("hidden");
     loadingFill.style.width = "45%";
   }
@@ -1112,19 +1138,30 @@ async function loadWork(workId, showLoader = false) {
       new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.22, clearcoat: 0.75 })
     );
   } else if (workId === "honeycomb") {
-    // Work #05 Honeycomb: warm golden semi-translucent crystallized beeswax caps & crust!
+    // Work #05 Honeycomb: seamless golden crystallized beeswax outer skin (ZERO cracks when intact!)
     activeMaterials.shell = new THREE.MeshPhysicalMaterial({
       color: 0xf2c155,
-      roughness: 0.22,
+      roughness: 0.20,
       metalness: 0.0,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.14,
-      sheen: 0.40,
-      sheenRoughness: 0.45,
+      clearcoat: 0.90,
+      clearcoatRoughness: 0.12,
+      sheen: 0.42,
+      sheenRoughness: 0.42,
       sheenColor: new THREE.Color(0xffe699),
       transparent: true,
-      opacity: 0.78,
-      envMapIntensity: 1.12,
+      opacity: 0.95,
+      depthWrite: true,
+      envMapIntensity: 1.15,
+    });
+    activeMaterials.shellWall = new THREE.MeshPhysicalMaterial({
+      color: 0xe6ad3e,
+      roughness: 0.28,
+      metalness: 0.0,
+      clearcoat: 0.72,
+      clearcoatRoughness: 0.18,
+      transparent: true,
+      opacity: 0.96,
+      envMapIntensity: 1.1,
     });
   } else {
     // Work #06 Popsicle: chilled crisp Magnum chocolate / frosted soda ice shell!
@@ -1182,7 +1219,7 @@ async function loadWork(workId, showLoader = false) {
         activeMaterials.shell.normalScale = new THREE.Vector2(workId === "cream_macaron" ? 0.38 : 0.24, workId === "cream_macaron" ? 0.38 : 0.24);
       }
       mesh.material = activeMaterials.shell;
-      mesh.castShadow = workId !== "tanghulu";
+      mesh.castShadow = false;
       mesh.receiveShadow = false;
       toyRoot.attach(mesh);
 
@@ -1233,17 +1270,18 @@ async function loadWork(workId, showLoader = false) {
         mesh.material = new THREE.MeshPhysicalMaterial({
           map: old.map || null,
           normalMap: old.normalMap || null,
-          normalScale: new THREE.Vector2(1.05, 1.05),
+          normalScale: new THREE.Vector2(1.28, 1.28),
           color: 0xffffff,
-          roughness: 0.16,
+          emissive: new THREE.Color(0x2b0406),
+          emissiveIntensity: 0.16,
+          roughness: 0.13,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.08,
-          sheen: 0.25,
-          sheenColor: new THREE.Color(0xff7777),
-          envMapIntensity: 1.15,
+          clearcoatRoughness: 0.05,
+          sheen: 0.42,
+          sheenRoughness: 0.45,
+          sheenColor: new THREE.Color(0xff5a5a),
+          envMapIntensity: 1.25,
         });
-      } else if (name === "strawberry_seeds") {
-        mesh.material = new THREE.MeshStandardMaterial({ color: 0xf6d36e, roughness: 0.28 });
       } else if (name === "strawberry_calyx") {
         mesh.geometry.computeVertexNormals();
         mesh.material = new THREE.MeshPhysicalMaterial({
@@ -1310,22 +1348,20 @@ async function loadWork(workId, showLoader = false) {
         const fMat = new THREE.MeshPhysicalMaterial({
           map: old.map || null,
           normalMap: old.normalMap || null,
-          normalScale: new THREE.Vector2(0.85, 0.85),
-          color: 0xd92638,
-          roughness: 0.18,
-          clearcoat: 0.92,
-          clearcoatRoughness: 0.09,
-          sheen: 0.32,
-          sheenColor: new THREE.Color(0xff99a3),
-          envMapIntensity: 1.15,
+          normalScale: new THREE.Vector2(1.25, 1.25),
+          color: 0xffffff,
+          emissive: new THREE.Color(0x260407),
+          emissiveIntensity: 0.16,
+          roughness: 0.14,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+          sheen: 0.38,
+          sheenColor: new THREE.Color(0xff6b72),
+          envMapIntensity: 1.25,
         });
+        fMat.userData.origMap = old.map || null;
         activeMaterials.fruits[fIdx] = fMat;
         mesh.material = fMat;
-      } else if (name === "tanghulu_seeds") {
-        mesh.material = new THREE.MeshStandardMaterial({ color: 0xf7d66d, roughness: 0.28 });
-        activeMaterials.seedsMesh = mesh;
-        toyRoot.attach(mesh);
-        continue;
       } else if (name === "tanghulu_calyx") {
         mesh.material = new THREE.MeshPhysicalMaterial({ color: 0x3b8a2c, roughness: 0.36, clearcoat: 0.35 });
         activeMaterials.calyxMesh = mesh;
@@ -1419,6 +1455,7 @@ async function loadWork(workId, showLoader = false) {
         posAttr,
         restArray,
         dispArray,
+        hasDisp: false,
         isCream: name.includes("cream"),
         isMacaronTop: name.includes("_top"),
         isMacaronCream: name === "macaron_cream_filling",
@@ -1440,7 +1477,7 @@ async function loadWork(workId, showLoader = false) {
       spMesh.position.set(...sp.local_pos);
       const dir = new THREE.Vector3(...sp.dir).normalize();
       spMesh.quaternion.setFromUnitVectors(yAxis, dir);
-      spMesh.castShadow = true;
+      spMesh.castShadow = false;
       parentShard.mesh.add(spMesh);
     }
   }
@@ -1455,7 +1492,7 @@ async function loadWork(workId, showLoader = false) {
       nm.position.set(...ab.local_pos);
       nm.rotation.set(...ab.rot);
       nm.scale.set(...ab.scale);
-      nm.castShadow = true;
+      nm.castShadow = false;
       parentShard.mesh.add(nm);
       activeMaterials.almondMeshes.push(nm);
     }
@@ -1469,10 +1506,11 @@ async function loadWork(workId, showLoader = false) {
   renderStyleMenuForActiveWork();
   applyStylePreset(state.styleByWork[workId] || cfg.defaultStyle);
   updateStatsUI();
+  shadowDirty = true;
 
   if (showLoader) {
     loadingFill.style.width = "100%";
-    setTimeout(() => loadingOverlay.classList.add("hidden"), 220);
+    setTimeout(() => loadingOverlay.classList.add("hidden"), 180);
   }
 }
 
@@ -1744,19 +1782,8 @@ function resetAndRecoatCurrentWork() {
   state.targetMacaronSquash = 0;
   state.recoatAnim = 1.0;
   updateStatsUI();
-  showSoundToast(
-    state.workId === "popsicle"
-      ? "🍦 已重新沾上冰脆雪糕外殼！"
-      : state.workId === "honeycomb"
-      ? "🍯 已重新封上結晶蜜蠟蜂蓋！"
-      : state.workId === "crispy_donut"
-      ? "🍩 已重新淋上厚實巧克力脆衣！"
-      : state.workId === "tanghulu"
-      ? "🍡 已重新沾上晶透冰糖玻璃外殼！"
-      : state.workId === "cream_macaron"
-      ? "🩷 已重新烤出全新脆皮馬卡龍！"
-      : "✨ 已重新裹上全新脆皮外殼！"
-  );
+  showSoundToast("✨ 已重裹完整脆皮");
+  shadowDirty = true;
 }
 
 // =============================================================================
@@ -1793,6 +1820,7 @@ function computeSquishDisplacementAt(x, y, z, outVec) {
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.045);
+  frameCounter++;
 
   // 1. Update viscoelastic squish wells & macaron sandwich squash
   for (let i = squishWells.length - 1; i >= 0; i--) {
@@ -1804,15 +1832,20 @@ function animate() {
   const macRate = state.targetMacaronSquash > state.macaronSquash ? 14.0 : 3.2;
   state.macaronSquash += (state.targetMacaronSquash - state.macaronSquash) * Math.min(1.0, dt * macRate);
 
-  // 2. Real-time soft-body deformation on inner cake/macaron meshes
+  // 2. Real-time soft-body deformation (0-cost skip when completely at rest!)
   const hasWells = squishWells.length > 0 || state.macaronSquash > 0.001;
+  let anyDeformed = false;
   for (let m = 0; m < deformableMeshes.length; m++) {
     const dm = deformableMeshes[m];
+    if (!hasWells && !dm.hasDisp) continue;
+
     const pos = dm.posAttr.array;
     const rest = dm.restArray;
     const disp = dm.dispArray;
     const creamSoftness = dm.isCream ? 1.18 : 1.0;
+    const lerpK = Math.min(1.0, dt * 15.0);
     let dirty = false;
+    let stillDisplaced = false;
 
     for (let i = 0; i < pos.length; i += 3) {
       let tx = 0, ty = 0, tz = 0;
@@ -1822,7 +1855,6 @@ function animate() {
         ty = tmpVec.y * creamSoftness;
         tz = tmpVec.z * creamSoftness;
 
-        // Macaron sandwich physics: pressing top shell compresses cream & bulges buttercream outward!
         if (state.workId === "cream_macaron" && state.macaronSquash > 0.001) {
           if (dm.isMacaronTop) {
             ty -= state.macaronSquash;
@@ -1836,12 +1868,14 @@ function animate() {
         }
       }
 
-      const lerpK = Math.min(1.0, dt * 15.0);
       const nx = disp[i] + (tx - disp[i]) * lerpK;
       const ny = disp[i + 1] + (ty - disp[i + 1]) * lerpK;
       const nz = disp[i + 2] + (tz - disp[i + 2]) * lerpK;
 
-      if (Math.abs(nx - disp[i]) > 1e-5 || Math.abs(ny - disp[i + 1]) > 1e-5 || Math.abs(nz - disp[i + 2]) > 1e-5) {
+      if (Math.abs(nx) > 1e-4 || Math.abs(ny) > 1e-4 || Math.abs(nz) > 1e-4) {
+        stillDisplaced = true;
+      }
+      if (Math.abs(nx - disp[i]) > 2e-5 || Math.abs(ny - disp[i + 1]) > 2e-5 || Math.abs(nz - disp[i + 2]) > 2e-5) {
         disp[i] = nx;
         disp[i + 1] = ny;
         disp[i + 2] = nz;
@@ -1851,17 +1885,26 @@ function animate() {
         dirty = true;
       }
     }
+    dm.hasDisp = stillDisplaced;
     if (dirty) {
+      anyDeformed = true;
       dm.posAttr.needsUpdate = true;
-      dm.mesh.geometry.computeVertexNormals();
+      if (frameCounter % 3 === 0 || !stillDisplaced) {
+        dm.mesh.geometry.computeVertexNormals();
+      }
     }
   }
 
-  // 3. Update Voronoi crispy shell shards
+  // 3. Update Voronoi crispy shell shards (skip resting intact shards when idle!)
   for (let i = 0; i < shards.length; i++) {
     const s = shards[i];
     if (s.state === 0 || s.state === 1) {
-      computeSquishDisplacementAt(s.restPos.x, s.restPos.y, s.restPos.z, tmpVec);
+      if (!hasWells && !anyDeformed && s.state === 0) continue;
+      if (hasWells) {
+        computeSquishDisplacementAt(s.restPos.x, s.restPos.y, s.restPos.z, tmpVec);
+      } else {
+        tmpVec.set(0, 0, 0);
+      }
       const follow = s.state === 0 ? 0.35 : 0.96;
       const macDrop = (state.workId === "cream_macaron" && s.zone === "top") ? -state.macaronSquash : 0;
 
@@ -1910,7 +1953,7 @@ function animate() {
   }
 
   // 4. Work #01 Strawberry spring physics
-  if (state.workId === "strawberry_cake") {
+  if (state.workId === "strawberry_cake" && (hasWells || strawberrySpring.pos.lengthSq() > 1e-6 || strawberrySpring.vel.lengthSq() > 1e-6 || strawberrySpring.rot.lengthSq() > 1e-6 || strawberrySpring.rotVel.lengthSq() > 1e-6)) {
     const kSpring = 46.0, kDamp = 6.6;
     strawberrySpring.vel.addScaledVector(strawberrySpring.pos, -kSpring * dt);
     strawberrySpring.vel.multiplyScalar(Math.max(0, 1 - kDamp * dt));
@@ -1927,6 +1970,7 @@ function animate() {
       strawberrySpring.pos.z + tmpVec.z * 0.65
     );
     strawberryGroup.rotation.set(strawberrySpring.rot.x, strawberrySpring.rot.y, strawberrySpring.rot.z);
+    shadowDirty = true;
   }
 
   // 5. Micro-crumbs physics
@@ -1952,8 +1996,15 @@ function animate() {
     state.recoatAnim = Math.max(0, state.recoatAnim - dt * 2.4);
     const bounce = 1.0 + Math.sin(state.recoatAnim * Math.PI * 2) * 0.045 * state.recoatAnim;
     toyRoot.scale.set(bounce, 2.0 - bounce, bounce);
+    shadowDirty = true;
   } else {
     toyRoot.scale.set(1, 1, 1);
+  }
+
+  if (anyDeformed && frameCounter % 3 === 0) shadowDirty = true;
+  if (shadowDirty) {
+    renderer.shadowMap.needsUpdate = true;
+    shadowDirty = false;
   }
 
   controls.update();
@@ -2009,15 +2060,18 @@ workPickerTrigger.addEventListener("click", (e) => {
 });
 document.getElementById("close-work-picker").addEventListener("click", closeWorkPicker);
 
-// Click-to-select work cards (#01 ~ #05)
+// Click-to-select work cards (#01 ~ #06) — ALWAYS resets to 100% intact state!
 document.querySelectorAll(".work-card-btn").forEach((card) => {
   card.addEventListener("click", async () => {
     const targetWork = card.dataset.work;
     closeWorkPicker();
-    if (targetWork === state.workId) return;
     closeStyleMenu();
-    await audio.unlockAndDecode();
+    if (targetWork === state.workId) {
+      resetAndRecoatCurrentWork();
+      return;
+    }
     await loadWork(targetWork, true);
+    await audio.unlockAndDecode();
     audio.playRecoat();
     const cfg = WORKS_CONFIG[targetWork];
     showSoundToast(`${cfg.icon} ${cfg.title}`);
@@ -2084,6 +2138,24 @@ document.getElementById("btn-mute").addEventListener("click", (e) => {
   document.getElementById("btn-mixer").textContent = audio.muted ? "🔇" : "🔊";
 });
 
+// Quick Onboarding Guide Modal
+const guideModal = document.getElementById("guide-modal");
+function closeGuide() {
+  if (guideModal) guideModal.classList.add("hidden");
+}
+if (guideModal) {
+  document.getElementById("btn-guide")?.addEventListener("click", () => guideModal.classList.remove("hidden"));
+  document.getElementById("close-guide")?.addEventListener("click", closeGuide);
+  document.getElementById("btn-guide-start")?.addEventListener("click", () => {
+    audio.ensureContext();
+    audio.unlockAndDecode();
+    closeGuide();
+  });
+  guideModal.addEventListener("click", (e) => {
+    if (e.target === guideModal) closeGuide();
+  });
+}
+
 // Concept Gallery Modal
 const galleryModal = document.getElementById("gallery-modal");
 document.getElementById("btn-gallery").addEventListener("click", () => galleryModal.classList.remove("hidden"));
@@ -2101,25 +2173,22 @@ window.addEventListener("resize", () => {
 // Boot Studio!
 async function boot() {
   setMode("squish");
-  loadingFill.style.width = "16%";
-  loadingStatus.textContent = "載入 217 組隨機雙耳 ASMR 音效庫（6 款作品）…";
+  loadingFill.style.width = "22%";
+  loadingStatus.textContent = "載入音效…";
 
   await audio.loadAll((p) => {
-    loadingFill.style.width = `${16 + Math.round(p * 42)}%`;
+    loadingFill.style.width = `${22 + Math.round(p * 38)}%`;
   });
 
-  loadingStatus.textContent = "載入精修 3D 草莓千層蛋糕與攝影棚柔光環境…";
+  loadingStatus.textContent = "載入 3D 模型…";
   await loadWork("strawberry_cake", false);
 
-  // Pre-warm remaining GLBs silently in background so switching is instant!
-  fetchWorkAssets("cream_macaron").catch(() => {});
-  fetchWorkAssets("tanghulu").catch(() => {});
-  fetchWorkAssets("crispy_donut").catch(() => {});
-  fetchWorkAssets("honeycomb").catch(() => {});
-  fetchWorkAssets("popsicle").catch(() => {});
-
   loadingFill.style.width = "100%";
-  setTimeout(() => loadingOverlay.classList.add("hidden"), 250);
+  setTimeout(() => {
+    loadingOverlay.classList.add("hidden");
+    // Show concise skippable onboarding guide when entering the game
+    if (guideModal) guideModal.classList.remove("hidden");
+  }, 180);
   animate();
 }
 

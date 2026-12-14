@@ -64,11 +64,15 @@ def smooth_noise_2d(rng, grid_n, out_size):
 
 
 def generate_tanghulu_textures():
-    """Color-neutral juicy fruit luminance + dimple normal map, bamboo grain, and glassy sugar ripples."""
+    """
+    Generate:
+      1) Color-neutral juicy fruit luminance + dimple-free glossy normal map (for Grapes/Hawthorn/Mixed)
+      2) Photorealistic baked recessed-dimple strawberry albedo + deep crater normal map (ZERO floating yellow dots!)
+      3) Crystal sugar glaze ripple normal map & natural bamboo wood grain
+    """
     size = 512
     rng = np.random.default_rng(888)
 
-    # A. Neutral juicy fruit luminance (slightly brighter at top shoulder, richer toward bottom)
     y = np.linspace(0.0, 1.0, size)[:, None]
     low = smooth_noise_2d(rng, 20, size)
     fine = smooth_noise_2d(rng, 96, size)
@@ -76,18 +80,47 @@ def generate_tanghulu_textures():
     lum_u8 = np.clip(lum, 160, 255).astype(np.uint8)
     fruit_albedo = Image.fromarray(np.stack([lum_u8, lum_u8, lum_u8], axis=-1), mode="RGB")
 
-    # Juicy subtle fruit micro-dimple normal map
-    h_fruit = 0.72 + low * 0.14 + fine * 0.08
-    fruit_normal = height_to_normal_map(h_fruit, strength=2.6)
+    # Baked photorealistic recessed strawberry dimples + subtle recessed amber achenes (color-neutral bright mask!)
+    # Kept slightly warm-neutral so strawberry styles show mouthwatering recessed glossy dimples!
+    s_size = 512
+    yy, xx = np.mgrid[0:s_size, 0:s_size].astype(np.float32) / s_size
+    s_h = np.ones((s_size, s_size), dtype=np.float32) * 0.84 + smooth_noise_2d(rng, 96, s_size) * 0.015
+    s_arr = np.zeros((s_size, s_size, 3), dtype=np.float32)
+    s_arr[:, :, 0] = lum * 0.99
+    s_arr[:, :, 1] = lum * 0.99
+    s_arr[:, :, 2] = lum * 0.99
 
-    # B. Crystal caramelized sugar glaze subtle molten-drip ripple normal map
+    golden = math.pi * (3.0 - math.sqrt(5.0))
+    for i in range(72):
+        t = (i + 0.5) / 72.0
+        sv = 0.16 + 0.68 * t
+        su = ((i * golden) / (2.0 * math.pi)) % 1.0
+        du = np.abs(xx - su)
+        du = np.minimum(du, 1.0 - du) * 1.25
+        dv = (yy - sv) * 1.45
+        d2 = du * du + (dv * 0.82) ** 2
+        crater = np.exp(-d2 / 0.00032)
+        pillow = np.exp(-((np.sqrt(d2) - 0.023) / 0.011) ** 2) * 0.15
+        seed_d2 = (du * 2.4) ** 2 + ((dv - 0.002) * 1.5) ** 2
+        seed_m = np.exp(-seed_d2 / 0.00018)
+        s_h = s_h - crater * 0.54 + pillow + seed_m * 0.14
+        # Soft burgundy AO inside dimples + recessed warm golden-amber achene glint
+        s_arr[:, :, 0] -= crater * 58.0
+        s_arr[:, :, 1] -= crater * 68.0
+        s_arr[:, :, 2] -= crater * 68.0
+        blend = np.clip(seed_m * 0.72, 0.0, 0.75)
+        s_arr[:, :, 0] = s_arr[:, :, 0] * (1.0 - blend) + 250.0 * blend
+        s_arr[:, :, 1] = s_arr[:, :, 1] * (1.0 - blend) + 215.0 * blend
+        s_arr[:, :, 2] = s_arr[:, :, 2] * (1.0 - blend) + 125.0 * blend
+
+    berry_albedo = Image.fromarray(np.clip(s_arr, 0, 255).astype(np.uint8), mode="RGB")
+    berry_normal = height_to_normal_map(s_h, strength=6.6)
+
     g_low = smooth_noise_2d(rng, 14, size)
     g_med = smooth_noise_2d(rng, 40, size)
-    # Slight vertical glassy drip ripples
     drip = np.sin(np.linspace(0, 10 * math.pi, size)[None, :]) * 0.06
     sugar_normal = height_to_normal_map(0.5 + g_low * 0.28 + g_med * 0.10 + drip, strength=2.0)
 
-    # C. Natural bamboo skewer wood grain albedo
     w_noise = smooth_noise_2d(rng, 8, size)
     streaks = rng.normal(0, 1, (16, 128)).astype(np.float32)
     streaks_img = Image.fromarray(((streaks - streaks.min()) / (streaks.max() - streaks.min()) * 255).astype(np.uint8))
@@ -99,10 +132,11 @@ def generate_tanghulu_textures():
     bamboo_albedo = Image.fromarray(np.clip(b_arr, 0, 255).astype(np.uint8), mode="RGB")
 
     fruit_albedo.save(TEX_DIR / "tanghulu_fruit_albedo.png")
-    fruit_normal.save(TEX_DIR / "tanghulu_fruit_normal.png")
+    berry_albedo.save(TEX_DIR / "tanghulu_berry_albedo.png")
+    berry_normal.save(TEX_DIR / "tanghulu_berry_normal.png")
     sugar_normal.save(TEX_DIR / "tanghulu_sugar_normal.png")
     bamboo_albedo.save(TEX_DIR / "bamboo_albedo.png")
-    return fruit_albedo, fruit_normal, sugar_normal, bamboo_albedo
+    return berry_albedo, berry_normal, sugar_normal, bamboo_albedo
 
 
 def create_pbr_material(name, base_color, roughness=0.3, metallic=0.0,
@@ -132,26 +166,15 @@ def fruit_surface_point(ux, uy, uz, yc, rxz, ry, rng_phase=0.0):
 
 
 def make_plump_fruit(yc, rxz, ry, material, seed_id):
-    """High-res plump organic fruit with subtle dimples & clean smooth normals."""
+    """Plump rounded chubby berry globe with baked recessed dimples (ZERO floating 3D yellow dots!)."""
     rng = np.random.default_rng(seed_id)
     phase = rng.uniform(0, 6.28)
-    n_u, n_v = 72, 48
-
-    # Fibonacci seed coordinates (for optional 3D strawberry seeds!)
-    seed_coords = []
-    n_seeds = 48
-    golden = math.pi * (3.0 - math.sqrt(5.0))
-    for i in range(n_seeds):
-        t = (i + 0.5) / n_seeds
-        # Keep seeds in middle band avoiding skewer poles
-        uy = 0.72 - 1.44 * t
-        th = (i * golden + phase) % (2.0 * math.pi)
-        seed_coords.append((uy, th))
+    n_u, n_v = 48, 32
 
     verts, uvs, faces = [], [], []
     for iv in range(n_v + 1):
         v = iv / n_v
-        phi = v * math.pi  # 0 at top pole, pi at bottom pole
+        phi = v * math.pi
         uy = math.cos(phi)
         sin_p = math.sin(phi)
         for iu in range(n_u):
@@ -159,33 +182,19 @@ def make_plump_fruit(yc, rxz, ry, material, seed_id):
             theta = 2.0 * math.pi * u
             ux, uz = sin_p * math.cos(theta), sin_p * math.sin(theta)
             pt = fruit_surface_point(ux, uy, uz, yc, rxz, ry, phase)
-
-            # Subtle organic surface softness + gentle dimples at seed sites
-            dimple = 0.0
-            for suy, sth in seed_coords:
-                dy = (uy - suy) * 1.6
-                dth = math.atan2(math.sin(theta - sth), math.cos(theta - sth)) * max(0.25, sin_p)
-                d2 = dy * dy + dth * dth
-                if d2 < 0.032:
-                    dimple += 0.008 * math.exp(-d2 / 0.0055)
-            radial = np.array([ux, uy * 0.6, uz])
-            pt -= radial * dimple
-
             verts.append(pt)
-            uvs.append([u * 1.5, v])
+            uvs.append([u, v])
 
     for iv in range(n_v):
         r0, r1 = iv * n_u, (iv + 1) * n_u
         for iu in range(n_u):
             inext = (iu + 1) % n_u
             a, b, c, d = r0 + iu, r0 + inext, r1 + inext, r1 + iu
-            # Ensure outward CCW winding (right-hand rule pointing radially away from fruit center)
             faces.append([a, b, c])
             faces.append([a, c, d])
 
     mesh = trimesh.Trimesh(vertices=np.array(verts, dtype=np.float64),
                            faces=np.array(faces, dtype=np.int64), process=False)
-    # Verify outward normals explicitly against radial vector from fruit center (0, yc, 0)
     center = np.array([0.0, yc, 0.0])
     v_rad = mesh.vertices - center
     if float(np.mean(np.sum(mesh.vertex_normals * v_rad, axis=1))) < 0.0:
@@ -193,21 +202,7 @@ def make_plump_fruit(yc, rxz, ry, material, seed_id):
     mesh = trimesh.Trimesh(vertices=mesh.vertices, faces=mesh.faces,
                            vertex_normals=mesh.vertex_normals.copy(), process=False)
     mesh.visual = trimesh.visual.TextureVisuals(uv=np.array(uvs, dtype=np.float64), material=material)
-
-    # Build 3D seeds for this fruit
-    seed_meshes = []
-    base_seed = trimesh.creation.icosphere(subdivisions=1, radius=0.0105)
-    base_seed.apply_scale([0.72, 1.4, 0.55])
-    for suy, sth in seed_coords:
-        sin_p = math.sqrt(max(0.0, 1.0 - suy * suy))
-        ux, uz = sin_p * math.cos(sth), sin_p * math.sin(sth)
-        pos = fruit_surface_point(ux, suy, uz, yc, rxz - 0.004, ry - 0.004, phase)
-        sm = base_seed.copy()
-        sm.apply_transform(trimesh.transformations.rotation_matrix(-sth + math.pi * 0.5, [0, 1, 0]))
-        sm.apply_translation(pos)
-        seed_meshes.append(sm)
-
-    return mesh, seed_meshes, phase
+    return mesh, phase
 
 
 def make_top_calyx_collar(y_base, leaf_mat):
@@ -508,19 +503,13 @@ def build_full_tanghulu_model():
 
     scene = trimesh.Scene()
 
-    print("[Tanghulu 2/4] Sculpting 4 plump squishy fruits + 3D berry seeds + top calyx...")
-    all_seeds = []
+    print("[Tanghulu 2/4] Sculpting 4 plump squishy berries + top calyx (baked dimples, zero protruding seeds)...")
     fruit_phases = []
     for idx, (yc, rxz, ry, seed_id) in enumerate(FRUIT_SPECS):
-        f_mesh, seeds_list, phase = make_plump_fruit(yc, rxz, ry, fruit_mat, seed_id)
+        f_mesh, phase = make_plump_fruit(yc, rxz, ry, fruit_mat, seed_id)
         name = f"fruit_{idx}"
         scene.add_geometry(f_mesh, node_name=name, geom_name=name)
-        all_seeds.extend(seeds_list)
         fruit_phases.append(phase)
-
-    seeds_combined = trimesh.util.concatenate(all_seeds)
-    seeds_combined.visual = trimesh.visual.TextureVisuals(uv=np.zeros((len(seeds_combined.vertices), 2)), material=seed_mat)
-    scene.add_geometry(seeds_combined, node_name="tanghulu_seeds", geom_name="tanghulu_seeds")
 
     calyx = make_top_calyx_collar(FRUIT_SPECS[-1][0] + FRUIT_SPECS[-1][2] - 0.015, leaf_mat)
     scene.add_geometry(calyx, node_name="tanghulu_calyx", geom_name="tanghulu_calyx")

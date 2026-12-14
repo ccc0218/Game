@@ -256,7 +256,7 @@ def make_honeycomb_core_and_honey(cell_centers, wax_mat, honey_mat):
     n_drips = 14
     for i in range(n_drips):
         th = 2.0 * math.pi * (i + rng.uniform(-0.22, 0.22)) / n_drips
-        rr = hex_boundary_radius(th, HEX_RADIUS * 1.032, corner_soft=0.18)
+        rr = hex_boundary_radius(th, HEX_RADIUS * 0.992, corner_soft=0.18)
         drip_len = rng.uniform(0.24, 0.56)
         drip_w = rng.uniform(0.055, 0.085)
         y_start = BLOCK_HEIGHT + 0.012
@@ -317,6 +317,11 @@ def make_honeycomb_core_and_honey(cell_centers, wax_mat, honey_mat):
 # =============================================================================
 
 def extrude_shard_from_3d_ring(outer_ring, outer_normals, thickness, material):
+    """
+    Split every Honeycomb shard cleanly into:
+      1) `outer_mesh`: Single-sided smooth seamless outer beeswax skin (ZERO premature crack lines!)
+      2) `wall_mesh`:  Extruded thick wax fracture walls + inner face (hidden when intact, revealed on crack!)
+    """
     n = len(outer_ring)
     if n < 3:
         return None
@@ -324,40 +329,52 @@ def extrude_shard_from_3d_ring(outer_ring, outer_normals, thickness, material):
     c_nrm = np.mean(outer_normals, axis=0)
     c_nrm /= (np.linalg.norm(c_nrm) + 1e-12)
 
-    v0 = outer_ring[0] - c_out
-    v1 = outer_ring[1] - c_out
-    if np.dot(np.cross(v0, v1), c_nrm) < 0:
+    # Robust signed-area winding check across all polygon edges (never fails on subdivided flat edges!)
+    area_vec = np.zeros(3, dtype=np.float64)
+    for i in range(n):
+        area_vec += np.cross(outer_ring[i] - c_out, outer_ring[(i + 1) % n] - c_out)
+    if np.dot(area_vec, c_nrm) < 0:
         outer_ring = outer_ring[::-1]
         outer_normals = outer_normals[::-1]
 
-    # Slightly dome top center outward for authentic pillowy bee-sealed wax caps!
-    c_out_domed = c_out + c_nrm * (0.014 if abs(c_nrm[1]) > 0.8 else 0.0)
+    c_out_domed = c_out + c_nrm * (0.012 if abs(c_nrm[1]) > 0.8 else 0.0)
+    centroid = c_out - c_nrm * (thickness * 0.45)
+
+    # 1) Seamless outer skin
+    o_verts, o_nrms, o_uvs, o_faces = [], [], [], []
+    for p, nrm in zip(outer_ring, outer_normals):
+        o_verts.append(p)
+        o_nrms.append(nrm)
+        o_uvs.append([0.5 + p[0] * 0.6, 0.5 + p[2] * 0.6])
+    o_verts.append(c_out_domed)
+    o_nrms.append(c_nrm)
+    o_uvs.append([0.5 + c_out[0] * 0.6, 0.5 + c_out[2] * 0.6])
+    for i in range(n):
+        o_faces.append([n, i, (i + 1) % n])
+
+    outer_mesh = trimesh.Trimesh(
+        vertices=np.array(o_verts, dtype=np.float64) - centroid,
+        faces=np.array(o_faces, dtype=np.int64),
+        vertex_normals=np.array(o_nrms, dtype=np.float64),
+        process=False,
+    )
+    outer_mesh.visual = trimesh.visual.TextureVisuals(uv=np.array(o_uvs, dtype=np.float64), material=material)
+
+    # 2) Thick fracture walls + inner face (hidden while intact -> 0% initial cracks on honeycomb!)
     inner_ring = [p - nrm * thickness for p, nrm in zip(outer_ring, outer_normals)]
     c_in = c_out - c_nrm * thickness
+    w_verts, w_nrms, w_uvs, w_faces = [], [], [], []
 
-    verts, normals, uvs, faces = [], [], [], []
-    for p, nrm in zip(outer_ring, outer_normals):
-        verts.append(p)
-        normals.append(nrm)
-        uvs.append([0.5 + p[0] * 0.6, 0.5 + p[2] * 0.6])
-    out_c = len(verts)
-    verts.append(c_out_domed)
-    normals.append(c_nrm)
-    uvs.append([0.5 + c_out[0] * 0.6, 0.5 + c_out[2] * 0.6])
-    for i in range(n):
-        faces.append([out_c, i, (i + 1) % n])
-
-    in_start = len(verts)
     for p, nrm in zip(inner_ring, outer_normals):
-        verts.append(p)
-        normals.append(-nrm)
-        uvs.append([0.5 + p[0] * 0.6, 0.5 + p[2] * 0.6])
-    in_c = len(verts)
-    verts.append(c_in)
-    normals.append(-c_nrm)
-    uvs.append([0.5 + c_in[0] * 0.6, 0.5 + c_in[2] * 0.6])
+        w_verts.append(p)
+        w_nrms.append(-nrm)
+        w_uvs.append([0.5 + p[0] * 0.6, 0.5 + p[2] * 0.6])
+    in_c = len(w_verts)
+    w_verts.append(c_in)
+    w_nrms.append(-c_nrm)
+    w_uvs.append([0.5 + c_in[0] * 0.6, 0.5 + c_in[2] * 0.6])
     for i in range(n):
-        faces.append([in_c, in_start + (i + 1) % n, in_start + i])
+        w_faces.append([in_c, (i + 1) % n, i])
 
     for i in range(n):
         j = (i + 1) % n
@@ -365,22 +382,21 @@ def extrude_shard_from_3d_ring(outer_ring, outer_normals, thickness, material):
         wn = np.cross(p1 - p0, p2 - p0)
         wn_n = np.linalg.norm(wn)
         wn = wn / wn_n if wn_n > 1e-12 else c_nrm
-        base = len(verts)
-        verts.extend([p0, p1, p2, p3])
-        normals.extend([wn, wn, wn, wn])
-        uvs.extend([[0, 0], [0, 1], [1, 1], [1, 0]])
-        faces.append([base, base + 1, base + 2])
-        faces.append([base, base + 2, base + 3])
+        base = len(w_verts)
+        w_verts.extend([p0, p1, p2, p3])
+        w_nrms.extend([wn, wn, wn, wn])
+        w_uvs.extend([[0, 0], [0, 1], [1, 1], [1, 0]])
+        w_faces.append([base, base + 1, base + 2])
+        w_faces.append([base, base + 2, base + 3])
 
-    centroid = c_out - c_nrm * (thickness * 0.45)
-    mesh = trimesh.Trimesh(
-        vertices=np.array(verts, dtype=np.float64) - centroid,
-        faces=np.array(faces, dtype=np.int64),
-        vertex_normals=np.array(normals, dtype=np.float64),
+    wall_mesh = trimesh.Trimesh(
+        vertices=np.array(w_verts, dtype=np.float64) - centroid,
+        faces=np.array(w_faces, dtype=np.int64),
+        vertex_normals=np.array(w_nrms, dtype=np.float64),
         process=False,
     )
-    mesh.visual = trimesh.visual.TextureVisuals(uv=np.array(uvs, dtype=np.float64), material=material)
-    return mesh, centroid, c_nrm
+    wall_mesh.visual = trimesh.visual.TextureVisuals(uv=np.array(w_uvs, dtype=np.float64), material=material)
+    return outer_mesh, wall_mesh, centroid, c_nrm
 
 
 def clip_polygon_halfplane(poly, a, b, c):
@@ -462,8 +478,8 @@ def build_honeycomb_shards(cell_centers, cap_mat):
             nrms_3d.append(np.array([0.0, 1.0, 0.0], dtype=np.float64))
         res = extrude_shard_from_3d_ring(ring_3d, nrms_3d, CAP_THICKNESS, cap_mat)
         if res is not None:
-            mesh, centroid, nrm = res
-            shards_out.append((mesh, centroid, nrm, "hex_cap"))
+            outer_m, wall_m, centroid, nrm = res
+            shards_out.append((outer_m, wall_m, centroid, nrm, "hex_cap"))
 
     # Part B: 72 Crystallized Honey-Wax Side Crust Shards around the 6 hexagonal walls
     rng = np.random.default_rng(5026)
@@ -514,16 +530,18 @@ def build_honeycomb_shards(cell_centers, cap_mat):
         ring_3d, nrms_3d = [], []
         for u_val, v_val in clean_poly:
             th = (u_val / circum) * 2.0 * math.pi
-            rr = hex_boundary_radius(th, HEX_RADIUS * 1.015, corner_soft=0.18) + 0.015 * math.sin(math.pi * v_val / h_side)
+            rr = hex_boundary_radius(th, HEX_RADIUS * 1.035, corner_soft=0.18) + 0.012 * math.sin(math.pi * v_val / h_side)
             pos = np.array([rr * math.cos(th), v_val, rr * math.sin(th)], dtype=np.float64)
-            # Approximate outward hex normal
+            # Guaranteed outward hex normal
             eps = 0.02
-            r_p = hex_boundary_radius(th + eps, HEX_RADIUS * 1.015, corner_soft=0.18)
-            r_m = hex_boundary_radius(th - eps, HEX_RADIUS * 1.015, corner_soft=0.18)
+            r_p = hex_boundary_radius(th + eps, HEX_RADIUS * 1.035, corner_soft=0.18)
+            r_m = hex_boundary_radius(th - eps, HEX_RADIUS * 1.035, corner_soft=0.18)
             p_p = np.array([r_p * math.cos(th + eps), v_val, r_p * math.sin(th + eps)])
             p_m = np.array([r_m * math.cos(th - eps), v_val, r_m * math.sin(th - eps)])
             tang = p_p - p_m
             nrm = np.cross(np.array([0.0, 1.0, 0.0]), tang)
+            if np.dot(nrm, np.array([math.cos(th), 0.0, math.sin(th)])) < 0:
+                nrm = -nrm
             if np.dot(nrm, np.array([math.cos(th), 0.0, math.sin(th)])) < 0:
                 nrm = -nrm
             nrm /= (np.linalg.norm(nrm) + 1e-12)
@@ -532,19 +550,21 @@ def build_honeycomb_shards(cell_centers, cap_mat):
 
         res = extrude_shard_from_3d_ring(ring_3d, nrms_3d, WALL_THICKNESS, cap_mat)
         if res is not None:
-            mesh, centroid, nrm = res
-            shards_out.append((mesh, centroid, nrm, "side"))
+            outer_m, wall_m, centroid, nrm = res
+            shards_out.append((outer_m, wall_m, centroid, nrm, "side"))
 
-    centroids = np.array([s[1] for s in shards_out])
+    centroids = np.array([s[2] for s in shards_out])
     final_shards, meta_list = [], []
-    for i, (mesh, centroid, normal, zone) in enumerate(shards_out):
+    for i, (outer_m, wall_m, centroid, normal, zone) in enumerate(shards_out):
         name = f"shell_shard_{i:03d}"
+        wall_name = f"shell_wall_{i:03d}"
         dists = np.linalg.norm(centroids - centroid, axis=1)
         neighbors = [int(j) for j in np.argsort(dists)[1:7] if dists[j] < 0.34]
-        final_shards.append((name, mesh, centroid))
+        final_shards.append((name, wall_name, outer_m, wall_m, centroid))
         meta_list.append({
             "id": i,
             "name": name,
+            "wall_name": wall_name,
             "zone": zone,
             "centroid": [round(float(v), 5) for v in centroid],
             "normal": [round(float(v), 5) for v in normal],
@@ -575,11 +595,12 @@ def build_full_honeycomb_model():
     scene.add_geometry(wax_core, node_name="honeycomb_wax_core", geom_name="honeycomb_wax_core")
     scene.add_geometry(liquid_honey, node_name="honeycomb_liquid_honey", geom_name="honeycomb_liquid_honey")
 
-    print("[Honeycomb 3/3] Generating 37 sealed hex wax caps + 72 crystallized side shards...")
+    print("[Honeycomb 3/3] Generating seamless sealed hex wax caps + zero-crack side shards...")
     shards, shard_meta = build_honeycomb_shards(cell_centers, cap_mat)
-    for name, shard_mesh, centroid in shards:
+    for name, wall_name, outer_m, wall_m, centroid in shards:
         tf = trimesh.transformations.translation_matrix(centroid)
-        scene.add_geometry(shard_mesh, node_name=name, geom_name=name, transform=tf)
+        scene.add_geometry(outer_m, node_name=name, geom_name=name, transform=tf)
+        scene.add_geometry(wall_m, node_name=wall_name, geom_name=wall_name, transform=tf)
 
     glb_path = MODEL_DIR / "crispy_honeycomb.glb"
     scene.export(glb_path)

@@ -569,6 +569,79 @@ html, body {
 
 .gallery-grid figcaption strong { color: var(--text-main); }
 
+/* Quick Onboarding Guide Modal */
+.guide-card {
+  width: min(360px, 90vw);
+  padding: 20px 22px 18px;
+  animation: popGuide 0.18s ease-out;
+}
+
+@keyframes popGuide {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.guide-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-list li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(132, 92, 68, 0.10);
+}
+
+.guide-ico {
+  font-size: 18px;
+  width: 26px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.guide-list li div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.guide-list strong {
+  font-size: 12.5px;
+  color: var(--text-main);
+}
+
+.guide-list span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.guide-start-btn {
+  width: 100%;
+  border: none;
+  border-radius: 99px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #f16a7c, #e24358);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(232, 74, 95, 0.25);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.guide-start-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
 .hidden { display: none !important; }
 
 @media (max-width: 640px) {

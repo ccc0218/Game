@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Studio — 個人遊戲專案管理總覽</title>
+  <title>Game Studio — 遊戲專案總覽</title>
   <link rel="stylesheet" href="./hub/hub.css" />
 </head>
 <body>
@@ -20,21 +20,23 @@
             <span class="repo-badge">GitHub / Game</span>
             <span class="mode-badge" id="env-badge">載入中</span>
           </div>
-          <p class="brand-sub">統一管理所有遊戲專案・支援 Git 跨裝置與 Antigravity (AGY) 協作修改</p>
+          <p class="brand-sub">個人遊戲專案總覽・Git 跨裝置同步</p>
         </div>
       </div>
 
       <div class="top-actions">
         <div class="search-wrap">
           <span class="search-icon">⌕</span>
-          <input type="search" id="search-input" placeholder="搜尋遊戲或標籤…" autocomplete="off" />
+          <input type="search" id="search-input" placeholder="搜尋遊戲…" autocomplete="off" />
         </div>
-        <button class="ghost-btn" id="btn-workflow">⚡ 跨裝置開發指南</button>
+        <button class="ghost-btn account-btn" id="btn-account" title="切換或設定造訪帳號">👤 <span id="account-label">訪客登入</span></button>
+        <button class="ghost-btn" id="btn-admin" title="後台管理：查看造訪帳號紀錄">⚙️ 後台</button>
+        <button class="ghost-btn" id="btn-workflow" title="跨裝置同步指南">⚡ 同步</button>
       </div>
     </header>
 
-    <nav class="filter-bar" id="filter-bar" aria-label="遊戲分類篩選">
-      <button class="chip active" data-cat="all">全部專案</button>
+    <nav class="filter-bar" id="filter-bar" aria-label="遊戲分類">
+      <button class="chip active" data-cat="all">全部</button>
     </nav>
 
     <main class="games-grid" id="games-grid">
@@ -45,33 +47,135 @@
   <!-- Toast -->
   <div class="toast" id="hub-toast"></div>
 
+  <!-- Visitor Account Sign-In Modal -->
+  <div class="modal-backdrop hidden" id="account-modal">
+    <div class="modal-card compact-modal">
+      <div class="modal-head">
+        <h3>👤 玩家帳號登記</h3>
+        <button class="icon-close" id="close-account">✕</button>
+      </div>
+      <p class="modal-hint">輸入暱稱或帳號，系統將記錄於造訪清單中。</p>
+      <form id="account-form" class="form-stack">
+        <label class="field">
+          <span>帳號 / 暱稱 *</span>
+          <input type="text" id="input-account" placeholder="例如：Jim、小明" maxlength="40" required />
+        </label>
+        <label class="field">
+          <span>Email 或聯絡 ID（選填）</span>
+          <input type="text" id="input-email" placeholder="例如：name@example.com" maxlength="80" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn-play">確認進入</button>
+          <button type="button" class="btn-share" id="btn-guest-enter">訪客略過</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal (PIN Protected) -->
+  <div class="modal-backdrop hidden" id="admin-modal">
+    <div class="modal-card admin-modal-card">
+      <div class="modal-head">
+        <h3>⚙️ 造訪帳號後台管理</h3>
+        <button class="icon-close" id="close-admin">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="admin-pin-gate" class="pin-gate">
+        <p class="modal-hint">請輸入管理員密碼（預設 <code>0218</code>）</p>
+        <form id="pin-form" class="pin-row">
+          <input type="password" id="input-pin" placeholder="輸入 4 位密碼" maxlength="12" autocomplete="off" />
+          <button type="submit" class="btn-play" style="flex: 0 0 auto; padding: 9px 20px;">解鎖後台</button>
+        </form>
+        <div class="pin-error hidden" id="pin-error">密碼錯誤，請重試</div>
+      </div>
+
+      <!-- Admin Content (Visible after PIN unlock) -->
+      <div id="admin-content" class="hidden">
+        <div class="admin-tabs">
+          <button class="chip active" data-admin-tab="visitors">📋 造訪帳號清單</button>
+          <button class="chip" data-admin-tab="cloud">☁️ 跨裝置雲端同步 (Supabase)</button>
+        </div>
+
+        <!-- Tab 1: Visitors Table -->
+        <div id="admin-tab-visitors">
+          <div class="kpi-row">
+            <div class="kpi-box"><span class="kpi-label">造訪帳號數</span><strong id="kpi-users">0</strong></div>
+            <div class="kpi-box"><span class="kpi-label">總造訪次數</span><strong id="kpi-visits">0</strong></div>
+            <div class="kpi-box"><span class="kpi-label">資料來源</span><strong id="kpi-source" style="font-size: 13px;">本機</strong></div>
+          </div>
+
+          <div class="admin-toolbar">
+            <input type="search" id="admin-search" placeholder="篩選帳號或裝置…" />
+            <button class="btn-share small-btn" id="btn-refresh-visitors">↻ 重整</button>
+            <button class="btn-share small-btn" id="btn-export-csv">⬇ CSV</button>
+            <button class="btn-share small-btn danger-btn" id="btn-clear-visitors">🗑 清空</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="visitors-table">
+              <thead>
+                <tr>
+                  <th>帳號</th>
+                  <th>聯絡 ID</th>
+                  <th>裝置 / 系統</th>
+                  <th>最後遊玩</th>
+                  <th>次數</th>
+                  <th>最後造訪時間</th>
+                </tr>
+              </thead>
+              <tbody id="visitors-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Optional Supabase Cloud Sync -->
+        <div id="admin-tab-cloud" class="hidden">
+          <div class="step-box">
+            <h4>☁️ 開啟全球 GitHub Pages 跨裝置訪客紀錄</h4>
+            <p>GitHub Pages 為純靜態託管。填入免費 <strong>Supabase</strong> 專案網址與 Anon Key，即可即時集中記錄世界各地所有造訪朋友的帳號！</p>
+          </div>
+          <form id="cloud-form" class="form-stack">
+            <label class="field">
+              <span>Supabase Project URL</span>
+              <input type="url" id="sb-url" placeholder="https://xxxx.supabase.co" />
+            </label>
+            <label class="field">
+              <span>Supabase Anon Public Key</span>
+              <input type="text" id="sb-key" placeholder="eyJhbGciOi..." />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn-play">儲存並連線測試</button>
+              <button type="button" class="btn-share" id="btn-copy-sql">📋 複製資料表 SQL</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Multi-device Git + AGY Workflow Guide Modal -->
   <div class="modal-backdrop hidden" id="workflow-modal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>⚡ 跨裝置 Git + Antigravity (AGY) 開發工作流</h3>
+        <h3>⚡ 跨裝置 Git + AGY 同步</h3>
         <button class="icon-close" id="close-workflow">✕</button>
       </div>
       <div class="modal-body">
         <div class="step-box">
-          <h4>1. 在另一台電腦同步所有遊戲</h4>
+          <h4>1. 同步專案</h4>
           <pre><code>git clone https://github.com/ccc0218/Game.git
 cd Game
-# 每次開始修改前先拉取最新版本：
 git pull</code></pre>
         </div>
         <div class="step-box">
-          <h4>2. 新增或修改遊戲專案</h4>
-          <p>用 Antigravity 開啟 <code>Game</code> 資料夾，直接說：<strong>「在 <code>games/</code> 新增一款遊戲並註冊到 <code>hub/games.json</code>」</strong>。只要在 <code>hub/games.json</code> 加入一筆設定，這個管理 UI 就會自動出現新遊戲卡片。</p>
+          <h4>2. 新增遊戲</h4>
+          <p>在 <code>games/</code> 新增資料夾並登記至 <code>hub/games.json</code>，首頁會自動顯示卡片。</p>
         </div>
         <div class="step-box">
-          <h4>3. 更新單檔分享版並推送回 GitHub</h4>
-          <pre><code># 若修改了脆皮捏捏，先重新同步傳給朋友的單檔 HTML：
-python games/crispy-squishy/scripts/build_portable.py
-
-# 推送所有變更到 GitHub：
-git add .
-git commit -m "update game project"
+          <h4>3. 推送更新</h4>
+          <pre><code>git add .
+git commit -m "update game"
 git push</code></pre>
         </div>
       </div>

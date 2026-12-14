@@ -130,52 +130,62 @@ def generate_sponge_textures():
 
 def generate_strawberry_textures(seed_coords):
     """
-    1024x1024 photorealistic glossy strawberry albedo + dimple normal map!
-    Baking crisp recessed craters into the normal map at the exact UV coordinates of the 3D seeds
-    creates authentic studio specular ring highlights around every seed!
+    AAA 1024x1024 photorealistic Japanese Amaou strawberry PBR maps (Albedo + Deep Dimple Normal):
+    Bakes tiny recessed warm amber-caramel achenes DEEP inside glossy concave red dimples
+    (matching Nano Banana concept art — ZERO protruding yellow 3D dots!).
     """
     w, h = 1024, 1024
     y = np.linspace(0.0, 1.0, h)[:, None]
 
-    # Juicy ripe strawberry gradient: creamy-pink shoulder near calyx -> vivid ruby crimson -> deep berry red tip
-    r = np.interp(y, [0.0, 0.10, 0.25, 0.65, 1.0], [248, 240, 232, 212, 168])
-    g = np.interp(y, [0.0, 0.10, 0.25, 0.65, 1.0], [168, 86, 36, 22, 12])
-    b = np.interp(y, [0.0, 0.10, 0.25, 0.65, 1.0], [156, 78, 34, 24, 18])
+    # Lush juicy Amaou crimson gradient: soft blush-coral near green calyx -> vibrant glossy crimson -> deep ruby apex
+    r = np.interp(y, [0.0, 0.08, 0.22, 0.72, 1.0], [238, 224, 214, 192, 152])
+    g = np.interp(y, [0.0, 0.08, 0.22, 0.72, 1.0], [118, 48, 22, 14, 10])
+    b = np.interp(y, [0.0, 0.08, 0.22, 0.72, 1.0], [104, 42, 24, 18, 14])
 
     rng = np.random.default_rng(7)
-    mottle = smooth_noise_2d(rng, 28, h)
+    mottle = smooth_noise_2d(rng, 24, h)
     fine = smooth_noise_2d(rng, 128, h)
 
     img_arr = np.zeros((h, w, 3), dtype=np.float32)
-    img_arr[:, :, 0] = r + mottle * 14.0 + fine * 5.0
-    img_arr[:, :, 1] = g + mottle * 8.0 + fine * 3.0
-    img_arr[:, :, 2] = b + mottle * 8.0 + fine * 3.0
+    img_arr[:, :, 0] = r + mottle * 12.0 + fine * 4.0
+    img_arr[:, :, 1] = g + mottle * 6.0 + fine * 2.5
+    img_arr[:, :, 2] = b + mottle * 6.0 + fine * 2.5
 
-    # Paint recessed seed craters into a height map (for crisp specular rings!) and slight dark AO inside craters
-    h_map = np.ones((h, w), dtype=np.float32) * 0.80 + fine * 0.015
+    h_map = np.ones((h, w), dtype=np.float32) * 0.84 + fine * 0.012
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     uu = xx / w
     vv = yy / h
 
     for sv, stheta in seed_coords:
         su = (stheta / (2.0 * math.pi)) % 1.0
-        # Periodic distance in u
         du = np.abs(uu - su)
-        du = np.minimum(du, 1.0 - du) * 1.15
-        dv = (vv - sv) * 1.45
-        d2 = du * du + dv * dv
-        # Crisp glossy dimple crater + tiny raised shoulder pillow around each seed!
-        crater = np.exp(-d2 / 0.00028)
-        pillow = np.exp(-((np.sqrt(d2) - 0.022) / 0.012) ** 2) * 0.14
-        h_map = h_map - crater * 0.52 + pillow
+        du = np.minimum(du, 1.0 - du) * 1.18
+        dv = (vv - sv) * 1.38
+        # Slightly teardrop-shaped vertical dimple socket!
+        d2 = du * du + (dv * 0.82) ** 2
 
-        # Deepen crimson AO slightly inside seed socket
-        img_arr[:, :, 0] -= crater * 38.0
-        img_arr[:, :, 1] -= crater * 24.0
-        img_arr[:, :, 2] -= crater * 18.0
+        # Soft concave glossy crater + plump surrounding berry pillow
+        crater = np.exp(-d2 / 0.00026)
+        pillow = np.exp(-((np.sqrt(d2) - 0.021) / 0.011) ** 2) * 0.16
+        # Tiny recessed warm caramel-gold seed tucked INSIDE the center of the dimple!
+        seed_d2 = (du * 2.35) ** 2 + ((dv - 0.002) * 1.45) ** 2
+        seed_mask = np.exp(-seed_d2 / 0.00018)
+
+        h_map = h_map - crater * 0.56 + pillow + seed_mask * 0.14
+
+        # Deep juicy burgundy AO shadow inside crater pocket
+        img_arr[:, :, 0] -= crater * 52.0
+        img_arr[:, :, 1] -= crater * 22.0
+        img_arr[:, :, 2] -= crater * 16.0
+
+        # Warm translucent amber-caramel seed color (blended naturally into glossy red flesh — NOT neon yellow!)
+        blend = np.clip(seed_mask * 0.82, 0.0, 0.85)
+        img_arr[:, :, 0] = img_arr[:, :, 0] * (1.0 - blend) + 216.0 * blend
+        img_arr[:, :, 1] = img_arr[:, :, 1] * (1.0 - blend) + 152.0 * blend
+        img_arr[:, :, 2] = img_arr[:, :, 2] * (1.0 - blend) + 66.0 * blend
 
     albedo_img = Image.fromarray(np.clip(img_arr, 0, 255).astype(np.uint8), mode="RGB")
-    normal_img = height_to_normal_map(h_map, strength=6.2)
+    normal_img = height_to_normal_map(h_map, strength=7.2)
 
     albedo_img.save(TEX_DIR / "strawberry_albedo.png")
     normal_img.save(TEX_DIR / "strawberry_normal.png")
@@ -224,7 +234,7 @@ def create_pbr_material(name, base_color, roughness=0.5, metallic=0.0,
     return trimesh.visual.material.PBRMaterial(**kwargs)
 
 
-def make_beveled_disc(y_bottom, y_top, radius, n_theta=108, n_rings_v=18, n_cap=5,
+def make_beveled_disc(y_bottom, y_top, radius, n_theta=64, n_rings_v=10, n_cap=4,
                       bulge=0.022, wave_amp=0.0, wave_freq=10, sponge_rough=0.0,
                       uv_scale=2.2, material=None, seed=1):
     """
@@ -339,8 +349,8 @@ def make_beveled_disc(y_bottom, y_top, radius, n_theta=108, n_rings_v=18, n_cap=
 
 def make_cream_rosette(center_x, center_y, center_z, radius=0.168, height=0.148,
                        twist_dir=1.0, material=None):
-    """Lush, plump, deeply-fluted star-tip whipped cream swirl matching Image 1 & 3!"""
-    n_u, n_v, flutes = 42, 20, 7
+    """Lush, plump, deeply-fluted star-tip whipped cream swirl (60fps optimized polycount!)."""
+    n_u, n_v, flutes = 26, 12, 7
     verts, uvs, faces = [], [], []
 
     for iv in range(n_v + 1):
@@ -380,54 +390,59 @@ def make_cream_rosette(center_x, center_y, center_z, radius=0.168, height=0.148,
     return mesh
 
 
-def make_strawberry(base_y, seed_mat, leaf_mat):
+def make_strawberry(base_y, leaf_mat):
     """
-    96x64 high-res photorealistic plump glossy strawberry with:
-    - Deep 3D carved seed dimples + synchronized 1024x1024 crater normal map
-    - 88 3D golden seeds nestled cleanly inside every dimple
-    - 2-tier 9-petal organic curling green calyx + curved tapered stem
+    Photorealistic chubby Japanese Amaou strawberry (matching Nano Banana 01_intact_glaze.jpg!):
+    - Plump broad rounded shoulders & cute chubby blunt-rounded apex (ZERO pointy spike!)
+    - Texture-baked concave glossy dimples + sunken caramel-gold achenes (ZERO jarring protruding dots!)
+    - Organic 2-tier 9-petal curling green calyx hugging the shoulder + curved stem
     """
-    n_u, n_v = 96, 64
-    height, max_r = 0.60, 0.325
+    n_u, n_v = 72, 48
+    height, max_r = 0.56, 0.34
 
     seed_coords = []
-    n_seeds = 88
+    n_seeds = 96
     golden_angle = math.pi * (3.0 - math.sqrt(5.0))
     for i in range(n_seeds):
         t = (i + 0.5) / n_seeds
-        seed_coords.append((0.14 + 0.77 * t, (i * golden_angle) % (2.0 * math.pi)))
+        seed_coords.append((0.15 + 0.76 * t, (i * golden_angle) % (2.0 * math.pi)))
 
     strawberry_albedo, strawberry_normal = generate_strawberry_textures(seed_coords)
     strawberry_mat = create_pbr_material(
         "strawberry_mat",
         [1.0, 1.0, 1.0, 1.0],
-        roughness=0.16,
+        roughness=0.14,
         base_image=strawberry_albedo,
         normal_image=strawberry_normal,
     )
 
     def berry_radius(v):
+        # v=0 is calyx end, v=1 is bottom tip -> plump chubby heart with soft blunt rounded bottom!
         if v <= 0.001 or v >= 0.999:
             return 0.002
-        return max_r * math.sin(math.pi * (v ** 0.66)) * (1.0 - 0.40 * v) * 1.18
+        # Rounded chubby dome profile (never pinches into a sharp needle!)
+        rounded = math.pow(math.sin(math.pi * v), 0.72)
+        shoulder_bias = 1.08 - 0.24 * (v ** 1.35)
+        return max_r * rounded * shoulder_bias
 
     verts, uvs, faces = [], [], []
     for iv in range(n_v + 1):
         v = iv / n_v
         r_base = berry_radius(v)
-        y_local = (0.5 - v) * height
+        # Slightly compress vertical arc near poles for chubby pillowy Amaou proportions
+        y_local = 0.5 * height * math.cos(math.pi * v)
         for iu in range(n_u):
             u = iu / n_u
             theta = 2.0 * math.pi * u
-            lobe = 1.0 + 0.032 * math.cos(2.0 * theta) + 0.020 * math.sin(3.0 * theta + 0.5)
+            lobe = 1.0 + 0.028 * math.cos(2.0 * theta) + 0.016 * math.sin(3.0 * theta + 0.5)
             r = r_base * lobe
             dimple = 0.0
             for sv, stheta in seed_coords:
-                dv = (v - sv) * 3.2
+                dv = (v - sv) * 3.0
                 dth = math.atan2(math.sin(theta - stheta), math.cos(theta - stheta)) * 0.95
                 d2 = dv * dv + dth * dth
-                if d2 < 0.028:
-                    dimple += 0.019 * math.exp(-d2 / 0.0040)
+                if d2 < 0.022:
+                    dimple += 0.011 * math.exp(-d2 / 0.0038)
             r = max(0.001, r - dimple)
             verts.append([r * math.cos(theta), y_local, r * math.sin(theta)])
             uvs.append([u, v])
@@ -447,39 +462,25 @@ def make_strawberry(base_y, seed_mat, leaf_mat):
                             vertex_normals=berry.vertex_normals.copy(), process=False)
     berry.visual = trimesh.visual.TextureVisuals(uv=np.array(uvs, dtype=np.float64), material=strawberry_mat)
 
-    seed_meshes = []
-    base_seed = trimesh.creation.icosphere(subdivisions=1, radius=0.0115)
-    base_seed.apply_scale([0.72, 1.48, 0.55])
-    for sv, stheta in seed_coords:
-        r_s = berry_radius(sv) * (1.0 + 0.032 * math.cos(2.0 * stheta) + 0.020 * math.sin(3.0 * stheta + 0.5)) - 0.012
-        pos = np.array([r_s * math.cos(stheta), (0.5 - sv) * height, r_s * math.sin(stheta)])
-        s_mesh = base_seed.copy()
-        s_mesh.apply_transform(trimesh.transformations.rotation_matrix(-stheta + math.pi * 0.5, [0, 1, 0]))
-        s_mesh.apply_translation(pos)
-        seed_meshes.append(s_mesh)
-    seeds = trimesh.util.concatenate(seed_meshes)
-    seeds.visual = trimesh.visual.TextureVisuals(uv=np.zeros((len(seeds.vertices), 2)), material=seed_mat)
-
     # 2-tier 9-petal organic curling green calyx
     calyx_parts = []
-    calyx_y = 0.5 * height - 0.018
-    for tier, (n_leaves, len_base, lift, ang_off) in enumerate([(6, 0.22, -0.095, 0.0), (5, 0.165, -0.045, 0.52)]):
+    calyx_y = 0.5 * height - 0.015
+    for tier, (n_leaves, len_base, lift, ang_off) in enumerate([(6, 0.24, -0.10, 0.0), (5, 0.175, -0.05, 0.52)]):
         for i in range(n_leaves):
             ang = 2.0 * math.pi * i / n_leaves + ang_off + (0.09 if i % 2 else -0.07)
-            leaf_len = len_base + 0.025 * (i % 2)
-            leaf_w = 0.074 if tier == 0 else 0.056
+            leaf_len = len_base + 0.022 * (i % 2)
+            leaf_w = 0.076 if tier == 0 else 0.058
             l_verts, l_faces = [], []
-            segs = 10
+            segs = 9
             for s_i in range(segs + 1):
                 t = s_i / segs
                 w_t = leaf_w * math.sin(math.pi * (t ** 0.72)) * (1.0 - 0.18 * t)
                 rad = 0.025 + t * leaf_len
-                # Natural arch hugging berry shoulder then gently curling up at leaf tip!
-                tip_curl = 0.028 * max(0.0, t - 0.65) ** 1.4
-                ly = calyx_y + 0.028 * math.sin(math.pi * t) + lift * (t ** 1.75) + tip_curl
+                tip_curl = 0.025 * max(0.0, t - 0.65) ** 1.4
+                ly = calyx_y + 0.025 * math.sin(math.pi * t) + lift * (t ** 1.75) + tip_curl
                 ca, sa = math.cos(ang), math.sin(ang)
                 px, pz = -sa, ca
-                thick = 0.012 * (1.0 - 0.55 * t)
+                thick = 0.011 * (1.0 - 0.55 * t)
                 l_verts.extend([
                     [rad * ca - w_t * px, ly, rad * sa - w_t * pz],
                     [rad * ca, ly + thick, rad * sa],
@@ -497,14 +498,13 @@ def make_strawberry(base_y, seed_mat, leaf_mat):
             calyx_parts.append(leaf_m)
 
     # Gently curved tapered green stem
-    stem_segs = 8
+    stem_segs, n_ring = 7, 10
     s_verts, s_faces = [], []
-    n_ring = 10
     for si in range(stem_segs + 1):
         t = si / stem_segs
-        sr = 0.028 * (1.0 - 0.35 * t)
-        cx = 0.022 * (t ** 1.8)
-        cy = calyx_y + 0.01 + t * 0.11
+        sr = 0.026 * (1.0 - 0.35 * t)
+        cx = 0.020 * (t ** 1.8)
+        cy = calyx_y + 0.008 + t * 0.105
         for ri in range(n_ring):
             th = 2.0 * math.pi * ri / n_ring
             s_verts.append([cx + sr * math.cos(th), cy, sr * math.sin(th)])
@@ -523,15 +523,15 @@ def make_strawberry(base_y, seed_mat, leaf_mat):
                             vertex_normals=calyx.vertex_normals.copy(), process=False)
     calyx.visual = trimesh.visual.TextureVisuals(uv=np.zeros((len(calyx.vertices), 2)), material=leaf_mat)
 
-    rot_z = trimesh.transformations.rotation_matrix(-0.80, [0, 0, 1])
-    rot_y = trimesh.transformations.rotation_matrix(0.38, [0, 1, 0])
-    trans = trimesh.transformations.translation_matrix([0.02, base_y + 0.27, 0.02])
+    # Resting snugly & charmingly tilted on top cushion (blunt plump tip tucked gracefully!)
+    rot_z = trimesh.transformations.rotation_matrix(-0.74, [0, 0, 1])
+    rot_y = trimesh.transformations.rotation_matrix(0.35, [0, 1, 0])
+    trans = trimesh.transformations.translation_matrix([0.02, base_y + 0.275, 0.02])
     tf = trans @ rot_y @ rot_z
 
     berry.apply_transform(tf)
-    seeds.apply_transform(tf)
     calyx.apply_transform(tf)
-    return berry, seeds, calyx
+    return berry, calyx
 
 
 # =============================================================================
@@ -905,10 +905,9 @@ def build_full_cake_model():
     all_rosettes = trimesh.util.concatenate(rosettes)
     scene.add_geometry(all_rosettes, node_name="cream_rosettes", geom_name="cream_rosettes")
 
-    print("[Cake v3 3/4] Sculpting 96x64 dimpled photorealistic strawberry...")
-    berry, seeds, calyx = make_strawberry(1.09, seed_mat, leaf_mat)
+    print("[Cake v4 3/4] Sculpting plump Amaou strawberry with texture-baked recessed dimples...")
+    berry, calyx = make_strawberry(1.09, leaf_mat)
     scene.add_geometry(berry, node_name="strawberry_body", geom_name="strawberry_body")
-    scene.add_geometry(seeds, node_name="strawberry_seeds", geom_name="strawberry_seeds")
     scene.add_geometry(calyx, node_name="strawberry_calyx", geom_name="strawberry_calyx")
 
     print("[Cake v3 4/4] Generating tightly-draped thin 3D Voronoi crispy shell shards...")

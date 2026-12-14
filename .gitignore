@@ -15,3 +15,6 @@ node_modules/
 Thumbs.db
 *.log
 .vscode/
+
+# Local visitor analytics log
+hub/visitors_log.json

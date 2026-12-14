@@ -1,25 +1,53 @@
 {
   "studio": {
-    "name": "Jim's Game Studio",
+    "name": "Game Studio",
     "repoName": "Game",
-    "subtitle": "個人遊戲專案總覽・透過 Git 與 Antigravity 跨裝置同步開發"
+    "subtitle": "個人遊戲專案總覽・Git 跨裝置同步"
   },
   "games": [
     {
       "id": "crispy-squishy",
       "title": "數位脆皮捏捏工坊",
-      "subtitle": "3D 物理形變 × 6 大質地 217 組雙耳隨機 ASMR",
-      "description": "收錄草莓千層蛋糕、奶油馬卡龍、冰糖葫蘆、淋面甜甜圈、流心蜂蜜蜂巢與冷凍杏仁雪糕 6 款作品，每款具備獨立 Voronoi 脆皮碎裂、慢回彈柔體與專屬雙耳 ASMR 音效。",
-      "version": "v1.6",
+      "subtitle": "6 款 3D 物理 ASMR",
+      "description": "蛋糕、馬卡龍、糖葫蘆、甜甜圈、蜂巢、雪糕，全 3D 脆裂與柔體揉捏。",
+      "version": "v2.0",
       "status": "playable",
       "category": "3D ASMR",
-      "tags": ["Three.js", "3D 建模", "ASMR", "6 款作品"],
+      "tags": ["Three.js", "ASMR", "6 款"],
       "thumbnail": "./hub/thumbs/crispy-squishy.jpg",
       "devUrl": "./games/crispy-squishy/web/index.html",
       "standaloneUrl": "./games/crispy-squishy/share/數位脆皮捏捏工坊.html",
       "shareDownloadName": "數位脆皮捏捏工坊.html",
       "repoPath": "games/crispy-squishy",
       "updatedAt": "2026-12-14"
+    },
+    {
+      "id": "neon-snake-rpg",
+      "title": "霓虹貪吃蛇 RPG",
+      "subtitle": "即將推出",
+      "description": "經典貪吃蛇進化版，加入技能樹、Boss 戰與霓虹粒子特效。",
+      "version": "開發中",
+      "status": "coming-soon",
+      "category": "街機動作",
+      "tags": ["即將推出", "動作", "霓虹"],
+      "icon": "🐍",
+      "accentGradient": "linear-gradient(135deg, #1b2845 0%, #274060 55%, #00c49a 100%)",
+      "repoPath": "games/neon-snake-rpg",
+      "updatedAt": "Soon"
+    },
+    {
+      "id": "slime-lab",
+      "title": "物理史萊姆工坊",
+      "subtitle": "即將推出",
+      "description": "高擬真流體拉絲、氣泡爆破與客製亮片調色紓壓實驗室。",
+      "version": "企劃中",
+      "status": "coming-soon",
+      "category": "3D ASMR",
+      "tags": ["即將推出", "流體", "ASMR"],
+      "icon": "🧪",
+      "accentGradient": "linear-gradient(135deg, #4b2354 0%, #9b4dca 55%, #ff85b3 100%)",
+      "repoPath": "games/slime-lab",
+      "updatedAt": "Soon"
     }
   ]
 }

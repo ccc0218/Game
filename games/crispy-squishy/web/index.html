@@ -22,7 +22,7 @@
     <div class="loading-card">
       <div class="loading-berry" id="loading-icon">🍓</div>
       <h2 id="loading-title">數位脆皮捏捏工坊</h2>
-      <p id="loading-status">載入 6 款精修 3D 捏捏與 217 組隨機 ASMR 音效</p>
+      <p id="loading-status">載入中…</p>
       <div class="loading-bar"><div id="loading-fill"></div></div>
     </div>
   </div>
@@ -95,11 +95,12 @@
     </div>
   </section>
 
-  <!-- Minimal Top Right: 3 Clean Circular Icon Buttons -->
+  <!-- Minimal Top Right: Clean Circular Icon Buttons -->
   <aside class="hud-top-right">
-    <button class="circle-icon" id="btn-mixer" title="ASMR 音效調音與試聽">🔊</button>
-    <button class="circle-icon" id="btn-gallery" title="Nano Banana 概念設計圖集">🎨</button>
-    <a class="circle-icon" id="btn-download-glb" href="../assets/models/strawberry_crispy_cake.glb" download="strawberry_crispy_cake.glb" title="下載目前作品 3D 模型 (.glb)">⬇</a>
+    <button class="circle-icon" id="btn-guide" title="操作導覽">?</button>
+    <button class="circle-icon" id="btn-mixer" title="音效">🔊</button>
+    <button class="circle-icon" id="btn-gallery" title="概念圖">🎨</button>
+    <a class="circle-icon" id="btn-download-glb" href="../assets/models/strawberry_crispy_cake.glb" download="strawberry_crispy_cake.glb" title="下載 3D 模型">⬇</a>
   </aside>
 
   <!-- Subtle Floating Sound Feedback Toast -->
@@ -108,24 +109,24 @@
   <!-- Compact ASMR Mixer Popover -->
   <section class="glass-card mixer-panel hidden" id="mixer-panel">
     <div class="panel-header">
-      <h3 id="mixer-title">🎧 草莓蛋糕 ASMR</h3>
+      <h3 id="mixer-title">🎧 音效設定</h3>
       <button class="close-btn small" id="close-mixer">✕</button>
     </div>
 
     <div class="slider-group">
       <div class="slider-label">
-        <span id="lbl-crispy-vol">脆皮破裂</span>
-        <span id="val-crispy">100%</span>
+        <span id="lbl-crispy-vol">脆皮</span>
+        <span id="val-crispy">60%</span>
       </div>
-      <input type="range" id="vol-crispy" min="0" max="100" value="100" />
+      <input type="range" id="vol-crispy" min="0" max="100" value="60" />
     </div>
 
     <div class="slider-group">
       <div class="slider-label">
-        <span id="lbl-squish-vol">內層揉捏</span>
-        <span id="val-squish">95%</span>
+        <span id="lbl-squish-vol">內層</span>
+        <span id="val-squish">60%</span>
       </div>
-      <input type="range" id="vol-squish" min="0" max="100" value="95" />
+      <input type="range" id="vol-squish" min="0" max="100" value="60" />
     </div>
 
     <div class="mixer-actions">
@@ -169,6 +170,23 @@
       <button class="dock-btn primary-reset" id="btn-reset" title="重新裹上全新脆皮">↺ 重裹</button>
     </div>
   </footer>
+
+  <!-- Quick Onboarding Guide Modal (skippable via X button) -->
+  <div class="modal-backdrop hidden" id="guide-modal">
+    <div class="glass-card guide-card">
+      <div class="panel-header">
+        <h3>✨ 快速導覽</h3>
+        <button class="close-btn" id="close-guide" aria-label="關閉導覽">✕</button>
+      </div>
+      <ul class="guide-list">
+        <li><span class="guide-ico">👆</span><div><strong>左鍵按壓 / 拖曳</strong><span>捏碎脆皮與揉捏內層</span></div></li>
+        <li><span class="guide-ico">🔄</span><div><strong>右鍵拖曳 / 滾輪</strong><span>旋轉視角與縮放</span></div></li>
+        <li><span class="guide-ico">🍰</span><div><strong>上方選單</strong><span>切換 6 款脆皮捏捏</span></div></li>
+        <li><span class="guide-ico">🎨</span><div><strong>下方工具列</strong><span>換口味、切力道、重裹脆皮</span></div></li>
+      </ul>
+      <button class="guide-start-btn" id="btn-guide-start">開始捏捏</button>
+    </div>
+  </div>
 
   <!-- Concept Art Gallery Modal -->
   <div class="modal-backdrop hidden" id="gallery-modal">

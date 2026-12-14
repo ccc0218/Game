@@ -152,98 +152,108 @@ def generate_cake_crispy_clip(seed, style="snap"):
     buf_r = np.zeros(n_samp)
     t_all = np.arange(n_samp) / SR
 
-    # Subtle close-mic tactile finger-press cushion thump right as shell yields!
-    thump_f = 155.0 * np.exp(-t_all * 18.0) + 75.0
-    thump_ph = 2.0 * math.pi * np.cumsum(thump_f) / SR
-    thump_env = np.exp(-((t_all - 0.022) / 0.022) ** 2) * (0.28 if style != "hairline" else 0.14)
-    buf_l += np.sin(thump_ph) * thump_env
-    buf_r += np.sin(thump_ph) * thump_env
+    # Light tactile fingertip micro-tap (high-passed > 360 Hz — zero bass/drum thump!)
+    tap_noise = bp_filter(rng.normal(0, 1, n_samp), 420.0, 1650.0, order=2)
+    tap_env = np.exp(-((t_all - 0.014) / 0.010) ** 2) * (0.16 if style != "hairline" else 0.08)
+    buf_l += tap_noise * tap_env
+    buf_r += tap_noise * tap_env
 
     for i in range(n_grains):
         if style == "snap":
-            # Tiny pre-crack tension tick -> EXPLOSIVE double snap -> cascading crispy micro-shards!
+            # Crisp pre-tick -> EXPLOSIVE bright double snap -> dense cascading crispy flakes!
             if i == 0:
-                t_ms, gain, freq, w = rng.uniform(2.0, 7.0), 0.38, rng.uniform(5200, 7800), 0.5
-            elif i < 4:
-                t_ms, gain, freq, w = rng.uniform(10.0, 26.0), rng.uniform(1.05, 1.55), rng.uniform(2600, 4800), 1.35
+                t_ms, gain, freq, w = rng.uniform(2.0, 6.0), 0.45, rng.uniform(5400, 8400), 0.5
+            elif i < 5:
+                t_ms, gain, freq, w = rng.uniform(8.0, 24.0), rng.uniform(1.15, 1.68), rng.uniform(2800, 5400), 1.35
             else:
-                t_ms = rng.uniform(22.0, (dur - 0.04) * 1000.0)
-                gain = rng.uniform(0.25, 0.85) * (1.0 - 0.45 * (t_ms / (dur * 1000.0)))
-                freq = rng.uniform(3200, 8800)
-                w = rng.uniform(0.6, 1.1)
+                t_ms = rng.uniform(20.0, (dur - 0.035) * 1000.0)
+                gain = rng.uniform(0.32, 0.92) * (1.0 - 0.40 * (t_ms / (dur * 1000.0)))
+                freq = rng.uniform(3400, 9600)
+                w = rng.uniform(0.6, 1.05)
         elif style == "shatter":
-            prog = (i / n_grains) ** 1.12
-            t_ms = max(2.0, 8.0 + prog * (dur - 0.06) * 1000.0 + rng.uniform(-12.0, 12.0))
-            gain = rng.uniform(0.55, 1.50) * (1.15 - 0.45 * prog)
-            freq = rng.uniform(2200, 8600)
-            w = rng.uniform(0.85, 1.45) if i % 3 == 0 else rng.uniform(0.45, 0.85)
+            prog = (i / n_grains) ** 1.10
+            t_ms = max(2.0, 6.0 + prog * (dur - 0.05) * 1000.0 + rng.uniform(-11.0, 11.0))
+            gain = rng.uniform(0.62, 1.60) * (1.18 - 0.42 * prog)
+            freq = rng.uniform(2600, 9400)
+            w = rng.uniform(0.85, 1.35) if i % 3 == 0 else rng.uniform(0.50, 0.90)
         else:  # hairline
             prog = i / n_grains
-            t_ms = max(2.0, 4.0 + prog * (dur - 0.05) * 1000.0 + rng.uniform(-7.0, 7.0))
-            gain = rng.uniform(0.32, 0.98) * (0.65 + 0.55 * prog)
-            freq = rng.uniform(4800, 10200)
+            t_ms = max(2.0, 3.0 + prog * (dur - 0.045) * 1000.0 + rng.uniform(-6.0, 6.0))
+            gain = rng.uniform(0.38, 1.05) * (0.68 + 0.55 * prog)
+            freq = rng.uniform(5000, 11200)
             w = 0.55
 
-        g = make_wax_glaze_snap_grain(rng, duration_ms=rng.uniform(10.0, 22.0), center_hz=freq, weight=w)
+        g = make_wax_glaze_snap_grain(rng, duration_ms=rng.uniform(9.0, 20.0), center_hz=freq, weight=w)
         pan = rng.uniform(-0.68, 0.68)
         add_stereo_event(buf_l, buf_r, int(t_ms * SR / 1000.0), g, pan=pan, gain=gain, haas_ms=rng.uniform(0.18, 0.65))
 
-    # Sparkling high-air crisp presence
-    buf_l += hp_filter(buf_l, 3000.0, order=1) * 0.28
-    buf_r += hp_filter(buf_r, 3000.0, order=1) * 0.28
+    # Sparkling high-air crisp presence & clean sub-bass cut (zero muddy boom)
+    buf_l = hp_filter(buf_l, 320.0, order=2)
+    buf_r = hp_filter(buf_r, 320.0, order=2)
+    buf_l += hp_filter(buf_l, 3200.0, order=1) * 0.36
+    buf_r += hp_filter(buf_r, 3200.0, order=1) * 0.36
 
-    fo = int(0.028 * SR)
+    fo = int(0.025 * SR)
     buf_l[-fo:] *= np.linspace(1.0, 0.0, fo)
     buf_r[-fo:] *= np.linspace(1.0, 0.0, fo)
     return buf_l, buf_r
 
 
 def generate_cake_squish_qq_clip(seed, crushed_amount=0.82):
-    """Lush bouncy QQ silicone/sponge compression + sticky cream micro-pops + crisp waxy flake crunch."""
+    """
+    Pure realistic open-cell chiffon sponge & whipped cream ASMR:
+    - ZERO synthetic bass/drum sine sweeps!
+    - Soft porous air-cell compression hiss + fine bubble foam rustle + delicate cream micro-pops
+    - Generous embedded crispy glaze shard crunch when crushed_amount > 0
+    """
     rng = np.random.default_rng(seed)
-    dur = rng.uniform(0.34, 0.50)
+    dur = rng.uniform(0.30, 0.44)
     n_samp = int(SR * dur)
     t = np.arange(n_samp, dtype=np.float64) / SR
     buf_l = np.zeros(n_samp)
     buf_r = np.zeros(n_samp)
 
-    # Plump elastic QQ pitch-drop body bounce
-    f0, f1 = rng.uniform(165.0, 230.0), rng.uniform(86.0, 125.0)
-    f_traj = f1 + (f0 - f1) * np.exp(-t / rng.uniform(0.055, 0.09)) + 15.0 * np.sin(2.0 * math.pi * 17.0 * t) * np.exp(-t * 7.5)
-    ph = 2.0 * math.pi * np.cumsum(f_traj) / SR
-    qq_env = (1.0 - np.exp(-t / 0.010)) * np.exp(-t / rng.uniform(0.095, 0.155))
-    qq_body = (np.sin(ph) + 0.38 * np.sin(2.0 * ph + 0.35)) * qq_env * 0.72
-
-    # Tactile sponge air-pocket squish + moist silicone tack
+    # 1. Realistic open-cell chiffon sponge air squeeze (two airy noise bands, strictly >340 Hz!)
     peak_t = dur * rng.uniform(0.28, 0.44)
-    press_env = np.exp(-((t - peak_t) / (dur * 0.27)) ** 2) * (1.0 - np.exp(-t / 0.016))
-    sq_l = bp_filter(rng.normal(0, 1, n_samp), rng.uniform(420, 620), rng.uniform(1450, 2300), order=2)
-    sq_r = bp_filter(rng.normal(0, 1, n_samp), rng.uniform(420, 620), rng.uniform(1450, 2300), order=2)
-    buf_l += qq_body + sq_l * press_env * 0.65
-    buf_r += qq_body + sq_r * press_env * 0.65
+    press_env = np.exp(-((t - peak_t) / (dur * 0.25)) ** 2) * (1.0 - np.exp(-t / 0.018))
+    pore_env = np.exp(-((t - peak_t * 1.12) / (dur * 0.22)) ** 2) * (1.0 - np.exp(-t / 0.012))
 
-    # Juicy sticky QQ suction micro-pops ("噗滋啵啵")
-    for _ in range(int(rng.integers(7, 14))):
-        pt0 = rng.uniform(0.02, dur - 0.045)
-        plen = int(SR * rng.uniform(0.009, 0.022))
+    # Soft muffled cushion air movement (420 - 1550 Hz) + silky porous sponge rustle (1800 - 5200 Hz)
+    air_l = bp_filter(rng.normal(0, 1, n_samp), rng.uniform(420, 560), rng.uniform(1350, 1850), order=2)
+    air_r = bp_filter(rng.normal(0, 1, n_samp), rng.uniform(420, 560), rng.uniform(1350, 1850), order=2)
+    pore_l = bp_filter(rng.normal(0, 1, n_samp), rng.uniform(1800, 2400), rng.uniform(4800, 6800), order=2)
+    pore_r = bp_filter(rng.normal(0, 1, n_samp), rng.uniform(1800, 2400), rng.uniform(4800, 6800), order=2)
+
+    # Subtle micro-granular amplitude modulation (real sponge fibers compressing unevenly)
+    fibers = 0.72 + 0.28 * np.abs(lp_filter(rng.normal(0, 1, n_samp), 48.0, order=2))
+    buf_l += (air_l * press_env * 0.56 + pore_l * pore_env * 0.44) * fibers
+    buf_r += (air_r * press_env * 0.56 + pore_r * pore_env * 0.44) * fibers
+
+    # 2. Delicate airy foam micro-crackles / whipped-cream bubble pops (no tonal bass!)
+    for _ in range(int(rng.integers(10, 20))):
+        pt0 = np.clip(rng.normal(peak_t, dur * 0.22), 0.015, dur - 0.03)
+        plen = int(SR * rng.uniform(0.004, 0.011))
         pt = np.arange(plen) / SR
-        pf0 = rng.uniform(460.0, 1150.0)
-        pf1 = pf0 * rng.uniform(1.45, 2.35)
-        pph = 2.0 * math.pi * np.cumsum(np.linspace(pf0, pf1, plen)) / SR
-        pop = np.sin(pph) * np.sin(math.pi * pt / (plen / SR)) * np.exp(-pt / 0.0075)
-        add_stereo_event(buf_l, buf_r, int(pt0 * SR), pop, pan=rng.uniform(-0.5, 0.5), gain=rng.uniform(0.16, 0.34), haas_ms=0.25)
+        pnoise = bp_filter(rng.normal(0, 1, plen), rng.uniform(1400, 2800), rng.uniform(4200, 8200), order=2)
+        penv = np.exp(-pt / rng.uniform(0.0012, 0.0032)) * (1.0 - np.exp(-pt / 0.00025))
+        add_stereo_event(buf_l, buf_r, int(pt0 * SR), pnoise * penv,
+                         pan=rng.uniform(-0.55, 0.55), gain=rng.uniform(0.18, 0.42), haas_ms=0.22)
 
-    # Embedded crushed waxy shell shards snapping & crunching inside the soft cake!
+    # 3. Embedded crushed crispy sugar-wax shards snapping & crunching inside the soft cake!
     if crushed_amount > 0.08:
-        n_f = int(rng.integers(14, 24) * crushed_amount)
+        n_f = int(rng.integers(20, 32) * crushed_amount)
         for _ in range(n_f):
-            ft = np.clip(rng.normal(peak_t, dur * 0.22), 0.012, dur - 0.035)
+            ft = np.clip(rng.normal(peak_t, dur * 0.22), 0.010, dur - 0.030)
             g = make_wax_glaze_snap_grain(rng, duration_ms=rng.uniform(7.0, 15.0),
-                                          center_hz=rng.uniform(3200.0, 8800.0), weight=0.65)
-            add_stereo_event(buf_l, buf_r, int(ft * SR), g, pan=rng.uniform(-0.68, 0.68),
-                             gain=rng.uniform(0.20, 0.62) * crushed_amount, haas_ms=rng.uniform(0.12, 0.50))
+                                          center_hz=rng.uniform(3400.0, 9400.0), weight=0.72)
+            add_stereo_event(buf_l, buf_r, int(ft * SR), g, pan=rng.uniform(-0.70, 0.70),
+                             gain=rng.uniform(0.32, 0.85) * crushed_amount, haas_ms=rng.uniform(0.12, 0.50))
 
-    fi, fo = int(0.007 * SR), int(0.045 * SR)
+    # Strict high-pass above 320 Hz guarantees ZERO bass/drum rumble!
+    buf_l = hp_filter(buf_l, 320.0, order=2)
+    buf_r = hp_filter(buf_r, 320.0, order=2)
+
+    fi, fo = int(0.008 * SR), int(0.040 * SR)
     buf_l[:fi] *= np.linspace(0, 1, fi)
     buf_r[:fi] *= np.linspace(0, 1, fi)
     buf_l[-fo:] *= np.linspace(1, 0, fo)
@@ -252,28 +262,30 @@ def generate_cake_squish_qq_clip(seed, crushed_amount=0.82):
 
 
 def generate_cake_rebound_clip(seed):
+    """Natural slow-rising sponge air inhale + delicate crisp glaze flakes settling (zero bass sweep!)."""
     rng = np.random.default_rng(seed)
-    dur = rng.uniform(0.28, 0.42)
+    dur = rng.uniform(0.24, 0.36)
     n_samp = int(SR * dur)
     t = np.arange(n_samp) / SR
     buf_l, buf_r = np.zeros(n_samp), np.zeros(n_samp)
 
-    f_traj = rng.uniform(95, 128) + rng.uniform(85, 130) * (1.0 - np.exp(-t / 0.085))
-    ph = 2.0 * math.pi * np.cumsum(f_traj) / SR
-    env = np.sin(math.pi * np.clip(t / (dur * 0.85), 0, 1)) * np.exp(-t / 0.16)
-    qq_up = np.sin(ph) * env * 0.52
+    env = np.sin(math.pi * np.clip(t / (dur * 0.88), 0, 1)) * np.exp(-t / 0.16)
+    foam_l = bp_filter(rng.normal(0, 1, n_samp), 900.0, 4800.0, order=2) * env * 0.42
+    foam_r = bp_filter(rng.normal(0, 1, n_samp), 900.0, 4800.0, order=2) * env * 0.42
+    air_l = bp_filter(rng.normal(0, 1, n_samp), 2600.0, 7200.0, order=2) * env * 0.25
+    air_r = bp_filter(rng.normal(0, 1, n_samp), 2600.0, 7200.0, order=2) * env * 0.25
+    buf_l += foam_l + air_l
+    buf_r += foam_r + air_r
 
-    foam_l = bp_filter(rng.normal(0, 1, n_samp), 950.0, 4600.0, order=2) * env * 0.30
-    foam_r = bp_filter(rng.normal(0, 1, n_samp), 950.0, 4600.0, order=2) * env * 0.30
-    buf_l += qq_up + foam_l
-    buf_r += qq_up + foam_r
+    for _ in range(int(rng.integers(6, 12))):
+        ft = rng.uniform(0.02, dur - 0.04)
+        g = make_wax_glaze_snap_grain(rng, duration_ms=rng.uniform(5.0, 11.0), center_hz=rng.uniform(4400, 9600), weight=0.45)
+        add_stereo_event(buf_l, buf_r, int(ft * SR), g, pan=rng.uniform(-0.55, 0.55), gain=rng.uniform(0.20, 0.45), haas_ms=0.25)
 
-    for _ in range(int(rng.integers(4, 9))):
-        ft = rng.uniform(0.03, dur - 0.05)
-        g = make_wax_glaze_snap_grain(rng, duration_ms=rng.uniform(5.0, 10.0), center_hz=rng.uniform(4500, 9200), weight=0.4)
-        add_stereo_event(buf_l, buf_r, int(ft * SR), g, pan=rng.uniform(-0.55, 0.55), gain=rng.uniform(0.14, 0.32), haas_ms=0.25)
+    buf_l = hp_filter(buf_l, 340.0, order=2)
+    buf_r = hp_filter(buf_r, 340.0, order=2)
 
-    fo = int(0.04 * SR)
+    fo = int(0.035 * SR)
     buf_l[-fo:] *= np.linspace(1, 0, fo)
     buf_r[-fo:] *= np.linspace(1, 0, fo)
     return buf_l, buf_r
