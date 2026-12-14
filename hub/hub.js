@@ -58,7 +58,14 @@ const FALLBACK_REGISTRY = {
 const STORAGE_ACCOUNT_KEY = "gamehub_current_account_v1";
 const STORAGE_VISITORS_KEY = "gamehub_visitors_v1";
 const STORAGE_CLOUD_KEY = "gamehub_supabase_cfg_v1";
+const STORAGE_PROMPTED_KEY = "gamehub_account_prompted_v1";
 const ADMIN_PIN = "0218";
+
+// Default cloud database (Supabase Publishable Key — safe for public frontend; reads are PIN-gated via RPC)
+const DEFAULT_CLOUD_CONFIG = {
+  url: "https://nwehlughjcbyoazvtqwq.supabase.co",
+  key: "sb_publishable_xm_j0jYurD5RyRdvC3DEyw_tWQHhfRv",
+};
 
 const gridEl = document.getElementById("games-grid");
 const filterBar = document.getElementById("filter-bar");
@@ -75,6 +82,7 @@ let activeCategory = "all";
 let isLocalDevServer = false;
 let hasLocalApi = false;
 let adminUnlocked = false;
+let unlockedPin = "";
 let cachedVisitors = [];
 
 function showToast(msg) {
@@ -126,10 +134,21 @@ function setCurrentAccount(acc) {
 function getCloudConfig() {
   try {
     const raw = localStorage.getItem(STORAGE_CLOUD_KEY);
-    return raw ? JSON.parse(raw) : { url: "", key: "" };
-  } catch (_) {
-    return { url: "", key: "" };
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.url && parsed.key) return parsed;
+    }
+  } catch (_) {}
+  return { ...DEFAULT_CLOUD_CONFIG };
+}
+
+function buildSupabaseHeaders(key, extra = {}) {
+  const headers = { apikey: key, "Content-Type": "application/json", ...extra };
+  // Only add Bearer header for legacy JWT anon keys; modern sb_publishable_* keys use apikey directly
+  if (key && key.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${key}`;
   }
+  return headers;
 }
 
 function getLocalVisitors() {
@@ -198,19 +217,14 @@ async function recordVisitorActivity(lastGame = "首頁瀏覽") {
     } catch (_) {}
   }
 
-  // 3) Optional Supabase Cloud Sync (for cross-device global GitHub Pages tracking)
+  // 3) Supabase Cloud Sync (cross-device global GitHub Pages tracking)
   const cloud = getCloudConfig();
   if (cloud.url && cloud.key) {
     try {
       const base = cloud.url.replace(/\/$/, "");
       await fetch(`${base}/rest/v1/gamehub_visitors`, {
         method: "POST",
-        headers: {
-          apikey: cloud.key,
-          Authorization: `Bearer ${cloud.key}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
+        headers: buildSupabaseHeaders(cloud.key, { Prefer: "return=minimal" }),
         body: JSON.stringify({
           account: entry.account,
           email: entry.email,
@@ -225,18 +239,24 @@ async function recordVisitorActivity(lastGame = "首頁瀏覽") {
 
 async function fetchAllVisitors() {
   const cloud = getCloudConfig();
-  if (cloud.url && cloud.key) {
+  if (cloud.url && cloud.key && unlockedPin) {
     try {
       const base = cloud.url.replace(/\/$/, "");
-      const r = await fetch(`${base}/rest/v1/gamehub_visitors?select=*&order=visited_at.desc&limit=500`, {
-        headers: { apikey: cloud.key, Authorization: `Bearer ${cloud.key}` },
+      const r = await fetch(`${base}/rest/v1/rpc/admin_list_visitors`, {
+        method: "POST",
+        headers: buildSupabaseHeaders(cloud.key),
+        body: JSON.stringify({ pin_input: unlockedPin }),
       });
       if (r.ok) {
         const raw = await r.json();
         const agg = new Map();
         for (const item of raw) {
           const k = `${item.account}::${item.email || ""}`;
-          const ts = (item.visited_at || "").replace("T", " ").slice(0, 19);
+          const d = item.visited_at ? new Date(item.visited_at) : null;
+          const pad = (n) => String(n).padStart(2, "0");
+          const ts = d && !isNaN(d)
+            ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+            : String(item.visited_at || "").slice(0, 19);
           if (!agg.has(k)) {
             agg.set(k, {
               account: item.account,
@@ -504,6 +524,7 @@ document.getElementById("pin-form").addEventListener("submit", (e) => {
   const val = document.getElementById("input-pin").value.trim();
   if (val === ADMIN_PIN) {
     adminUnlocked = true;
+    unlockedPin = val;
     document.getElementById("admin-pin-gate").classList.add("hidden");
     document.getElementById("admin-content").classList.remove("hidden");
     const cloud = getCloudConfig();
@@ -547,8 +568,19 @@ document.getElementById("btn-clear-visitors").addEventListener("click", async ()
       await fetch("/api/visitors/clear", { method: "POST" });
     } catch (_) {}
   }
+  const cloud = getCloudConfig();
+  if (cloud.url && cloud.key && unlockedPin) {
+    try {
+      const base = cloud.url.replace(/\/$/, "");
+      await fetch(`${base}/rest/v1/rpc/admin_clear_visitors`, {
+        method: "POST",
+        headers: buildSupabaseHeaders(cloud.key),
+        body: JSON.stringify({ pin_input: unlockedPin }),
+      });
+    } catch (_) {}
+  }
   await refreshAdminDashboard();
-  showToast("🗑 已清空本機造訪紀錄");
+  showToast("🗑 已清空雲端與本機造訪紀錄");
 });
 
 document.getElementById("cloud-form").addEventListener("submit", async (e) => {
@@ -584,8 +616,14 @@ create policy "allow_select" on public.gamehub_visitors for select using (true);
     accountLabel.textContent = cur.account;
     recordVisitorActivity("首頁瀏覽");
   } else {
-    // Auto-record initial visit as Guest, user can click 👤 anytime to set nickname/account
     recordVisitorActivity("首頁瀏覽");
+    // Prompt first-time visitor gently once to register their nickname/account (skippable via ✕ or 訪客略過)
+    try {
+      if (!localStorage.getItem(STORAGE_PROMPTED_KEY)) {
+        localStorage.setItem(STORAGE_PROMPTED_KEY, "1");
+        accountModal.classList.remove("hidden");
+      }
+    } catch (_) {}
   }
   renderFilters();
   renderGames();
