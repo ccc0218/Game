@@ -100,7 +100,6 @@
     <button class="circle-icon" id="btn-guide" title="操作導覽">?</button>
     <button class="circle-icon" id="btn-mixer" title="音效">🔊</button>
     <button class="circle-icon" id="btn-gallery" title="概念圖">🎨</button>
-    <a class="circle-icon" id="btn-download-glb" href="../assets/models/strawberry_crispy_cake.glb" download="strawberry_crispy_cake.glb" title="下載 3D 模型">⬇</a>
   </aside>
 
   <!-- Subtle Floating Sound Feedback Toast -->
@@ -175,14 +174,16 @@
   <div class="modal-backdrop hidden" id="guide-modal">
     <div class="glass-card guide-card">
       <div class="panel-header">
-        <h3>✨ 快速導覽</h3>
+        <h3>✨ 操作導覽</h3>
         <button class="close-btn" id="close-guide" aria-label="關閉導覽">✕</button>
       </div>
       <ul class="guide-list">
-        <li><span class="guide-ico">👆</span><div><strong>左鍵按壓 / 拖曳</strong><span>捏碎脆皮與揉捏內層</span></div></li>
-        <li><span class="guide-ico">🔄</span><div><strong>右鍵拖曳 / 滾輪</strong><span>旋轉視角與縮放</span></div></li>
-        <li><span class="guide-ico">🍰</span><div><strong>上方選單</strong><span>切換 6 款脆皮捏捏</span></div></li>
-        <li><span class="guide-ico">🎨</span><div><strong>下方工具列</strong><span>換口味、切力道、重裹脆皮</span></div></li>
+        <li><span class="guide-ico">👆</span><div><strong>左鍵按壓 / 拖曳</strong><span>捏碎外層脆皮與揉捏內餡</span></div></li>
+        <li><span class="guide-ico">🔄</span><div><strong>右鍵拖曳 / 滾輪</strong><span>自由旋轉視角與縮放</span></div></li>
+        <li><span class="guide-ico">🍰</span><div><strong>上方選單</strong><span>切換 6 款捏捏（每次回到完整狀態）</span></div></li>
+        <li><span class="guide-ico">🎨</span><div><strong>下方工具列</strong><span>換口味與內餡、切捏/轉模式、切力道、重裹</span></div></li>
+        <li><span class="guide-ico">🔊</span><div><strong>右上角音效鈕</strong><span>分開調整脆皮／內層音量、試聽與靜音</span></div></li>
+        <li><span class="guide-ico">🖼️</span><div><strong>右上角圖集 / ?</strong><span>檢視概念設計圖、隨時重開本導覽</span></div></li>
       </ul>
       <button class="guide-start-btn" id="btn-guide-start">開始捏捏</button>
     </div>

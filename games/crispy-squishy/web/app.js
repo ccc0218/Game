@@ -55,31 +55,31 @@ const WORKS_CONFIG = {
       {
         id: "crystal_sugar",
         name: "透明冰糖霜",
-        desc: "微透糖霜・透見千層",
+        desc: "微透糖霜・焦糖海綿",
         swatch: "linear-gradient(135deg, #ffffff 0%, #f8e5b5 55%, #f5c9cf 100%)",
-        shell: { color: 0xfffcf6, opacity: 0.44, roughness: 0.06, clearcoat: 1.0, sheenColor: 0xffffff },
-        spongeTint: 0xffffff,
-        creamColor: 0xfffefb,
+        shell: { color: 0xfffcf6, opacity: 0.42, roughness: 0.06, clearcoat: 1.0, sheenColor: 0xffffff },
+        spongeTint: 0xffebc2,
+        creamColor: 0xfff4dd,
         crumbColor: 0xfffdf8,
       },
       {
         id: "strawberry_choc",
         name: "草莓粉巧",
-        desc: "草莓白巧・莓果奶油",
+        desc: "草莓脆皮・粉紅莓果餡",
         swatch: "linear-gradient(135deg, #ffd4df 0%, #f69cb2 100%)",
         shell: { color: 0xffd2de, opacity: 0.96, roughness: 0.14, clearcoat: 1.0, sheenColor: 0xffeef2 },
-        spongeTint: 0xfff8f0,
-        creamColor: 0xfff0f3,
+        spongeTint: 0xffc6d4,
+        creamColor: 0xffd9e4,
         crumbColor: 0xffd6e0,
       },
       {
         id: "uji_matcha",
         name: "宇治抹茶",
-        desc: "抹茶脆殼・生乳夾心",
+        desc: "抹茶脆殼・抹茶海綿餡",
         swatch: "linear-gradient(135deg, #d7e8b6 0%, #98be72 100%)",
         shell: { color: 0xc8dfa3, opacity: 0.96, roughness: 0.16, clearcoat: 0.95, sheenColor: 0xeaf5d8 },
-        spongeTint: 0xfaf7df,
-        creamColor: 0xf0f7e6,
+        spongeTint: 0xbce08b,
+        creamColor: 0xdcf0bd,
         crumbColor: 0xd0e4ad,
       },
     ],
@@ -107,62 +107,62 @@ const WORKS_CONFIG = {
       {
         id: "rose_raspberry",
         name: "玫瑰覆盆莓",
-        desc: "粉紅酥殼・香草奶油",
+        desc: "粉紅酥殼・覆盆莓奶油",
         swatch: "linear-gradient(135deg, #fbc8d4 0%, #f19ab0 100%)",
         shellColor: 0xf7b9c8,
         footColor: 0xf1a1b5,
         crumbColor: 0xf5b1c2,
-        creamColor: 0xfffcf6,
+        creamColor: 0xffe0e9,
       },
       {
         id: "matcha_milk",
         name: "宇治抹茶",
-        desc: "抹茶餅殼・生乳霜",
+        desc: "抹茶餅殼・濃抹奶霜",
         swatch: "linear-gradient(135deg, #cfe3ad 0%, #95bc72 100%)",
         shellColor: 0xb8d493,
         footColor: 0xa2c179,
         crumbColor: 0xb2cd8c,
-        creamColor: 0xfcfdf7,
+        creamColor: 0xdcf0be,
       },
       {
         id: "seasalt_blueberry",
         name: "海鹽藍莓",
-        desc: "粉藍外殼・藍莓奶霜",
+        desc: "粉藍外殼・藍莓紫奶霜",
         swatch: "linear-gradient(135deg, #c6e4fa 0%, #8bc2ed 100%)",
         shellColor: 0xaad4f5,
         footColor: 0x8ec0e8,
         crumbColor: 0x9ecbf0,
-        creamColor: 0xf5f2ff,
+        creamColor: 0xd9d2ff,
       },
       {
         id: "lemon_passion",
         name: "檸檬百香",
-        desc: "鵝黃酥殼・檸檬凝乳",
+        desc: "鵝黃酥殼・金黃檸檬凝乳",
         swatch: "linear-gradient(135deg, #fff0a8 0%, #f7d463 100%)",
         shellColor: 0xfce186,
         footColor: 0xf2cd5c,
         crumbColor: 0xf7d974,
-        creamColor: 0xfff9db,
+        creamColor: 0xffe87a,
       },
       {
         id: "lavender_taro",
         name: "薰衣草芋泥",
-        desc: "紫丁香殼・芋泥生乳",
+        desc: "紫丁香殼・香濃芋泥餡",
         swatch: "linear-gradient(135deg, #e2d0f7 0%, #bfa0e6 100%)",
         shellColor: 0xd3b9f0,
         footColor: 0xbd9ce3,
         crumbColor: 0xc9ace8,
-        creamColor: 0xf7f0ff,
+        creamColor: 0xdfcbff,
       },
       {
         id: "caramel_cocoa",
         name: "焦糖生巧",
-        desc: "可可餅殼・生巧內餡",
+        desc: "可可餅殼・濃黑巧內餡",
         swatch: "linear-gradient(135deg, #c79a79 0%, #8c5c3e 100%)",
         shellColor: 0xb88664,
         footColor: 0x9e6d4d,
         crumbColor: 0xaa7958,
-        creamColor: 0x6b4430,
+        creamColor: 0x593422,
       },
     ],
   },
@@ -276,45 +276,50 @@ const WORKS_CONFIG = {
       {
         id: "strawberry_sprinkle",
         name: "草莓彩糖",
-        desc: "草莓粉巧・彩虹糖針",
+        desc: "草莓粉巧・原味布里歐",
         swatch: "linear-gradient(135deg, #ffc4d6 0%, #f58cab 100%)",
         shellColor: 0xf7adc2,
+        doughTint: 0xffffff,
         sprinklePalette: [0xfffef8, 0xffe478, 0x9be2ff, 0xb8f0b8, 0xdab8ff, 0xff85a1],
         crumbColor: 0xf7b6c9,
       },
       {
         id: "dark_choco_crunch",
         name: "濃醇黑巧",
-        desc: "70% 黑巧・金白脆糖",
+        desc: "70% 黑巧・可可麵團",
         swatch: "linear-gradient(135deg, #5c3726 0%, #2f180e 100%)",
         shellColor: 0x45261a,
+        doughTint: 0x9c6b4e,
         sprinklePalette: [0xfff6e0, 0xf5cf72, 0xe8b058, 0xffffff, 0xd89f5c, 0xfff0cc],
         crumbColor: 0x522e20,
       },
       {
         id: "vanilla_sugar_glaze",
         name: "香草糖霜",
-        desc: "純白糖霜・繽紛彩糖",
+        desc: "純白糖霜・香草麵團",
         swatch: "linear-gradient(135deg, #ffffff 0%, #f3e8d6 100%)",
         shellColor: 0xfbf5ea,
+        doughTint: 0xfff7e2,
         sprinklePalette: [0xff7b9c, 0xffd166, 0x70d6ff, 0x8be28b, 0xc99eff, 0xff9f68],
         crumbColor: 0xfaf2e4,
       },
       {
         id: "matcha_white_choc",
         name: "宇治抹茶",
-        desc: "濃抹脆巧・櫻花糖針",
+        desc: "濃抹脆巧・抹茶麵團",
         swatch: "linear-gradient(135deg, #bad88d 0%, #6f9e49 100%)",
         shellColor: 0x8fb862,
+        doughTint: 0xb7da84,
         sprinklePalette: [0xfffdf5, 0xffcad8, 0xe8f5cf, 0xf7e19c, 0xffffff, 0xffb3c6],
         crumbColor: 0x9ac26d,
       },
       {
         id: "caramel_maple",
         name: "焦糖楓糖",
-        desc: "楓糖脆殼・金棕糖粒",
+        desc: "楓糖脆殼・肉桂麵團",
         swatch: "linear-gradient(135deg, #ebb068 0%, #b86c25 100%)",
         shellColor: 0xd9934c,
+        doughTint: 0xebb980,
         sprinklePalette: [0xfff4d6, 0x7a4424, 0xf7cb72, 0xffffff, 0xc97b38, 0xffe9b5],
         crumbColor: 0xde9c58,
       },
@@ -415,11 +420,11 @@ const WORKS_CONFIG = {
       {
         id: "magnum_almond",
         name: "杏仁脆巧",
-        desc: "牛奶巧殼・烘烤杏仁",
+        desc: "牛奶巧殼・香草奶芯",
         swatch: "linear-gradient(135deg, #875234 0%, #4d2915 70%, #f0c98d 100%)",
         shellColor: 0x6b3e24,
         shellOpacity: 1.0,
-        coreColor: 0xfff7e2,
+        coreColor: 0xfff5d6,
         showNibs: true,
         nibColor: 0xe6be84,
         crumbColor: 0x7a492d,
@@ -427,11 +432,11 @@ const WORKS_CONFIG = {
       {
         id: "strawberry_milk",
         name: "草莓牛奶",
-        desc: "草莓白巧・莓果雪糕",
+        desc: "草莓白巧・粉紅莓果芯",
         swatch: "linear-gradient(135deg, #ffbed1 0%, #eb7597 100%)",
         shellColor: 0xf49bb6,
         shellOpacity: 1.0,
-        coreColor: 0xffeef3,
+        coreColor: 0xffbfd0,
         showNibs: true,
         nibColor: 0xfff5e8,
         crumbColor: 0xf7acc2,
@@ -439,11 +444,11 @@ const WORKS_CONFIG = {
       {
         id: "matcha_milk",
         name: "宇治抹茶",
-        desc: "濃抹脆衣・生乳雪糕",
+        desc: "濃抹脆衣・濃抹綠雪糕",
         swatch: "linear-gradient(135deg, #a8cf7a 0%, #567d34 100%)",
         shellColor: 0x6d9444,
         shellOpacity: 1.0,
-        coreColor: 0xf4f9eb,
+        coreColor: 0xb4d97e,
         showNibs: false,
         nibColor: 0xd6e8b5,
         crumbColor: 0x7ba152,
@@ -451,11 +456,11 @@ const WORKS_CONFIG = {
       {
         id: "soda_ice_bar",
         name: "蘇打海鹽",
-        desc: "半透蘇打・牛奶內芯",
+        desc: "半透蘇打・海鹽冰藍芯",
         swatch: "linear-gradient(135deg, #b8eaff 0%, #4eb6eb 100%)",
         shellColor: 0x7ed4fa,
         shellOpacity: 0.62,
-        coreColor: 0xfdfeff,
+        coreColor: 0xcceeff,
         showNibs: false,
         nibColor: 0xe3f6ff,
         crumbColor: 0x9ce0fc,
@@ -463,11 +468,11 @@ const WORKS_CONFIG = {
       {
         id: "mango_passion",
         name: "芒果百香",
-        desc: "芒果脆殼・熱帶雪酪",
+        desc: "芒果脆殼・金黃芒果芯",
         swatch: "linear-gradient(135deg, #ffe066 0%, #f2991d 100%)",
         shellColor: 0xfab938,
         shellOpacity: 1.0,
-        coreColor: 0xfff6d1,
+        coreColor: 0xffd966,
         showNibs: true,
         nibColor: 0xffeba8,
         crumbColor: 0xfcc658,
@@ -871,6 +876,10 @@ function applyStylePreset(styleId) {
       activeMaterials.shell.sheenColor.setHex(preset.shellColor).lerp(new THREE.Color(0xffffff), 0.42);
       activeMaterials.shell.needsUpdate = true;
     }
+    if (activeMaterials.donutDough && preset.doughTint) {
+      activeMaterials.donutDough.color.setHex(preset.doughTint);
+      activeMaterials.donutDough.needsUpdate = true;
+    }
     if (activeMaterials.sprinkleMats && preset.sprinklePalette) {
       preset.sprinklePalette.forEach((hex, idx) => {
         if (activeMaterials.sprinkleMats[idx]) {
@@ -1035,14 +1044,8 @@ async function loadWork(workId, showLoader = false) {
   document.getElementById("lbl-squish-vol").textContent = cfg.squishVolLabel;
   document.getElementById("test-crispy").textContent = cfg.testCrispyLabel;
   document.getElementById("test-qq").textContent = cfg.testSquishLabel;
-  const dlLink = document.getElementById("btn-download-glb");
-  dlLink.href = portableBlobUrls.get(workId) || cfg.glbUrl;
-  dlLink.download = cfg.glbUrl.split("/").pop();
 
   const { meta, gltf } = await fetchWorkAssets(workId);
-  if (portableBlobUrls.has(workId)) {
-    dlLink.href = portableBlobUrls.get(workId);
-  }
   clearCurrentWorkFromScene();
 
   // Clone loaded scene cleanly so switching back & forth always starts fresh and crisp
@@ -1138,30 +1141,31 @@ async function loadWork(workId, showLoader = false) {
       new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.22, clearcoat: 0.75 })
     );
   } else if (workId === "honeycomb") {
-    // Work #05 Honeycomb: seamless golden crystallized beeswax outer skin (ZERO cracks when intact!)
+    // Work #05 Honeycomb: crystal-translucent golden beeswax glaze so all 37 hexagonal chambers shine right through (ZERO initial cracks!)
     activeMaterials.shell = new THREE.MeshPhysicalMaterial({
-      color: 0xf2c155,
-      roughness: 0.20,
+      color: 0xf7cf66,
+      roughness: 0.14,
       metalness: 0.0,
-      clearcoat: 0.90,
-      clearcoatRoughness: 0.12,
-      sheen: 0.42,
-      sheenRoughness: 0.42,
-      sheenColor: new THREE.Color(0xffe699),
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      sheen: 0.35,
+      sheenRoughness: 0.35,
+      sheenColor: new THREE.Color(0xfff0b8),
       transparent: true,
-      opacity: 0.95,
-      depthWrite: true,
-      envMapIntensity: 1.15,
+      opacity: 0.34,
+      depthWrite: false,
+      envMapIntensity: 1.45,
     });
     activeMaterials.shellWall = new THREE.MeshPhysicalMaterial({
       color: 0xe6ad3e,
-      roughness: 0.28,
+      roughness: 0.24,
       metalness: 0.0,
-      clearcoat: 0.72,
-      clearcoatRoughness: 0.18,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.14,
       transparent: true,
-      opacity: 0.96,
-      envMapIntensity: 1.1,
+      opacity: 0.82,
+      depthWrite: false,
+      envMapIntensity: 1.25,
     });
   } else {
     // Work #06 Popsicle: chilled crisp Magnum chocolate / frosted soda ice shell!
@@ -1378,7 +1382,7 @@ async function loadWork(workId, showLoader = false) {
         continue;
       } else if (name === "donut_dough") {
         const old = mesh.material;
-        mesh.material = new THREE.MeshPhysicalMaterial({
+        activeMaterials.donutDough = new THREE.MeshPhysicalMaterial({
           map: old.map || null,
           normalMap: old.normalMap || null,
           normalScale: new THREE.Vector2(1.25, 1.25),
@@ -1388,6 +1392,7 @@ async function loadWork(workId, showLoader = false) {
           sheenRoughness: 0.85,
           sheenColor: new THREE.Color(0xffdfa8),
         });
+        mesh.material = activeMaterials.donutDough;
       } else if (name === "honeycomb_wax_core") {
         const old = mesh.material;
         activeMaterials.waxCore = new THREE.MeshPhysicalMaterial({

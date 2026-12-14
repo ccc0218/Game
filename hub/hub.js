@@ -71,6 +71,7 @@ const gridEl = document.getElementById("games-grid");
 const filterBar = document.getElementById("filter-bar");
 const searchInput = document.getElementById("search-input");
 const envBadge = document.getElementById("env-badge");
+const viewsBadge = document.getElementById("views-badge");
 const toastEl = document.getElementById("hub-toast");
 const workflowModal = document.getElementById("workflow-modal");
 const accountModal = document.getElementById("account-modal");
@@ -235,6 +236,32 @@ async function recordVisitorActivity(lastGame = "首頁瀏覽") {
       });
     } catch (_) {}
   }
+  refreshSiteStatsBadge();
+}
+
+async function refreshSiteStatsBadge() {
+  if (!viewsBadge) return;
+  const cloud = getCloudConfig();
+  if (cloud.url && cloud.key) {
+    try {
+      const base = cloud.url.replace(/\/$/, "");
+      const r = await fetch(`${base}/rest/v1/rpc/get_site_stats`, {
+        method: "POST",
+        headers: buildSupabaseHeaders(cloud.key),
+        body: "{}",
+      });
+      if (r.ok) {
+        const rows = await r.json();
+        const stat = Array.isArray(rows) ? rows[0] : rows;
+        if (stat && typeof stat.total_views !== "undefined") {
+          viewsBadge.textContent = `👁️ 瀏覽 ${Number(stat.total_views).toLocaleString()} 次`;
+          return;
+        }
+      }
+    } catch (_) {}
+  }
+  const localTotal = getLocalVisitors().reduce((s, r) => s + Number(r.visits || 1), 0);
+  viewsBadge.textContent = `👁️ 瀏覽 ${localTotal} 次`;
 }
 
 async function fetchAllVisitors() {

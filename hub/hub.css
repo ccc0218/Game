@@ -103,6 +103,17 @@ html, body {
   color: #b83244;
 }
 
+.views-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(130, 96, 72, 0.16);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(105, 72, 48, 0.06);
+}
+
 .brand-sub {
   margin: 4px 0 0;
   font-size: 12.5px;

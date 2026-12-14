@@ -571,8 +571,8 @@ html, body {
 
 /* Quick Onboarding Guide Modal */
 .guide-card {
-  width: min(360px, 90vw);
-  padding: 20px 22px 18px;
+  width: min(390px, 92vw);
+  padding: 18px 20px 16px;
   animation: popGuide 0.18s ease-out;
 }
 
@@ -583,19 +583,19 @@ html, body {
 
 .guide-list {
   list-style: none;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .guide-list li {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 9px 12px;
-  border-radius: 13px;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(132, 92, 68, 0.10);
 }
