@@ -1,53 +1,30 @@
 {
-  "studio": {
-    "name": "Game Studio",
-    "repoName": "Game",
-    "subtitle": "個人遊戲專案總覽・Git 跨裝置同步"
-  },
   "games": [
     {
       "id": "crispy-squishy",
       "title": "數位脆皮捏捏工坊",
-      "subtitle": "6 款 3D 物理 ASMR",
-      "description": "蛋糕、馬卡龍、糖葫蘆、甜甜圈、蜂巢、雪糕，全 3D 脆裂與柔體揉捏。",
-      "version": "v2.0",
+      "description": "6 款 3D 脆皮捏捏與雙耳 ASMR",
       "status": "playable",
-      "category": "3D ASMR",
-      "tags": ["Three.js", "ASMR", "6 款"],
       "thumbnail": "./hub/thumbs/crispy-squishy.jpg",
       "devUrl": "./games/crispy-squishy/web/index.html",
       "standaloneUrl": "./games/crispy-squishy/share/數位脆皮捏捏工坊.html",
-      "shareDownloadName": "數位脆皮捏捏工坊.html",
-      "repoPath": "games/crispy-squishy",
-      "updatedAt": "2026-12-14"
+      "shareDownloadName": "數位脆皮捏捏工坊.html"
     },
     {
       "id": "neon-snake-rpg",
       "title": "霓虹貪吃蛇 RPG",
-      "subtitle": "即將推出",
-      "description": "經典貪吃蛇進化版，加入技能樹、Boss 戰與霓虹粒子特效。",
-      "version": "開發中",
+      "description": "技能樹與霓虹 Boss 挑戰",
       "status": "coming-soon",
-      "category": "街機動作",
-      "tags": ["即將推出", "動作", "霓虹"],
       "icon": "🐍",
-      "accentGradient": "linear-gradient(135deg, #1b2845 0%, #274060 55%, #00c49a 100%)",
-      "repoPath": "games/neon-snake-rpg",
-      "updatedAt": "Soon"
+      "accentGradient": "linear-gradient(135deg, #1b2845 0%, #274060 55%, #00c49a 100%)"
     },
     {
       "id": "slime-lab",
       "title": "物理史萊姆工坊",
-      "subtitle": "即將推出",
-      "description": "高擬真流體拉絲、氣泡爆破與客製亮片調色紓壓實驗室。",
-      "version": "企劃中",
+      "description": "流體拉絲與氣泡爆破實驗室",
       "status": "coming-soon",
-      "category": "3D ASMR",
-      "tags": ["即將推出", "流體", "ASMR"],
       "icon": "🧪",
-      "accentGradient": "linear-gradient(135deg, #4b2354 0%, #9b4dca 55%, #ff85b3 100%)",
-      "repoPath": "games/slime-lab",
-      "updatedAt": "Soon"
+      "accentGradient": "linear-gradient(135deg, #4b2354 0%, #9b4dca 55%, #ff85b3 100%)"
     }
   ]
 }

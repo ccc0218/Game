@@ -20,7 +20,7 @@
   <!-- Minimal Loading Overlay -->
   <div id="loading-overlay">
     <div class="loading-card">
-      <div class="loading-berry" id="loading-icon">🍓</div>
+      <div class="loading-berry" id="loading-icon">🍩</div>
       <h2 id="loading-title">數位脆皮捏捏工坊</h2>
       <p id="loading-status">載入中…</p>
       <div class="loading-bar"><div id="loading-fill"></div></div>
@@ -28,13 +28,13 @@
   </div>
 
   <!-- Back to Game Hub Pill (hidden automatically in standalone friend-share HTML) -->
-  <a class="circle-icon back-hub-btn" id="btn-back-hub" href="../../../index.html" title="返回 Game 遊戲總覽">←</a>
+  <a class="circle-icon back-hub-btn" id="btn-back-hub" href="../../../index.html" title="返回首頁">←</a>
 
   <!-- Ultra-Minimal Top Center: Click-to-Select Work Picker Button + Hairline Integrity -->
   <header class="hud-top-center">
-    <button class="work-picker-trigger" id="btn-work-picker" aria-haspopup="true" aria-expanded="false" title="點選切換其他脆皮捏捏作品">
-      <span class="wp-icon" id="active-work-icon">🍰</span>
-      <span class="wp-name" id="active-work-name">草莓千層蛋糕</span>
+    <button class="work-picker-trigger" id="btn-work-picker" aria-haspopup="true" aria-expanded="false" title="切換捏捏作品">
+      <span class="wp-icon" id="active-work-icon">🍩</span>
+      <span class="wp-name" id="active-work-name">淋面甜甜圈</span>
       <span class="wp-chevron">▾</span>
     </button>
     <div class="mini-integrity" title="脆皮完整度">
@@ -43,18 +43,18 @@
     </div>
   </header>
 
-  <!-- Click-to-Open Visual Work Picker Popover (All 5 Squishies with Thumbnails!) -->
+  <!-- Click-to-Open Visual Work Picker Popover (All 6 Squishies with Thumbnails!) -->
   <section class="glass-card work-picker-popover hidden" id="work-picker-popover" role="menu">
     <div class="style-menu-header">
-      <span>選擇想玩的脆皮捏捏（6 款）</span>
+      <span>選擇捏捏（6 款）</span>
       <button class="close-btn small" id="close-work-picker">✕</button>
     </div>
     <div class="work-picker-grid" id="work-picker-grid">
-      <button class="work-card-btn active" data-work="strawberry_cake">
-        <img src="../assets/concepts/01_intact_glaze.jpg" alt="草莓千層蛋糕" />
+      <button class="work-card-btn active" data-work="crispy_donut">
+        <img src="../assets/concepts/09_donut_intact.jpg" alt="淋面甜甜圈" />
         <div class="wc-info">
-          <span class="wc-title">🍰 #01 草莓千層蛋糕</span>
-          <span class="wc-sub">糖霜脆皮・QQ海綿</span>
+          <span class="wc-title">🍩 #01 淋面甜甜圈</span>
+          <span class="wc-sub">厚巧脆衣・蓬鬆麵包</span>
         </div>
       </button>
       <button class="work-card-btn" data-work="cream_macaron">
@@ -71,11 +71,11 @@
           <span class="wc-sub">晶透玻璃糖・爆汁果肉</span>
         </div>
       </button>
-      <button class="work-card-btn" data-work="crispy_donut">
-        <img src="../assets/concepts/09_donut_intact.jpg" alt="脆皮甜甜圈" />
+      <button class="work-card-btn" data-work="strawberry_cake">
+        <img src="../assets/concepts/01_intact_glaze.jpg" alt="草莓千層蛋糕" />
         <div class="wc-info">
-          <span class="wc-title">🍩 #04 淋面甜甜圈</span>
-          <span class="wc-sub">厚巧脆衣・蓬鬆麵包</span>
+          <span class="wc-title">🍰 #04 草莓千層蛋糕</span>
+          <span class="wc-sub">糖霜脆皮・海綿蛋糕</span>
         </div>
       </button>
       <button class="work-card-btn" data-work="honeycomb">
@@ -86,9 +86,9 @@
         </div>
       </button>
       <button class="work-card-btn" data-work="popsicle">
-        <img src="../assets/concepts/13_popsicle_intact.jpg" alt="脆皮雪糕冰棒" />
+        <img src="../assets/concepts/13_popsicle_intact.jpg" alt="脆皮雪糕" />
         <div class="wc-info">
-          <span class="wc-title">🍦 #06 脆皮雪糕冰棒</span>
+          <span class="wc-title">🍦 #06 脆皮雪糕</span>
           <span class="wc-sub">冷凍冰脆殼・綿密雪酪</span>
         </div>
       </button>
@@ -156,7 +156,7 @@
 
       <button class="dock-btn style-trigger" id="btn-style-menu" aria-haspopup="true" aria-expanded="false">
         <span class="swatch-dot" id="active-style-dot"></span>
-        <span id="active-style-label">經典白巧脆皮</span>
+        <span id="active-style-label">草莓彩糖</span>
         <span class="chevron">▾</span>
       </button>
 

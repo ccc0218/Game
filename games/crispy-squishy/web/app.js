@@ -25,7 +25,7 @@ import { AsmrAudioEngine } from "./audio-engine.js";
 const WORKS_CONFIG = {
   strawberry_cake: {
     id: "strawberry_cake",
-    edition: "#01",
+    edition: "#04",
     icon: "🍓",
     title: "草莓千層蛋糕",
     subtitle: "糖霜脆皮・海綿蛋糕",
@@ -256,7 +256,7 @@ const WORKS_CONFIG = {
 
   crispy_donut: {
     id: "crispy_donut",
-    edition: "#04",
+    edition: "#01",
     icon: "🍩",
     title: "淋面甜甜圈",
     subtitle: "厚巧脆衣・蓬鬆麵包",
@@ -502,7 +502,7 @@ const soundToast = document.getElementById("sound-toast");
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 40);
-camera.position.set(2.78, 2.38, 3.22);
+camera.position.set(2.25, 2.22, 2.58);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -685,7 +685,7 @@ const gltfLoader = new GLTFLoader();
 const assetCache = new Map(); // workId -> { gltf, meta }
 
 const state = {
-  workId: "strawberry_cake",
+  workId: "crispy_donut",
   styleByWork: {
     strawberry_cake: "creamy_white",
     cream_macaron: "rose_raspberry",
@@ -2186,7 +2186,7 @@ async function boot() {
   });
 
   loadingStatus.textContent = "載入 3D 模型…";
-  await loadWork("strawberry_cake", false);
+  await loadWork("crispy_donut", false);
 
   loadingFill.style.width = "100%";
   setTimeout(() => {

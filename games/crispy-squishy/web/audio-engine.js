@@ -28,7 +28,7 @@ export class AsmrAudioEngine {
     this.manifest = null;
     this._fetchedWorks = new Set();
     this._decodedWorks = new Set();
-    this.activeWork = "strawberry_cake";
+    this.activeWork = "crispy_donut";
     this.ready = false;
     this.decoded = false;
     this.muted = false;
