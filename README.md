@@ -9,13 +9,14 @@
    - 已同步產生離線單檔分享版：`games/crispy-squishy/share/數位脆皮捏捏工坊.html`（直接傳給朋友雙擊即可離線遊玩）。
 
 ## 快速啟動
-- **直接開啟（零安裝）**：直接雙擊根目錄 `index.html`，或在 GitHub 啟用 GitHub Pages 即可線上手機＋電腦開啟。
+- **線上遊玩（啟用 GitHub Pages 後）**：`https://ccc0218.github.io/Game/`（手機、Mac、Windows 直接點開就能玩）
+- **直接開啟（零安裝）**：直接雙擊根目錄 `index.html`，或直接傳送 `games/crispy-squishy/share/數位脆皮捏捏工坊.html` 給朋友。
 - **本機開發伺服器**：執行 `python server.py`（或雙擊 `start_game_hub.bat`）開啟 `http://127.0.0.1:8765/`。
 
 ## 跨裝置 Git + AGY 開發流程
 ```bash
 # 1. 在新電腦複製倉庫
-git clone https://github.com/<你的帳號>/Game.git
+git clone https://github.com/ccc0218/Game.git
 cd Game
 
 # 2. 若要修改脆皮捏捏的 3D 模型或重建單檔分享 HTML
