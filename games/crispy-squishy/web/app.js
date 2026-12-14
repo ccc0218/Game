@@ -1689,13 +1689,16 @@ function releaseAllActiveWells() {
 }
 
 renderer.domElement.addEventListener("pointerdown", async (ev) => {
-  await audio.unlockAndDecode();
+  // Synchronous AudioContext unlock on first user gesture (required by macOS/iOS Safari!)
+  audio.ensureContext();
+  const unlockPromise = audio.unlockAndDecode();
   if (ev.button !== 0 || state.mode !== "squish") return;
   closeStyleMenu();
   closeWorkPicker();
   state.isPressing = true;
   container.classList.add("pressing");
   updatePointerNDC(ev);
+  await unlockPromise;
   applyToyInteraction(true);
 });
 

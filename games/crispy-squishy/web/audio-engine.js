@@ -38,6 +38,9 @@ export class AsmrAudioEngine {
   setActiveWork(workId) {
     this.activeWork = workId;
     this._applyWorkAcousticProfile();
+    if (this.ctx && this.ready) {
+      this.unlockAndDecode();
+    }
   }
 
   _applyWorkAcousticProfile() {
@@ -162,24 +165,61 @@ export class AsmrAudioEngine {
 
   async unlockAndDecode() {
     this.ensureContext();
-    if (this.decoded || !this.ready) return;
-    this.decoded = true;
+    // Play a 1-sample silent buffer synchronously to guarantee macOS/iOS Safari AudioContext unlock!
+    if (!this._safariUnlocked && this.ctx) {
+      this._safariUnlocked = true;
+      try {
+        const silent = this.ctx.createBuffer(1, 1, 22050);
+        const s = this.ctx.createBufferSource();
+        s.buffer = silent;
+        s.connect(this.ctx.destination);
+        s.start(0);
+      } catch (_) {}
+    }
+    if (!this.ready) return;
 
-    const tasks = [];
-    for (const [workId, workCats] of Object.entries(this.rawMap)) {
+    // Decode the active work FIRST for instant zero-lag response on macOS Safari & Windows,
+    // then lazily decode remaining works in the background!
+    const decodeWork = async (workId) => {
+      if (this._decodedWorks?.has(workId)) return;
+      if (!this._decodedWorks) this._decodedWorks = new Set();
+      this._decodedWorks.add(workId);
+      const workCats = this.rawMap[workId];
+      if (!workCats) return;
+      const tasks = [];
       for (const [cat, arr] of Object.entries(workCats)) {
         this.buffers[workId][cat] = [];
         for (const ab of arr) {
           const copy = ab.slice(0);
           tasks.push(
-            this.ctx.decodeAudioData(copy).then((buf) => {
-              this.buffers[workId][cat].push(buf);
-            }).catch(() => {})
+            new Promise((resolve) => {
+              // Support both Promise and legacy Safari callback signatures for decodeAudioData
+              const p = this.ctx.decodeAudioData(
+                copy,
+                (buf) => {
+                  this.buffers[workId][cat].push(buf);
+                  resolve();
+                },
+                () => resolve()
+              );
+              if (p && typeof p.catch === "function") p.catch(() => resolve());
+            })
           );
         }
       }
+      await Promise.all(tasks);
+    };
+
+    await decodeWork(this.activeWork);
+    this.decoded = true;
+
+    // Decode all other works silently in background
+    if (!this._bgDecodingStarted) {
+      this._bgDecodingStarted = true;
+      for (const wId of Object.keys(this.rawMap)) {
+        if (wId !== this.activeWork) decodeWork(wId);
+      }
     }
-    await Promise.all(tasks);
   }
 
   setCrispyVolume(v) {
