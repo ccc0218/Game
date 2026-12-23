@@ -278,7 +278,7 @@ def build_portable_html():
         f"<script>{safe_js}</script>"
     )
     html_out = re.sub(
-        r'<script\s+type="module"\s+src="[^"]*app\.js"\s*></script>',
+        r'<script[^>]*src="[^"]*(?:app|bundle)\.js[^"]*"[^>]*></script>',
         lambda _: inline_scripts,
         html_out,
     )
