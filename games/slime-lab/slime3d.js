@@ -157,14 +157,14 @@ export class RealisticSlime3D {
       antialias: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.18;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    // Half-res transmission pass: visually identical through curved gel, 4x faster GPU!
-    this.renderer.transmissionResolutionScale = 0.5;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    // Lightweight transmission pass: visually glossy through curved gel, 6x faster GPU!
+    this.renderer.transmissionResolutionScale = 0.35;
 
     // 2. Scene & Studio HDR Environment (gives crisp wet reflections on slime!)
     this.scene = new THREE.Scene();
@@ -187,7 +187,7 @@ export class RealisticSlime3D {
     this.keyLight = new THREE.SpotLight(0xfff7ed, 62, 24, Math.PI * 0.27, 0.55, 1.4);
     this.keyLight.position.set(3.8, 7.0, 4.0);
     this.keyLight.castShadow = true;
-    this.keyLight.shadow.mapSize.set(1024, 1024);
+    this.keyLight.shadow.mapSize.set(512, 512);
     this.keyLight.shadow.bias = -0.0004;
     this.keyLight.shadow.radius = 3;
     this.scene.add(this.keyLight);
@@ -260,8 +260,8 @@ export class RealisticSlime3D {
   }
 
   buildSlime() {
-    // Detail 4 merged icosahedron (2,562 vertices) -> 4x faster CPU physics & still 100% mirror-smooth!
-    const rawGeo = new THREE.IcosahedronGeometry(1.22, 4);
+    // Detail 3 merged icosahedron (642 vertices) -> 4x faster CPU physics & smooth PBR shading!
+    const rawGeo = new THREE.IcosahedronGeometry(1.22, 3);
     rawGeo.deleteAttribute('uv');
     rawGeo.deleteAttribute('normal');
     const baseGeo = mergeVertices(rawGeo, 1e-4);

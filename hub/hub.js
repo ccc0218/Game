@@ -11,15 +11,14 @@ const FALLBACK_REGISTRY = {
       status: "playable",
       thumbnail: "./hub/thumbs/crispy-squishy.jpg",
       devUrl: "./games/crispy-squishy/web/index.html",
-      standaloneUrl: "./games/crispy-squishy/share/數位脆皮捏捏工坊.html",
-      shareDownloadName: "數位脆皮捏捏工坊.html",
+      standaloneUrl: "./games/crispy-squishy/web/index.html",
     },
     {
       id: "slime-lab",
       title: "3D 物理史萊姆工坊",
       description: "擬真光學折射、日夜光影與 3D 軟體形變",
       status: "playable",
-      thumbnail: "./hub/thumbs/slime-lab.png",
+      thumbnail: "./hub/thumbs/slime-lab.jpg",
       devUrl: "./games/slime-lab/index.html",
       standaloneUrl: "./games/slime-lab/index.html",
     },
@@ -31,7 +30,6 @@ const FALLBACK_REGISTRY = {
       thumbnail: "./hub/thumbs/snake-odyssey.jpg",
       devUrl: "./games/snake-odyssey/index.html",
       standaloneUrl: "./games/snake-odyssey/snake_odyssey.html",
-      shareDownloadName: "Snake_Odyssey.html",
     },
   ],
 };
@@ -194,6 +192,7 @@ async function recordVisitorActivity(lastGame = "首頁瀏覽") {
   try {
     await fetch(`${CLOUD_CONFIG.url}/rest/v1/gamehub_visitors`, {
       method: "POST",
+      keepalive: true,
       headers: buildSupabaseHeaders({ Prefer: "return=minimal" }),
       body: JSON.stringify({
         account: entry.account,
@@ -503,16 +502,25 @@ document.getElementById("btn-clear-visitors").addEventListener("click", async ()
 });
 
 (async () => {
-  await detectRuntimeMode();
-  await loadRegistry();
+  // Instant first paint using built-in registry (zero blank-screen delay!)
+  allGames = FALLBACK_REGISTRY.games;
   renderGames();
+
   const cur = getCurrentAccount();
   if (hasValidNickname(cur)) {
     accountLabel.textContent = cur.account;
-    recordVisitorActivity("首頁瀏覽");
   } else {
     accountLabel.textContent = "登入";
-    refreshSiteStatsBadge();
     openAccountModal(true);
+  }
+
+  await detectRuntimeMode();
+  await loadRegistry();
+  renderGames();
+
+  if (hasValidNickname(cur)) {
+    recordVisitorActivity("首頁瀏覽");
+  } else {
+    refreshSiteStatsBadge();
   }
 })();
