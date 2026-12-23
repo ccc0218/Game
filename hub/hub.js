@@ -362,11 +362,6 @@ function renderGames() {
           <p class="card-desc">${g.description || ""}</p>
           <div class="card-actions">
             <a class="btn-play" href="${launchUrl}">▶ 開始遊玩</a>
-            ${
-              g.standaloneUrl
-                ? `<a class="btn-secondary" href="${g.standaloneUrl}" download="${g.shareDownloadName || g.id + ".html"}" title="下載單檔分享版">📤 分享檔</a>`
-                : ""
-            }
           </div>
         </div>
       `;
