@@ -32,18 +32,18 @@
   <!-- Toast -->
   <div class="toast" id="hub-toast"></div>
 
-  <!-- Minimal Name-Only Sign-In Modal -->
+  <!-- Mandatory Name-Only Sign-In Modal -->
   <div class="modal-backdrop hidden" id="account-modal">
     <div class="modal-card compact-modal">
       <div class="modal-head">
-        <h3>👤 輸入名稱</h3>
-        <button class="icon-close" id="close-account" aria-label="關閉">✕</button>
+        <h3>👤 請輸入暱稱</h3>
+        <button class="icon-close hidden" id="close-account" aria-label="關閉">✕</button>
       </div>
+      <p class="modal-hint" id="account-hint">輸入暱稱即可開始遊玩</p>
       <form id="account-form" class="form-stack">
-        <input type="text" id="input-account" placeholder="請輸入你的名稱" maxlength="32" required autocomplete="off" />
+        <input type="text" id="input-account" placeholder="請輸入你的暱稱" maxlength="32" required autocomplete="off" />
         <div class="form-actions">
-          <button type="submit" class="btn-play">確定</button>
-          <button type="button" class="btn-secondary" id="btn-guest-enter">略過</button>
+          <button type="submit" class="btn-play">確定進入</button>
         </div>
       </form>
     </div>

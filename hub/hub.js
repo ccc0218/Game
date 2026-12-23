@@ -370,7 +370,12 @@ function renderGames() {
           </div>
         </div>
       `;
-      card.querySelector(".btn-play").addEventListener("click", () => {
+      card.querySelector(".btn-play").addEventListener("click", (e) => {
+        if (!hasValidNickname(getCurrentAccount())) {
+          e.preventDefault();
+          openAccountModal(true);
+          return;
+        }
         recordVisitorActivity(g.title);
       });
     }
@@ -378,31 +383,47 @@ function renderGames() {
   }
 }
 
-// Name-Only Account Modal
-document.getElementById("btn-account").addEventListener("click", () => {
+// Mandatory Name-Only Account Modal
+const closeAccountBtn = document.getElementById("close-account");
+const inputAccountEl = document.getElementById("input-account");
+
+function hasValidNickname(acc) {
+  const name = String(acc?.account || "").trim();
+  return name.length > 0 && !name.startsWith("訪客-");
+}
+
+function openAccountModal(mandatory = false) {
   const cur = getCurrentAccount();
-  document.getElementById("input-account").value = cur?.account?.startsWith("訪客-") ? "" : (cur?.account || "");
+  inputAccountEl.value = hasValidNickname(cur) ? cur.account : "";
+  closeAccountBtn.classList.toggle("hidden", mandatory || !hasValidNickname(cur));
   accountModal.classList.remove("hidden");
-  document.getElementById("input-account").focus();
+  setTimeout(() => inputAccountEl.focus(), 30);
+}
+
+document.getElementById("btn-account").addEventListener("click", () => {
+  openAccountModal(!hasValidNickname(getCurrentAccount()));
 });
-document.getElementById("close-account").addEventListener("click", () => accountModal.classList.add("hidden"));
+closeAccountBtn.addEventListener("click", () => {
+  if (hasValidNickname(getCurrentAccount())) accountModal.classList.add("hidden");
+});
 accountModal.addEventListener("click", (e) => {
-  if (e.target === accountModal) accountModal.classList.add("hidden");
+  if (e.target === accountModal && hasValidNickname(getCurrentAccount())) {
+    accountModal.classList.add("hidden");
+  }
 });
 
 document.getElementById("account-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const name = document.getElementById("input-account").value.trim();
-  if (!name) return;
+  const name = inputAccountEl.value.trim();
+  if (!name) {
+    inputAccountEl.focus();
+    return;
+  }
   setCurrentAccount(name);
+  closeAccountBtn.classList.remove("hidden");
   accountModal.classList.add("hidden");
   await recordVisitorActivity("名稱登入");
   showToast(`👋 歡迎，${name}`);
-});
-
-document.getElementById("btn-guest-enter").addEventListener("click", async () => {
-  accountModal.classList.add("hidden");
-  await recordVisitorActivity("首頁瀏覽");
 });
 
 // Admin Dashboard Modal
@@ -477,18 +498,14 @@ document.getElementById("btn-clear-visitors").addEventListener("click", async ()
 (async () => {
   await detectRuntimeMode();
   await loadRegistry();
+  renderGames();
   const cur = getCurrentAccount();
-  if (cur?.account) {
+  if (hasValidNickname(cur)) {
     accountLabel.textContent = cur.account;
     recordVisitorActivity("首頁瀏覽");
   } else {
-    recordVisitorActivity("首頁瀏覽");
-    try {
-      if (!localStorage.getItem(STORAGE_PROMPTED_KEY)) {
-        localStorage.setItem(STORAGE_PROMPTED_KEY, "1");
-        accountModal.classList.remove("hidden");
-      }
-    } catch (_) {}
+    accountLabel.textContent = "登入";
+    refreshSiteStatsBadge();
+    openAccountModal(true);
   }
-  renderGames();
 })();
