@@ -15,14 +15,6 @@ const FALLBACK_REGISTRY = {
       shareDownloadName: "數位脆皮捏捏工坊.html",
     },
     {
-      id: "neon-snake-rpg",
-      title: "霓虹貪吃蛇 RPG",
-      description: "技能樹與霓虹 Boss 挑戰",
-      status: "coming-soon",
-      icon: "🐍",
-      accentGradient: "linear-gradient(135deg, #1b2845 0%, #274060 55%, #00c49a 100%)",
-    },
-    {
       id: "slime-lab",
       title: "3D 物理史萊姆工坊",
       description: "擬真光學折射、日夜光影與 3D 軟體形變",
@@ -30,6 +22,16 @@ const FALLBACK_REGISTRY = {
       thumbnail: "./hub/thumbs/slime-lab.png",
       devUrl: "./games/slime-lab/index.html",
       standaloneUrl: "./games/slime-lab/index.html",
+    },
+    {
+      id: "snake-odyssey",
+      title: "Snake Odyssey 貪食蛇奧德賽",
+      description: "10 大奇幻關卡、魔王雙階段像素愛心戰、支援手機滑動與離線單檔遊玩",
+      status: "playable",
+      thumbnail: "./hub/thumbs/snake-odyssey.jpg",
+      devUrl: "./games/snake-odyssey/index.html",
+      standaloneUrl: "./games/snake-odyssey/snake_odyssey.html",
+      shareDownloadName: "Snake_Odyssey.html",
     },
   ],
 };
@@ -317,7 +319,7 @@ async function loadRegistry() {
     return;
   }
   try {
-    const res = await fetch("./hub/games.json", { cache: "no-store" });
+    const res = await fetch(`./hub/games.json?t=${Date.now()}`, { cache: "no-store" });
     const data = await res.json();
     allGames = data.games || FALLBACK_REGISTRY.games;
   } catch (_) {
