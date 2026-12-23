@@ -157,14 +157,26 @@ export class RealisticSlime3D {
       antialias: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    this.lowTierGPU = false;
+    try {
+      const gl = this.renderer.getContext();
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const ren = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
+      if (/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(ren) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
+        this.lowTierGPU = true;
+      }
+    } catch (_) {}
+
+    this.renderer.setPixelRatio(this.lowTierGPU ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.25));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.18;
-    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.enabled = !this.lowTierGPU;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     // Lightweight transmission pass: visually glossy through curved gel, 6x faster GPU!
     this.renderer.transmissionResolutionScale = 0.35;
+    this.slowFrames = 0;
+    this.frameIdx = 0;
 
     // 2. Scene & Studio HDR Environment (gives crisp wet reflections on slime!)
     this.scene = new THREE.Scene();
@@ -308,8 +320,8 @@ export class RealisticSlime3D {
     const preset = SLIME_PRESETS[this.presetIndex];
     this.slimeMat = new THREE.MeshPhysicalMaterial({
       color: preset.color,
-      transmission: 0.94,
-      opacity: 1,
+      transmission: this.lowTierGPU ? 0.0 : 0.94,
+      opacity: this.lowTierGPU ? 0.74 : 1,
       transparent: true,
       ior: 1.44,
       thickness: 2.6,
@@ -319,9 +331,9 @@ export class RealisticSlime3D {
       metalness: 0.0,
       clearcoat: 1.0,
       clearcoatRoughness: 0.02,
-      iridescence: 0.32,
+      iridescence: this.lowTierGPU ? 0.0 : 0.32,
       iridescenceIOR: 1.32,
-      envMapIntensity: 1.85
+      envMapIntensity: this.lowTierGPU ? 2.15 : 1.85
     });
 
     this.slimeGroup = new THREE.Group();
@@ -817,7 +829,9 @@ export class RealisticSlime3D {
     }
 
     posAttr.needsUpdate = true;
-    this.slimeMesh.geometry.computeVertexNormals();
+    if (!this.lowTierGPU || (this.frameIdx % 2 === 0)) {
+      this.slimeMesh.geometry.computeVertexNormals();
+    }
 
     // 4. Update Internal Suspended Micro-Bubbles (strictly contained inside live deformed gel!)
     const coreY = 0.72 * bY;
@@ -866,12 +880,37 @@ export class RealisticSlime3D {
     this.causticMat.opacity = (this.isDayMode ? 0.30 : 0.48) * heightFactor;
   }
 
+  enableFastGelMode() {
+    if (this.lowTierGPU) return;
+    this.lowTierGPU = true;
+    this.renderer.setPixelRatio(1.0);
+    this.renderer.shadowMap.enabled = false;
+    if (this.slimeMat) {
+      this.slimeMat.transmission = 0.0;
+      this.slimeMat.opacity = 0.74;
+      this.slimeMat.iridescence = 0.0;
+      this.slimeMat.envMapIntensity = 2.15;
+      this.slimeMat.needsUpdate = true;
+    }
+  }
+
   animate(now) {
-    const dt = Math.min(0.025, (now - this.lastTime) / 1000);
+    const rawMs = now - this.lastTime;
+    const dt = Math.min(0.025, rawMs / 1000);
     this.lastTime = now;
     this.time += dt;
+    this.frameIdx++;
 
-    // Single fast pass per frame -> 2x faster CPU + single computeVertexNormals()!
+    // Adaptive GPU watchdog: if sustained < 35 FPS on an office PC or phone, auto-switch to fast glossy gel!
+    if (!this.lowTierGPU && this.frameIdx > 15) {
+      if (rawMs > 29) {
+        this.slowFrames++;
+        if (this.slowFrames >= 14) this.enableFastGelMode();
+      } else if (rawMs < 20 && this.slowFrames > 0) {
+        this.slowFrames--;
+      }
+    }
+
     this.updatePhysics(dt);
 
     this.renderer.render(this.scene, this.camera);

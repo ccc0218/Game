@@ -41,7 +41,11 @@ class GameHubHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store, must-revalidate")
+        path_lower = self.path.split("?")[0].lower()
+        if path_lower.endswith((".glb", ".wav", ".jpg", ".jpeg", ".png")):
+            self.send_header("Cache-Control", "public, max-age=86400")
+        else:
+            self.send_header("Cache-Control", "no-store, must-revalidate")
         super().end_headers()
 
     def _send_json(self, data, status=200):

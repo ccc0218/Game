@@ -504,10 +504,22 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 40);
 camera.position.set(2.25, 2.22, 2.58);
 
+function detectLowTierGPU(gl) {
+  try {
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const ren = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "") : "";
+    if (/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(ren)) return true;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    if (isMobile) return true;
+  } catch (_) {}
+  return false;
+}
+
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+let turboSmoothMode = detectLowTierGPU(renderer.getContext());
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-renderer.shadowMap.enabled = true;
+renderer.setPixelRatio(turboSmoothMode ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.shadowMap.enabled = !turboSmoothMode;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -517,6 +529,26 @@ container.appendChild(renderer.domElement);
 
 let shadowDirty = true;
 let frameCounter = 0;
+let needsRender = true;
+let slowActiveFrames = 0;
+function requestRender() {
+  needsRender = true;
+}
+
+function enableTurboSmoothMode() {
+  if (turboSmoothMode) return;
+  turboSmoothMode = true;
+  renderer.setPixelRatio(1.0);
+  renderer.shadowMap.enabled = false;
+  // Simplify heavy clearcoat/sheen on shards while keeping full glossy studio reflections
+  if (activeMaterials.shell) {
+    activeMaterials.shell.clearcoat = 0;
+    activeMaterials.shell.sheen = 0;
+    activeMaterials.shell.roughness = Math.min(0.18, activeMaterials.shell.roughness || 0.14);
+    activeMaterials.shell.needsUpdate = true;
+  }
+  requestRender();
+}
 
 /**
  * Build a true Photo-Studio Light-Tent Environment for PMREM reflections!
@@ -675,6 +707,7 @@ controls.mouseButtons = {
   MIDDLE: THREE.MOUSE.DOLLY,
   RIGHT: THREE.MOUSE.ROTATE,
 };
+controls.addEventListener("change", requestRender);
 
 // =============================================================================
 // 4. INTERACTIVE ENGINE STATE (MULTI-WORK SUPPORT)
@@ -880,12 +913,13 @@ function applyStylePreset(styleId) {
       activeMaterials.donutDough.color.setHex(preset.doughTint);
       activeMaterials.donutDough.needsUpdate = true;
     }
-    if (activeMaterials.sprinkleMats && preset.sprinklePalette) {
-      preset.sprinklePalette.forEach((hex, idx) => {
-        if (activeMaterials.sprinkleMats[idx]) {
-          activeMaterials.sprinkleMats[idx].color.setHex(hex);
-        }
-      });
+    if (activeMaterials.sprinkleInst && activeMaterials.sprinkleColorIdxs && preset.sprinklePalette) {
+      const c = new THREE.Color();
+      for (let i = 0; i < activeMaterials.sprinkleColorIdxs.length; i++) {
+        c.setHex(preset.sprinklePalette[activeMaterials.sprinkleColorIdxs[i] % preset.sprinklePalette.length]);
+        activeMaterials.sprinkleInst.setColorAt(i, c);
+      }
+      if (activeMaterials.sprinkleInst.instanceColor) activeMaterials.sprinkleInst.instanceColor.needsUpdate = true;
     }
     crumbMat.color.setHex(preset.crumbColor);
   } else if (state.workId === "honeycomb") {
@@ -925,11 +959,12 @@ function applyStylePreset(styleId) {
     if (activeMaterials.almondMat) {
       activeMaterials.almondMat.color.setHex(preset.nibColor);
     }
-    if (activeMaterials.almondMeshes) {
-      for (const m of activeMaterials.almondMeshes) m.visible = !!preset.showNibs;
+    if (activeMaterials.almondInst) {
+      activeMaterials.almondInst.visible = !!preset.showNibs;
     }
     crumbMat.color.setHex(preset.crumbColor);
   }
+  requestRender();
 }
 
 function renderStyleMenuForActiveWork() {
@@ -1470,37 +1505,74 @@ async function loadWork(workId, showLoader = false) {
 
   shards.sort((a, b) => a.id - b.id);
 
-  // Mount 3D colorful candy sprinkles directly onto their exact parent Donut chocolate glaze shards!
-  if (workId === "crispy_donut" && meta.sprinkles && activeMaterials.sprinkleMats) {
-    const sprinkleGeo = new THREE.CapsuleGeometry(0.011, 0.044, 4, 8);
+  // Batch ALL 140+ 3D colorful candy sprinkles into 1 single InstancedMesh (140 draw calls -> 1 draw call!)
+  if (workId === "crispy_donut" && meta.sprinkles && meta.sprinkles.length > 0) {
+    const sprinkleGeo = new THREE.CapsuleGeometry(0.011, 0.044, 3, 6);
+    const sprinkleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22 });
+    const valid = meta.sprinkles.filter((sp) => shards[sp.shard_id]);
+    const inst = new THREE.InstancedMesh(sprinkleGeo, sprinkleMat, valid.length);
+    inst.castShadow = false;
+    inst.receiveShadow = false;
     const yAxis = new THREE.Vector3(0, 1, 0);
-    for (const sp of meta.sprinkles) {
+    const q = new THREE.Quaternion();
+    const pos = new THREE.Vector3();
+    const scl = new THREE.Vector3(1, 1, 1);
+    const localM = new THREE.Matrix4();
+    const worldM = new THREE.Matrix4();
+    const colorIdxs = [];
+    valid.forEach((sp, i) => {
       const parentShard = shards[sp.shard_id];
-      if (!parentShard) continue;
-      const mat = activeMaterials.sprinkleMats[sp.color_idx % activeMaterials.sprinkleMats.length];
-      const spMesh = new THREE.Mesh(sprinkleGeo, mat);
-      spMesh.position.set(...sp.local_pos);
-      const dir = new THREE.Vector3(...sp.dir).normalize();
-      spMesh.quaternion.setFromUnitVectors(yAxis, dir);
-      spMesh.castShadow = false;
-      parentShard.mesh.add(spMesh);
-    }
+      pos.set(...sp.local_pos);
+      q.setFromUnitVectors(yAxis, new THREE.Vector3(...sp.dir).normalize());
+      localM.compose(pos, q, scl);
+      parentShard.mesh.updateMatrix();
+      worldM.multiplyMatrices(parentShard.mesh.matrix, localM);
+      inst.setMatrixAt(i, worldM);
+      colorIdxs.push(sp.color_idx);
+      if (!parentShard.instItems) parentShard.instItems = [];
+      parentShard.instItems.push({ inst, idx: i, localMat: localM.clone() });
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    toyRoot.add(inst);
+    activeMaterials.sprinkleInst = inst;
+    activeMaterials.sprinkleColorIdxs = colorIdxs;
   }
 
-  // Mount crunchy 3D roasted almond / crumble nibs directly onto their parent Popsicle shell shards!
-  if (workId === "popsicle" && meta.almonds && activeMaterials.almondMat) {
+  // Batch ALL 80+ 3D roasted almond nibs into 1 single InstancedMesh (80 draw calls -> 1 draw call!)
+  if (workId === "popsicle" && meta.almonds && meta.almonds.length > 0 && activeMaterials.almondMat) {
     const nibGeo = new THREE.DodecahedronGeometry(0.022, 0);
-    for (const ab of meta.almonds) {
+    const valid = meta.almonds.filter((ab) => shards[ab.shard_id]);
+    const inst = new THREE.InstancedMesh(nibGeo, activeMaterials.almondMat, valid.length);
+    inst.castShadow = false;
+    inst.receiveShadow = false;
+    const q = new THREE.Quaternion();
+    const eul = new THREE.Euler();
+    const pos = new THREE.Vector3();
+    const scl = new THREE.Vector3();
+    const localM = new THREE.Matrix4();
+    const worldM = new THREE.Matrix4();
+    valid.forEach((ab, i) => {
       const parentShard = shards[ab.shard_id];
-      if (!parentShard) continue;
-      const nm = new THREE.Mesh(nibGeo, activeMaterials.almondMat);
-      nm.position.set(...ab.local_pos);
-      nm.rotation.set(...ab.rot);
-      nm.scale.set(...ab.scale);
-      nm.castShadow = false;
-      parentShard.mesh.add(nm);
-      activeMaterials.almondMeshes.push(nm);
-    }
+      pos.set(...ab.local_pos);
+      eul.set(...ab.rot);
+      q.setFromEuler(eul);
+      scl.set(...ab.scale);
+      localM.compose(pos, q, scl);
+      parentShard.mesh.updateMatrix();
+      worldM.multiplyMatrices(parentShard.mesh.matrix, localM);
+      inst.setMatrixAt(i, worldM);
+      if (!parentShard.instItems) parentShard.instItems = [];
+      parentShard.instItems.push({ inst, idx: i, localMat: localM.clone() });
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    toyRoot.add(inst);
+    activeMaterials.almondInst = inst;
+  }
+
+  if (turboSmoothMode && activeMaterials.shell) {
+    activeMaterials.shell.clearcoat = 0;
+    activeMaterials.shell.sheen = 0;
+    activeMaterials.shell.needsUpdate = true;
   }
 
   // Smoothly frame camera for the selected work
@@ -1512,6 +1584,7 @@ async function loadWork(workId, showLoader = false) {
   applyStylePreset(state.styleByWork[workId] || cfg.defaultStyle);
   updateStatsUI();
   shadowDirty = true;
+  requestRender();
 
   if (showLoader) {
     loadingFill.style.width = "100%";
@@ -1704,6 +1777,7 @@ function applyToyInteraction(isFreshClick) {
   }
 
   addOrUpdateSquishWell(hitPt, hitNormal, isFreshClick);
+  requestRender();
 
   if (newlyCracked > 0 || newlyDetached > 0) {
     const lbl = audio.playCrispyCrack(newlyCracked + newlyDetached, pan);
@@ -1729,6 +1803,7 @@ function releaseAllActiveWells() {
     audio.playRebound(worldXToPan(state.lastHitPoint.x));
   }
   pressIndicator.material.opacity = 0;
+  requestRender();
 }
 
 renderer.domElement.addEventListener("pointerdown", async (ev) => {
@@ -1777,6 +1852,7 @@ function resetAndRecoatCurrentWork() {
     s.mesh.position.copy(s.restPos);
     s.mesh.rotation.set(0, 0, 0);
     if (s.wallMesh) s.wallMesh.visible = false;
+    syncShardInstAttachments(s);
   }
   if (state.workId === "tanghulu") {
     applyStylePreset(state.styleByWork.tanghulu);
@@ -1789,6 +1865,7 @@ function resetAndRecoatCurrentWork() {
   updateStatsUI();
   showSoundToast("✨ 已重裹完整脆皮");
   shadowDirty = true;
+  requestRender();
 }
 
 // =============================================================================
@@ -1798,6 +1875,18 @@ function resetAndRecoatCurrentWork() {
 const clock = new THREE.Clock();
 const tmpVec = new THREE.Vector3();
 const tmpQuat = new THREE.Quaternion();
+const tmpMat4 = new THREE.Matrix4();
+
+function syncShardInstAttachments(s) {
+  if (!s.instItems) return;
+  s.mesh.updateMatrix();
+  for (let k = 0; k < s.instItems.length; k++) {
+    const item = s.instItems[k];
+    tmpMat4.multiplyMatrices(s.mesh.matrix, item.localMat);
+    item.inst.setMatrixAt(item.idx, tmpMat4);
+    item.inst.instanceMatrix.needsUpdate = true;
+  }
+}
 
 function computeSquishDisplacementAt(x, y, z, outVec) {
   outVec.set(0, 0, 0);
@@ -1901,10 +1990,12 @@ function animate() {
   }
 
   // 3. Update Voronoi crispy shell shards (skip resting intact shards when idle!)
+  let anyShardMoved = false;
   for (let i = 0; i < shards.length; i++) {
     const s = shards[i];
     if (s.state === 0 || s.state === 1) {
       if (!hasWells && !anyDeformed && s.state === 0) continue;
+      if (s.state === 1 && !hasWells && !anyDeformed && Math.abs(s.targetCrackTilt - s.crackTilt) < 1e-3 && Math.abs(s.targetCrackPopOut - s.crackPopOut) < 1e-4) continue;
       if (hasWells) {
         computeSquishDisplacementAt(s.restPos.x, s.restPos.y, s.restPos.z, tmpVec);
       } else {
@@ -1925,8 +2016,11 @@ function animate() {
       const squishTilt = s.state === 1 ? tmpVec.length() * 1.45 : tmpVec.length() * 0.22;
       tmpQuat.setFromAxisAngle(s.tiltAxis, s.crackTilt + squishTilt);
       s.mesh.quaternion.slerp(tmpQuat, Math.min(1.0, dt * 12.0));
+      syncShardInstAttachments(s);
+      anyShardMoved = true;
     } else if (s.state === 2) {
       if (!s.hitFloor || s.vel.lengthSq() > 0.002) {
+        anyShardMoved = true;
         s.vel.y -= 7.8 * dt;
         s.mesh.position.addScaledVector(s.vel, dt);
         s.mesh.rotation.x += s.rotVel.x * dt;
@@ -1953,12 +2047,15 @@ function animate() {
           s.rotVel.multiplyScalar(0.48);
           if (Math.abs(s.vel.y) < 0.08) s.vel.y = 0;
         }
+        syncShardInstAttachments(s);
       }
     }
   }
 
-  // 4. Work #01 Strawberry spring physics
+  // 4. Work #04 Strawberry spring physics
+  let strawberryMoved = false;
   if (state.workId === "strawberry_cake" && (hasWells || strawberrySpring.pos.lengthSq() > 1e-6 || strawberrySpring.vel.lengthSq() > 1e-6 || strawberrySpring.rot.lengthSq() > 1e-6 || strawberrySpring.rotVel.lengthSq() > 1e-6)) {
+    strawberryMoved = true;
     const kSpring = 46.0, kDamp = 6.6;
     strawberrySpring.vel.addScaledVector(strawberrySpring.pos, -kSpring * dt);
     strawberrySpring.vel.multiplyScalar(Math.max(0, 1 - kDamp * dt));
@@ -1979,9 +2076,11 @@ function animate() {
   }
 
   // 5. Micro-crumbs physics
+  let anyCrumbMoved = false;
   for (let i = 0; i < crumbs.length; i++) {
     const c = crumbs[i];
     if (!c.settled) {
+      anyCrumbMoved = true;
       c.vel.y -= 8.2 * dt;
       c.mesh.position.addScaledVector(c.vel, dt);
       c.mesh.rotation.x += c.rotVel.x * dt;
@@ -1997,7 +2096,9 @@ function animate() {
   }
 
   // 6. Recoat bounce
+  let recoatMoving = false;
   if (state.recoatAnim > 0) {
+    recoatMoving = true;
     state.recoatAnim = Math.max(0, state.recoatAnim - dt * 2.4);
     const bounce = 1.0 + Math.sin(state.recoatAnim * Math.PI * 2) * 0.045 * state.recoatAnim;
     toyRoot.scale.set(bounce, 2.0 - bounce, bounce);
@@ -2006,14 +2107,26 @@ function animate() {
     toyRoot.scale.set(1, 1, 1);
   }
 
+  const controlsChanged = controls.update();
+  const activeScene = needsRender || controlsChanged || hasWells || anyDeformed || anyShardMoved || strawberryMoved || anyCrumbMoved || recoatMoving;
+  if (!activeScene) return;
+
   if (anyDeformed && frameCounter % 3 === 0) shadowDirty = true;
-  if (shadowDirty) {
+  if (shadowDirty && renderer.shadowMap.enabled) {
     renderer.shadowMap.needsUpdate = true;
     shadowDirty = false;
   }
 
-  controls.update();
+  const t0 = performance.now();
   renderer.render(scene, camera);
+  needsRender = false;
+  const renderMs = performance.now() - t0;
+  if (!turboSmoothMode && renderMs > 28) {
+    slowActiveFrames++;
+    if (slowActiveFrames >= 10) enableTurboSmoothMode();
+  } else if (renderMs < 16 && slowActiveFrames > 0) {
+    slowActiveFrames--;
+  }
 }
 
 // =============================================================================
@@ -2173,28 +2286,31 @@ window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  requestRender();
 });
 
-// Boot Studio!
+// Boot Studio — Load 3D model FIRST for instant interactive startup, load audio non-blocking in background!
 async function boot() {
   setMode("squish");
-  loadingFill.style.width = "22%";
-  loadingStatus.textContent = "載入音效…";
-
-  await audio.loadAll((p) => {
-    loadingFill.style.width = `${22 + Math.round(p * 38)}%`;
-  });
-
+  loadingFill.style.width = "30%";
   loadingStatus.textContent = "載入 3D 模型…";
+
+  // Start audio fetch in parallel (never blocks 3D scene!)
+  const audioPromise = audio.loadAll().catch(() => {});
+
   await loadWork("crispy_donut", false);
 
   loadingFill.style.width = "100%";
   setTimeout(() => {
     loadingOverlay.classList.add("hidden");
-    // Show concise skippable onboarding guide when entering the game
     if (guideModal) guideModal.classList.remove("hidden");
-  }, 180);
+  }, 120);
+  requestRender();
   animate();
+
+  audioPromise.then(() => {
+    if (audio.ctx) audio.unlockAndDecode();
+  });
 }
 
 boot().catch((err) => {
