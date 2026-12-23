@@ -1,0 +1,46 @@
+{
+  "stage_info": {
+    "level_id": 1,
+    "name": "ARCADE",
+    "speed_multiplier": 1.0,
+    "target_score": 2,
+    "mechanic": "CLASSIC",
+    "snake_colors": {
+      "head": "#00FF66",
+      "body": "#00CC44",
+      "outline": "#008822",
+      "shape": "arcade"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV1/bg.png",
+    "flash_image_path": null,
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#0A0A0A",
+    "grid_color": "#1F3322",
+    "flash_color": "#142416",
+    "flicker_ms": 0,
+    "hide_grid_on_flash": false,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV1/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#FF3333",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [],
+    "boss": null
+  }
+}

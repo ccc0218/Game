@@ -26,6 +26,16 @@
       "thumbnail": "./hub/thumbs/slime-lab.png",
       "devUrl": "./games/slime-lab/index.html",
       "standaloneUrl": "./games/slime-lab/index.html"
+    },
+    {
+      "id": "snake-odyssey",
+      "title": "Snake Odyssey 貪食蛇奧德賽",
+      "description": "10 大奇幻關卡、魔王雙階段像素愛心戰、支援手機滑動與離線單檔遊玩",
+      "status": "playable",
+      "thumbnail": "./hub/thumbs/snake-odyssey.jpg",
+      "devUrl": "./games/snake-odyssey/index.html",
+      "standaloneUrl": "./games/snake-odyssey/snake_odyssey.html",
+      "shareDownloadName": "Snake_Odyssey.html"
     }
   ]
 }

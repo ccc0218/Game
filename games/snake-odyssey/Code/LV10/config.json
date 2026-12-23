@@ -1,0 +1,136 @@
+{
+  "stage_info": {
+    "level_id": 10,
+    "name": "DEMON HELL",
+    "speed_multiplier": 2.58,
+    "target_score": 20,
+    "mechanic": "BOSS_FIGHT",
+    "snake_colors": {
+      "head": "#FFFFFF",
+      "body": "#990000",
+      "outline": "#FFCC00",
+      "shape": "demon_lord"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV10/bg.png",
+    "flash_image_path": "Image/LV10/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#1C0205",
+    "grid_color": "#4D0B12",
+    "flash_color": "#4F060D",
+    "flicker_ms": 130,
+    "hide_grid_on_flash": true,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [],
+    "items": [
+      {
+        "id": "holy_orb",
+        "image_path": "Image/LV10/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#00FFCC",
+        "custom_params": {
+          "is_counter_weapon": true,
+          "beam_damage": 20
+        }
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [
+      {
+        "id": "fireball",
+        "image_path": "Image/LV10/creatureA/creatureA_1.png",
+        "spawn_chance": 0.75,
+        "spawn_interval_ms": 2200,
+        "spawn_batch_limit": 1,
+        "max_on_screen": 4,
+        "allowed_speeds": [
+          "SLOW",
+          "MEDIUM",
+          "FAST"
+        ],
+        "movement_pattern": "linear_horizontal",
+        "collision_type": "fatal",
+        "fallback_color": "#EF4444",
+        "custom_params": {
+          "size_cells": 2
+        },
+        "image_prefix": "Image/LV10/creatureA/creatureA",
+        "frames": [
+          "Image/LV10/creatureA/creatureA_1.png",
+          "Image/LV10/creatureA/creatureA_2.png",
+          "Image/LV10/creatureA/creatureA_3.png",
+          "Image/LV10/creatureA/creatureA_4.png"
+        ]
+      },
+      {
+        "id": "hell_meteor",
+        "image_path": "Image/item/meteor/meteor.gif",
+        "spawn_chance": 0.65,
+        "spawn_interval_ms": 2600,
+        "spawn_batch_limit": 1,
+        "max_on_screen": 3,
+        "allowed_speeds": [
+          "MEDIUM",
+          "FAST"
+        ],
+        "movement_pattern": "linear_horizontal",
+        "collision_type": "fatal",
+        "fallback_color": "#F97316",
+        "custom_params": {
+          "cycle_duration_ms": 1500
+        },
+        "image_prefix": "Image/item/meteor/itemA",
+        "frames": [
+          "Image/item/meteor/itemA_1.png",
+          "Image/item/meteor/itemA_2.png",
+          "Image/item/meteor/itemA_3.png",
+          "Image/item/meteor/itemA_4.png"
+        ]
+      }
+    ],
+    "boss": {
+      "id": "demon_lord",
+      "name": "DEMON LORD",
+      "image_path": "Image/LV10/bossA/bossA_1.png",
+      "image_prefix": "Image/LV10/bossA/bossA",
+      "evolved_image_prefix": "Image/LV10/bossB/bossB",
+      "fallback_frames": [
+        "Image/LV10/bossA/bossA_1.png",
+        "Image/LV10/bossA/bossA_2.png",
+        "Image/LV10/bossA/bossA_3.png",
+        "Image/LV10/bossA/bossA_4.png"
+      ],
+      "hearts": 10,
+      "damage_per_hit": 20,
+      "size_cells": 6,
+      "allowed_speeds": [
+        "SLOW",
+        "MEDIUM"
+      ],
+      "movement_pattern": "random_wander",
+      "counter_item": {
+        "id": "holy_orb",
+        "image_path": "Image/Item/holy_orb.png",
+        "damage": 20,
+        "effect": "holy_beam",
+        "custom_params": {}
+      },
+      "fallback_color": "#DC2626",
+      "custom_params": {
+        "enrage_at_hits": 5,
+        "final_form_at_hits": 9,
+        "final_bg_image": "Image/LV10/bg_boss_final.png"
+      },
+      "image_prefix": "Image/LV10/boss/boss",
+      "speed_ratio": 0.3
+    }
+  }
+}

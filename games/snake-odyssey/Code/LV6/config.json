@@ -1,0 +1,83 @@
+{
+  "stage_info": {
+    "level_id": 6,
+    "name": "JUNGLE",
+    "speed_multiplier": 1.69,
+    "target_score": 12,
+    "mechanic": "WILD_SNAKE",
+    "snake_colors": {
+      "head": "#BEF264",
+      "body": "#15803D",
+      "outline": "#FACC15",
+      "shape": "jungle"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV6/bg.png",
+    "flash_image_path": "Image/LV6/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#061C0E",
+    "grid_color": "#1B4326",
+    "flash_color": "#12381C",
+    "flicker_ms": 300,
+    "hide_grid_on_flash": false,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "jungle_stone",
+        "image_path": "Image/LV6/obstacle_1.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 6,
+        "spawn_interval_ms": 1400,
+        "collision_type": "fatal",
+        "fallback_color": "#4D7C0F",
+        "custom_params": {}
+      }
+    ],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV6/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#F43F5E",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [
+      {
+        "id": "wild_snake",
+        "image_path": "Image/LV6/creatureA_1.png",
+        "spawn_chance": 1.0,
+        "spawn_interval_ms": 2200,
+        "spawn_batch_limit": 1,
+        "max_on_screen": 2,
+        "allowed_speeds": [
+          "SLOW",
+          "MEDIUM"
+        ],
+        "movement_pattern": "random_wander",
+        "collision_type": "fatal",
+        "fallback_color": "#FACC15",
+        "custom_params": {
+          "segment_length": 5
+        },
+        "image_prefix": "Image/creature/wild_snake/wild_snake",
+        "frames": [
+          "Image/LV6/creatureA_1.png",
+          "Image/LV6/creatureA_2.png",
+          "Image/LV6/creatureA_3.png",
+          "Image/LV6/creatureA_4.png"
+        ]
+      }
+    ],
+    "boss": null
+  }
+}

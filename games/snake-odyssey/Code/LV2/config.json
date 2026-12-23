@@ -1,0 +1,59 @@
+{
+  "stage_info": {
+    "level_id": 2,
+    "name": "GRASSLAND",
+    "speed_multiplier": 1.11,
+    "target_score": 4,
+    "mechanic": "MEADOW",
+    "snake_colors": {
+      "head": "#A3E635",
+      "body": "#22C55E",
+      "outline": "#14532D",
+      "shape": "meadow"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV2/bg.png",
+    "flash_image_path": null,
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#0B2412",
+    "grid_color": "#244A2B",
+    "flash_color": "#153B1E",
+    "flicker_ms": 0,
+    "hide_grid_on_flash": false,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "grass_turf",
+        "image_path": "Image/LV2/obstacle_1.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 6,
+        "spawn_interval_ms": 1500,
+        "collision_type": "visual_only",
+        "fallback_color": "#166534",
+        "custom_params": {
+          "relocate_ms": 3000
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV2/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#FF4D4D",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [],
+    "boss": null
+  }
+}

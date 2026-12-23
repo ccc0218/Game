@@ -1,0 +1,63 @@
+{
+  "stage_info": {
+    "level_id": 9,
+    "name": "DREAMLAND",
+    "speed_multiplier": 2.32,
+    "target_score": 18,
+    "mechanic": "BLINK_FOOD",
+    "snake_colors": {
+      "head": "#FFF1F2",
+      "body": "#F472B6",
+      "outline": "#E879F9",
+      "shape": "dreamy"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV9/bg.png",
+    "flash_image_path": "Image/LV9/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#241026",
+    "grid_color": "#522957",
+    "flash_color": "#421B47",
+    "flicker_ms": 160,
+    "hide_grid_on_flash": true,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "dream_crystal",
+        "image_path": "Image/LV9/obstacle_1.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 6,
+        "spawn_interval_ms": 1500,
+        "collision_type": "fatal",
+        "fallback_color": "#C084FC",
+        "custom_params": {}
+      }
+    ],
+    "items": [
+      {
+        "id": "starlight_food",
+        "image_path": "Image/LV9/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#A3E635",
+        "custom_params": {
+          "moving_food": true,
+          "move_every_ticks": 4,
+          "trail_length": 3,
+          "min_straight_steps": 2,
+          "foods_to_clear": 2
+        }
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [],
+    "boss": null
+  }
+}

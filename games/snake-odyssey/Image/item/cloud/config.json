@@ -1,0 +1,8 @@
+{
+  "id": "cloud",
+  "render_mode": "pixel",
+  "levels": [
+    4
+  ],
+  "color": "#FFFFFF"
+}

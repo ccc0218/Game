@@ -1,0 +1,8 @@
+{
+  "id": "holy_orb",
+  "render_mode": "pixel",
+  "levels": [
+    10
+  ],
+  "color": "#00FFCC"
+}

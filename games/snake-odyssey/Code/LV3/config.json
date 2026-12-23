@@ -1,0 +1,67 @@
+{
+  "stage_info": {
+    "level_id": 3,
+    "name": "DEEP SEA",
+    "speed_multiplier": 1.23,
+    "target_score": 6,
+    "mechanic": "CURRENTS",
+    "snake_colors": {
+      "head": "#00FFFF",
+      "body": "#0284C7",
+      "outline": "#7DD3FC",
+      "shape": "abyss"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV3/bg.png",
+    "flash_image_path": "Image/LV3/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#051424",
+    "grid_color": "#143A59",
+    "flash_color": "#0A2642",
+    "flicker_ms": 500,
+    "hide_grid_on_flash": false,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "ocean_current",
+        "image_path": "Image/item/ocean_current/ocean_current.gif",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 4,
+        "spawn_interval_ms": 1800,
+        "collision_type": "speed_boost",
+        "fallback_color": "#0EA5E9",
+        "custom_params": {
+          "boost_multiplier": 2.0,
+          "boost_duration_ms": 1000,
+          "relocate_ms": 3000,
+          "cycle_duration_ms": 1500
+        },
+        "frames": [
+          "Image/item/ocean_current/current_1.png",
+          "Image/item/ocean_current/current_2.png",
+          "Image/item/ocean_current/current_3.png"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV3/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#FFCC00",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [],
+    "boss": null
+  }
+}

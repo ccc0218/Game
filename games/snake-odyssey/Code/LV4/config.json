@@ -1,0 +1,76 @@
+{
+  "stage_info": {
+    "level_id": 4,
+    "name": "SKY & CLOUDS",
+    "speed_multiplier": 1.37,
+    "target_score": 8,
+    "mechanic": "CLOUDS",
+    "snake_colors": {
+      "head": "#FFFFFF",
+      "body": "#60A5FA",
+      "outline": "#BAE6FD",
+      "shape": "sky_cloud"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV4/bg.png",
+    "flash_image_path": "Image/LV4/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#102840",
+    "grid_color": "#33587A",
+    "flash_color": "#1E4268",
+    "flicker_ms": 420,
+    "hide_grid_on_flash": false,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV4/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#FF6B6B",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [
+      {
+        "id": "drifting_cloud",
+        "image_path": "Image/LV4/creatureA_1.png",
+        "spawn_chance": 0.85,
+        "spawn_interval_ms": 1600,
+        "spawn_batch_limit": 1,
+        "max_on_screen": 4,
+        "allowed_speeds": [
+          "SLOW",
+          "MEDIUM",
+          "FAST"
+        ],
+        "movement_pattern": "linear_bidirectional",
+        "collision_type": "visual_obscure",
+        "fallback_color": "#E2E8F0",
+        "custom_params": {
+          "size_cells": [
+            3,
+            2
+          ]
+        },
+        "image_prefix": "Image/item/cloud/cloud",
+        "frames": [
+          "Image/LV4/creatureA_1.png",
+          "Image/LV4/creatureA_2.png",
+          "Image/LV4/creatureA_3.png",
+          "Image/LV4/creatureA_4.png"
+        ]
+      }
+    ],
+    "boss": null
+  }
+}

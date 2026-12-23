@@ -1,0 +1,15 @@
+{
+  "id": "wild_snake",
+  "render_mode": "pixel",
+  "levels": [
+    6
+  ],
+  "count": 2,
+  "length": 5,
+  "palette": [
+    "#BEF264",
+    "#FACC15",
+    "#FB923C"
+  ],
+  "upgrade_hint": "Place wild_snake_1.png .. wild_snake_4.png in this folder to replace pixel rendering."
+}

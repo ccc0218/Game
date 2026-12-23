@@ -1,0 +1,87 @@
+{
+  "stage_info": {
+    "level_id": 5,
+    "name": "VOLCANO",
+    "speed_multiplier": 1.52,
+    "target_score": 10,
+    "mechanic": "LAVA",
+    "snake_colors": {
+      "head": "#FFEE00",
+      "body": "#EA580C",
+      "outline": "#7C2D12",
+      "shape": "lava"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV5/bg.png",
+    "flash_image_path": "Image/LV5/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#1F0702",
+    "grid_color": "#4A1B10",
+    "flash_color": "#451206",
+    "flicker_ms": 350,
+    "hide_grid_on_flash": false,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "lava_fissure",
+        "image_path": "Image/LV5/obstacle_1.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 6,
+        "spawn_interval_ms": 2000,
+        "collision_type": "intermittent_fatal",
+        "fallback_color": "#F97316",
+        "custom_params": {
+          "warning_ms": 1200,
+          "active_ms": 2500,
+          "cooldown_ms": 2000
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV5/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#00E5FF",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [
+      {
+        "id": "flame_creature",
+        "image_path": "Image/creature/flame/flame.gif",
+        "image_prefix": "Image/creature/flame/flame",
+        "frames": [
+          "Image/creature/flame/flame_1.png",
+          "Image/creature/flame/flame_2.png",
+          "Image/creature/flame/flame_3.png"
+        ],
+        "spawn_chance": 1.0,
+        "spawn_interval_ms": 1000,
+        "spawn_batch_limit": 2,
+        "max_on_screen": 2,
+        "allowed_speeds": [
+          "SLOW",
+          "MEDIUM"
+        ],
+        "movement_pattern": "random_wander",
+        "collision_type": "fatal",
+        "fallback_color": "#F97316",
+        "custom_params": {
+          "size_cells": 2,
+          "cycle_duration_ms": 1500
+        }
+      }
+    ],
+    "boss": null
+  }
+}

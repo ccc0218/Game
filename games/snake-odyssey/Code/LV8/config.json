@@ -1,0 +1,85 @@
+{
+  "stage_info": {
+    "level_id": 8,
+    "name": "COSMIC SPACE",
+    "speed_multiplier": 2.09,
+    "target_score": 16,
+    "mechanic": "METEORS",
+    "snake_colors": {
+      "head": "#FEF08A",
+      "body": "#4F46E5",
+      "outline": "#A5B4FC",
+      "shape": "cosmos"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV8/bg.png",
+    "flash_image_path": "Image/LV8/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#04071A",
+    "grid_color": "#1C2554",
+    "flash_color": "#181C4A",
+    "flicker_ms": 200,
+    "hide_grid_on_flash": true,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "asteroid_rock",
+        "image_path": "Image/LV8/obstacle_1.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 6,
+        "spawn_interval_ms": 1500,
+        "collision_type": "fatal",
+        "fallback_color": "#6366F1",
+        "custom_params": {}
+      }
+    ],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV8/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#FF5E7E",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [
+      {
+        "id": "meteor",
+        "image_path": "Image/item/meteor/meteor.gif",
+        "spawn_chance": 0.9,
+        "spawn_interval_ms": 1400,
+        "spawn_batch_limit": 1,
+        "max_on_screen": 4,
+        "allowed_speeds": [
+          "SLOW",
+          "MEDIUM",
+          "FAST"
+        ],
+        "movement_pattern": "linear_horizontal",
+        "collision_type": "fatal",
+        "fallback_color": "#FB7185",
+        "custom_params": {
+          "width_cells": 2,
+          "cycle_duration_ms": 1500
+        },
+        "image_prefix": "Image/item/meteor/itemA",
+        "frames": [
+          "Image/item/meteor/itemA_1.png",
+          "Image/item/meteor/itemA_2.png",
+          "Image/item/meteor/itemA_3.png",
+          "Image/item/meteor/itemA_4.png"
+        ]
+      }
+    ],
+    "boss": null
+  }
+}

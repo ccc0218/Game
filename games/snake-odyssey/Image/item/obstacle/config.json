@@ -1,0 +1,11 @@
+{
+  "id": "obstacle",
+  "render_mode": "pixel",
+  "levels": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "color": "#64748B"
+}

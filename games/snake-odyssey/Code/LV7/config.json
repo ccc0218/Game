@@ -1,0 +1,69 @@
+{
+  "stage_info": {
+    "level_id": 7,
+    "name": "CYBERPUNK",
+    "speed_multiplier": 1.88,
+    "target_score": 14,
+    "mechanic": "PORTALS",
+    "snake_colors": {
+      "head": "#00FFFF",
+      "body": "#D946EF",
+      "outline": "#00FFFF",
+      "shape": "cyberpunk"
+    },
+    "custom_params": {}
+  },
+  "background": {
+    "image_path": "Image/LV7/bg.png",
+    "flash_image_path": "Image/LV7/bg_flash.png",
+    "overlay_alpha": 0.0,
+    "contrast": 1.0,
+    "fallback_color": "#150424",
+    "grid_color": "#3C1261",
+    "flash_color": "#360A57",
+    "flicker_ms": 240,
+    "hide_grid_on_flash": true,
+    "custom_params": {}
+  },
+  "static_entities": {
+    "obstacles": [
+      {
+        "id": "cyber_barrier",
+        "image_path": "Image/LV7/obstacle_1.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 10,
+        "spawn_interval_ms": 1200,
+        "collision_type": "fatal",
+        "fallback_color": "#A855F7",
+        "custom_params": {}
+      },
+      {
+        "id": "quantum_portal",
+        "image_path": "Image/LV7/obstacle_2.png",
+        "spawn_batch_limit": 2,
+        "max_on_screen": 6,
+        "spawn_interval_ms": 1500,
+        "collision_type": "portal",
+        "fallback_color": "#06B6D4",
+        "custom_params": {
+          "pair_count": 3
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "normal_food",
+        "image_path": "Image/LV7/item_1.png",
+        "score_value": 1,
+        "money_value": 5,
+        "spawn_weight": 100,
+        "fallback_color": "#FFE600",
+        "custom_params": {}
+      }
+    ]
+  },
+  "dynamic_entities": {
+    "creatures": [],
+    "boss": null
+  }
+}

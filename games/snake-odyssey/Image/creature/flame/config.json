@@ -1,0 +1,16 @@
+{
+  "id": "flame_creature",
+  "render_mode": "gif",
+  "gif_path": "Image/creature/flame/flame.gif",
+  "image_prefix": "Image/creature/flame/flame",
+  "frames": [
+    "Image/creature/flame/flame_1.png",
+    "Image/creature/flame/flame_2.png",
+    "Image/creature/flame/flame_3.png"
+  ],
+  "cycle_duration_ms": 1500,
+  "levels": [
+    5
+  ],
+  "size_cells": 2
+}

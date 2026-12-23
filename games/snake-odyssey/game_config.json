@@ -1,0 +1,62 @@
+{
+  "window": {
+    "title": "SNAKE ODYSSEY",
+    "game_width": 600,
+    "game_height": 600,
+    "space_size": 20,
+    "top_bar_height": 44,
+    "font_family": "Segoe UI",
+    "bg_color": "#111318",
+    "home_bg_color": "#0D0F14",
+    "fullscreen_bg_color": "#000000"
+  },
+  "gameplay": {
+    "base_speed_ms": 120,
+    "min_speed_ms": 40,
+    "body_parts": 3,
+    "points_per_level": 2,
+    "money_per_point": 5,
+    "safe_spawn_radius_cells": 6,
+    "speed_tiers": {
+      "SLOW": 5,
+      "MEDIUM": 3,
+      "FAST": 2
+    }
+  },
+  "boss_defaults": {
+    "hearts": 10,
+    "damage_per_hit": 20,
+    "bonus_money": 500
+  },
+  "shop_items": [
+    {
+      "key": "shield",
+      "title": "SHIELD",
+      "cost": 100,
+      "accent": "#38BDF8",
+      "desc": "Blocks 1 fatal collision per run\nand grants brief invulnerability."
+    },
+    {
+      "key": "half_growth",
+      "title": "HALF GROWTH",
+      "cost": 100,
+      "accent": "#4ADE80",
+      "desc": "Snake grows only 1 segment\nfor every 2 foods eaten."
+    },
+    {
+      "key": "big_food",
+      "title": "BIG COIN 2X",
+      "cost": 100,
+      "accent": "#FACC15",
+      "desc": "Food becomes 2x2 size!\nEasier to catch, same +1 score."
+    }
+  ],
+  "ui_texts": {
+    "home_title": "SNAKE ODYSSEY",
+    "home_subtitle": "10 REALMS  |  BOSS BATTLE",
+    "game_over_title": "GAME OVER",
+    "victory_title": "HERO SLAYER",
+    "victory_subtitle": "DEMON LORD DEFEATED!",
+    "victory_footer": "DEMON REALM CONQUERED!"
+  }
+}

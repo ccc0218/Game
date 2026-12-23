@@ -1,0 +1,10 @@
+{
+  "id": "lava_fissure",
+  "render_mode": "pixel",
+  "levels": [
+    5,
+    10
+  ],
+  "warn_color": "#FACC15",
+  "active_color": "#F97316"
+}

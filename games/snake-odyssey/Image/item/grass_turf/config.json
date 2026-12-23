@@ -1,0 +1,13 @@
+{
+  "id": "grass_turf",
+  "render_mode": "pixel",
+  "levels": [
+    2
+  ],
+  "sway_frames": [
+    "\\\\",
+    "|",
+    "/"
+  ],
+  "color": "#22C55E"
+}

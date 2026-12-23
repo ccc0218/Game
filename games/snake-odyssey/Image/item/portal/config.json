@@ -1,0 +1,13 @@
+{
+  "id": "portal",
+  "render_mode": "pixel",
+  "levels": [
+    7
+  ],
+  "pairs": 3,
+  "colors": [
+    "#00FFFF",
+    "#FF00FF",
+    "#FACC15"
+  ]
+}

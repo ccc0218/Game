@@ -7,6 +7,12 @@
    - 6 款 3D 脆皮捏捏作品：🍰 草莓千層蛋糕、🩷 奶油馬卡龍、🍡 冰糖葫蘆、🍩 淋面甜甜圈、🍯 流心蜂蜜蜂巢、🍦 冷凍杏仁雪糕。
    - 217 組 44.1 kHz 雙耳立體聲隨機 ASMR 音效（6 大質地獨立聲學引擎）。
    - 已同步產生離線單檔分享版：`games/crispy-squishy/share/數位脆皮捏捏工坊.html`（直接傳給朋友雙擊即可離線遊玩）。
+2. **3D 物理史萊姆工坊 (`games/slime-lab`)**
+   - 擬真光學折射、日夜光影與 3D 軟體形變。
+3. **Snake Odyssey 貪食蛇奧德賽 (`games/snake-odyssey`)**
+   - 10 大主題關卡（經典、草原、深海加速帶、晴空雲海、熔岩、叢林野蛇、賽博龐克雷射與傳送門、星際隕石、夢幻星光軌跡、魔王地獄雙階段像素愛心戰）。
+   - 支援電腦鍵盤（方向鍵 / WASD）與**手機觸控滑動方向**遊玩。
+   - 離線單檔分享版：`games/snake-odyssey/snake_odyssey.html`（Mac / Windows / 手機皆可一鍵開啟）。
 
 ## 快速啟動
 - **線上遊玩（啟用 GitHub Pages 後）**：`https://ccc0218.github.io/Game/`（手機、Mac、Windows 直接點開就能玩）

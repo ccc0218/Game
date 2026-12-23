@@ -1,0 +1,17 @@
+{
+  "id": "ocean_current",
+  "render_mode": "gif",
+  "gif_path": "Image/item/ocean_current/ocean_current.gif",
+  "frames": [
+    "Image/item/ocean_current/current_1.png",
+    "Image/item/ocean_current/current_2.png",
+    "Image/item/ocean_current/current_3.png"
+  ],
+  "cycle_duration_ms": 1500,
+  "levels": [
+    3
+  ],
+  "speed_ratio": 0.8,
+  "boost_multiplier": 2.0,
+  "color": "#38BDF8"
+}

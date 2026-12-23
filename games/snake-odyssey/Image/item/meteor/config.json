@@ -1,0 +1,15 @@
+{
+  "id": "meteor",
+  "render_mode": "gif",
+  "gif_path": "Image/item/meteor/meteor.gif",
+  "image_prefix": "Image/item/meteor/itemA",
+  "cycle_duration_ms": 1500,
+  "loop_mode": "forward",
+  "rotations": [0, 90, 180, 270],
+  "levels": [
+    8,
+    10
+  ],
+  "size_cells": 2,
+  "color": "#FB7185"
+}
