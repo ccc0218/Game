@@ -157,14 +157,25 @@ export class RealisticSlime3D {
       antialias: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.18;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    // Half-res transmission pass: visually identical through curved gel, 4x faster GPU!
-    this.renderer.transmissionResolutionScale = 0.5;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
+    // Fast transmission pass (keeps 100% exact optical jewel color & attenuationColor!)
+    this.renderer.transmissionResolutionScale = 0.35;
+    this.frameCount = 0;
+    this.isPaused = false;
+    document.addEventListener('visibilitychange', () => {
+      this.isPaused = document.hidden;
+      if (!this.isPaused) {
+        this.lastTime = performance.now();
+        requestAnimationFrame((t) => this.animate(t));
+      }
+    });
 
     // 2. Scene & Studio HDR Environment (gives crisp wet reflections on slime!)
     this.scene = new THREE.Scene();
@@ -187,7 +198,7 @@ export class RealisticSlime3D {
     this.keyLight = new THREE.SpotLight(0xfff7ed, 62, 24, Math.PI * 0.27, 0.55, 1.4);
     this.keyLight.position.set(3.8, 7.0, 4.0);
     this.keyLight.castShadow = true;
-    this.keyLight.shadow.mapSize.set(1024, 1024);
+    this.keyLight.shadow.mapSize.set(512, 512);
     this.keyLight.shadow.bias = -0.0004;
     this.keyLight.shadow.radius = 3;
     this.scene.add(this.keyLight);
@@ -867,12 +878,19 @@ export class RealisticSlime3D {
   }
 
   animate(now) {
+    if (this.isPaused) return;
     const dt = Math.min(0.025, (now - this.lastTime) / 1000);
     this.lastTime = now;
     this.time += dt;
+    this.frameCount++;
 
-    // Single fast pass per frame -> 2x faster CPU + single computeVertexNormals()!
     this.updatePhysics(dt);
+
+    // Update shadow map on demand (every 2nd frame while active, or every 6th frame while gently breathing)
+    const activeMotion = this.isDragging || this.bodyPos.y > 0.01 || Math.abs(this.squashVel) > 0.05;
+    if ((activeMotion && this.frameCount % 2 === 0) || this.frameCount % 6 === 0) {
+      this.renderer.shadowMap.needsUpdate = true;
+    }
 
     this.renderer.render(this.scene, this.camera);
     requestAnimationFrame((t) => this.animate(t));

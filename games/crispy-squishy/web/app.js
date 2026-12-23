@@ -1911,8 +1911,18 @@ function computeSquishDisplacementAt(x, y, z, outVec) {
   return outVec;
 }
 
+let pageHidden = false;
+document.addEventListener("visibilitychange", () => {
+  pageHidden = document.hidden;
+  if (!pageHidden) {
+    clock.getDelta();
+    requestRender();
+  }
+});
+
 function animate() {
   requestAnimationFrame(animate);
+  if (pageHidden) return;
   const dt = Math.min(clock.getDelta(), 0.045);
   frameCounter++;
 

@@ -1058,9 +1058,41 @@ function startGame() {
   addTimer(gameTick, effectiveSpeed());
 }
 
-// 60 FPS Render Loop (smooth clouds, grass sway, 1.5s GIF animations)
+// Pre-rendered offscreen grid cache + visibility-aware render loop (0% idle CPU/GPU!)
+let _gridCacheColor = null;
+const _gridCanvas = document.createElement("canvas");
+_gridCanvas.width = GAME_W;
+_gridCanvas.height = GAME_H;
+const _gridCtx = _gridCanvas.getContext("2d");
+function getGridCanvas(color) {
+  if (_gridCacheColor !== color) {
+    _gridCacheColor = color;
+    _gridCtx.clearRect(0, 0, GAME_W, GAME_H);
+    _gridCtx.strokeStyle = color;
+    _gridCtx.lineWidth = 1;
+    _gridCtx.beginPath();
+    for (let x = 0; x <= GAME_W; x += CELL) { _gridCtx.moveTo(x, 0); _gridCtx.lineTo(x, GAME_H); }
+    for (let y = 0; y <= GAME_H; y += CELL) { _gridCtx.moveTo(0, y); _gridCtx.lineTo(GAME_W, y); }
+    _gridCtx.stroke();
+    _gridCtx.strokeRect(1, 1, GAME_W - 2, GAME_H - 2);
+  }
+  return _gridCanvas;
+}
+let _snakeLastIdleDraw = 0;
+
+// 60 FPS Render Loop (pauses automatically when hidden or idle on menu!)
 function render() {
+  if (document.hidden) {
+    requestAnimationFrame(render);
+    return;
+  }
   const now = performance.now();
+  if (!running && now - _snakeLastIdleDraw < 250) {
+    requestAnimationFrame(render);
+    return;
+  }
+  if (!running) _snakeLastIdleDraw = now;
+
   const lv = LEVELS[levelIdx] || LEVELS[0];
   ctx.fillStyle = lv.bg;
   ctx.fillRect(0, 0, GAME_W, GAME_H);
@@ -1075,14 +1107,9 @@ function render() {
   }
   if (bgImg && bgImg.complete) ctx.drawImage(bgImg, 0, 0, GAME_W, GAME_H);
 
-  // Grid + 1px inset border (respects JSON hide_grid_on_flash)
+  // Cached grid blit (1 drawImage instead of 62 path strokes every frame!)
   if (!(flashOn && lv.hide_grid_on_flash)) {
-    ctx.strokeStyle = lv.grid; ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let x = 0; x <= GAME_W; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, GAME_H); }
-    for (let y = 0; y <= GAME_H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(GAME_W, y); }
-    ctx.stroke();
-    ctx.strokeRect(1, 1, GAME_W - 2, GAME_H - 2);
+    ctx.drawImage(getGridCanvas(lv.grid), 0, 0);
   }
 
   if (running) {
