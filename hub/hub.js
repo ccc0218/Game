@@ -39,7 +39,6 @@ const FALLBACK_REGISTRY = {
 const STORAGE_ACCOUNT_KEY = "gamehub_current_account_v1";
 const STORAGE_VISITORS_KEY = "gamehub_visitors_v1";
 const STORAGE_PROMPTED_KEY = "gamehub_account_prompted_v1";
-const ADMIN_PIN = "0218";
 
 const CLOUD_CONFIG = {
   url: "https://nwehlughjcbyoazvtqwq.supabase.co",
@@ -439,18 +438,31 @@ adminModal.addEventListener("click", (e) => {
   if (e.target === adminModal) adminModal.classList.add("hidden");
 });
 
-document.getElementById("pin-form").addEventListener("submit", (e) => {
+document.getElementById("pin-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const val = document.getElementById("input-pin").value.trim();
-  if (val === ADMIN_PIN) {
-    adminUnlocked = true;
-    unlockedPin = val;
-    document.getElementById("admin-pin-gate").classList.add("hidden");
-    document.getElementById("admin-content").classList.remove("hidden");
-    refreshAdminDashboard();
-  } else {
-    document.getElementById("pin-error").classList.remove("hidden");
+  const errEl = document.getElementById("pin-error");
+  if (!val) {
+    errEl.classList.remove("hidden");
+    return;
   }
+  errEl.classList.add("hidden");
+  try {
+    const r = await fetch(`${CLOUD_CONFIG.url}/rest/v1/rpc/admin_list_visitors`, {
+      method: "POST",
+      headers: buildSupabaseHeaders(),
+      body: JSON.stringify({ pin_input: val }),
+    });
+    if (r.ok) {
+      adminUnlocked = true;
+      unlockedPin = val;
+      document.getElementById("admin-pin-gate").classList.add("hidden");
+      document.getElementById("admin-content").classList.remove("hidden");
+      await refreshAdminDashboard();
+      return;
+    }
+  } catch (_) {}
+  errEl.classList.remove("hidden");
 });
 
 document.getElementById("admin-search").addEventListener("input", renderAdminTable);
