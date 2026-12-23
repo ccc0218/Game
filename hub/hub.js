@@ -24,11 +24,12 @@ const FALLBACK_REGISTRY = {
     },
     {
       id: "slime-lab",
-      title: "物理史萊姆工坊",
-      description: "流體拉絲與氣泡爆破實驗室",
-      status: "coming-soon",
-      icon: "🧪",
-      accentGradient: "linear-gradient(135deg, #4b2354 0%, #9b4dca 55%, #ff85b3 100%)",
+      title: "3D 物理史萊姆工坊",
+      description: "擬真光學折射、日夜光影與 3D 軟體形變",
+      status: "playable",
+      thumbnail: "./hub/thumbs/slime-lab.png",
+      devUrl: "./games/slime-lab/index.html",
+      standaloneUrl: "./games/slime-lab/index.html",
     },
   ],
 };

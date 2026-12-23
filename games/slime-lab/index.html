@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>3D 擬真物理史萊姆 — PBR Soft-Body Slime</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js",
+        "three/addons/": "./lib/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="world" aria-label="3D 擬真物理史萊姆"></canvas>
+
+  <!-- Top-left Day / Night Lighting Toggle -->
+  <button id="btn-theme" title="切換白天 / 夜晚光影" aria-label="切換白天 / 夜晚光影">
+    <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </svg>
+  </button>
+
+  <!-- Top-right Back to Game Studio Hub -->
+  <a id="btn-home" href="../../index.html" title="返回 Game Studio" aria-label="返回 Game Studio">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5"></path>
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+    </svg>
+  </a>
+
+  <div id="hint">輕撫表面凹陷 · 按住拉扯變形 · 點擊地面跳躍</div>
+
+  <nav id="dock" aria-label="材質與互動控制">
+    <button class="swatch active" data-idx="0" style="background:#22d3ee" title="深海凝膠"></button>
+    <button class="swatch" data-idx="1" style="background:#10b981" title="翡翠史萊姆"></button>
+    <button class="swatch" data-idx="2" style="background:#fef08a" title="淺檸檬黃"></button>
+    <button class="swatch" data-idx="3" style="background:#f9a8d4" title="櫻花粉"></button>
+    <button class="swatch" data-idx="4" style="background:#a855f7" title="紫晶凝膠"></button>
+    <span class="divider"></span>
+    <button id="btn-drop" class="icon-action-btn" title="落下彈跳" aria-label="落下彈跳">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14"></path>
+        <path d="M7 14l5 5 5-5"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <script type="module">
+    import { RealisticSlime3D, SLIME_PRESETS } from './slime3d.js';
+
+    const canvas = document.getElementById('world');
+    const hint = document.getElementById('hint');
+    const btnTheme = document.getElementById('btn-theme');
+    const iconMoon = document.getElementById('icon-moon');
+    const iconSun = document.getElementById('icon-sun');
+    const swatches = Array.from(document.querySelectorAll('.swatch'));
+    const slimeApp = new RealisticSlime3D(canvas);
+
+    slimeApp.onInteract = () => {
+      hint.classList.add('fade');
+    };
+
+    function applyThemeUi(isDay) {
+      document.body.classList.toggle('day-mode', isDay);
+      iconSun.style.display = isDay ? 'block' : 'none';
+      iconMoon.style.display = isDay ? 'none' : 'block';
+    }
+
+    function selectPreset(idx) {
+      slimeApp.setPreset(idx);
+      swatches.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+    }
+
+    btnTheme.addEventListener('click', () => {
+      const isDay = slimeApp.toggleDayMode();
+      applyThemeUi(isDay);
+    });
+
+    swatches.forEach((btn) => {
+      btn.addEventListener('click', () => selectPreset(Number(btn.dataset.idx)));
+    });
+
+    document.getElementById('btn-drop').addEventListener('click', () => {
+      slimeApp.dropBounce();
+    });
+
+    // Lively Wallpaper integration
+    window.livelyPropertyListener = function (name, val) {
+      if (name === 'preset') {
+        selectPreset(Number(val) || 0);
+      } else if (name === 'dayMode') {
+        const isDay = slimeApp.setDayMode(Boolean(val));
+        applyThemeUi(isDay);
+      }
+    };
+
+    // Wallpaper Engine integration
+    window.wallpaperPropertyListener = {
+      applyUserProperties: function (props) {
+        if (props.preset) {
+          const idx = SLIME_PRESETS.findIndex((p) => p.id === props.preset.value);
+          if (idx !== -1) selectPreset(idx);
+        }
+        if (props.daymode) {
+          const isDay = slimeApp.setDayMode(Boolean(props.daymode.value));
+          applyThemeUi(isDay);
+        }
+      }
+    };
+  </script>
+</body>
+</html>
