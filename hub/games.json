@@ -11,14 +11,6 @@
       "shareDownloadName": "數位脆皮捏捏工坊.html"
     },
     {
-      "id": "neon-snake-rpg",
-      "title": "霓虹貪吃蛇 RPG",
-      "description": "技能樹與霓虹 Boss 挑戰",
-      "status": "coming-soon",
-      "icon": "🐍",
-      "accentGradient": "linear-gradient(135deg, #1b2845 0%, #274060 55%, #00c49a 100%)"
-    },
-    {
       "id": "slime-lab",
       "title": "3D 物理史萊姆工坊",
       "description": "擬真光學折射、日夜光影與 3D 軟體形變",
